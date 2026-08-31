@@ -24,12 +24,13 @@ services:
       PAPERLESS_DBNAME: paperless
       PAPERLESS_DBUSER: paperless
       PAPERLESS_DBPASS: "{{ container_paperless_db_pass }}"
+      PAPERLESS_SECRET_KEY: "{{ container_paperless_secret_key }}"
       PAPERLESS_TIKA_ENABLED: "1"
       PAPERLESS_TIKA_GOTENBERG_ENDPOINT: http://gotenberg:3000
       PAPERLESS_TIKA_ENDPOINT: http://tika:9998
       PAPERLESS_APPS: allauth.socialaccount.providers.openid_connect
       PAPERLESS_DISABLE_REGULAR_LOGIN: true
-      PAPERLESS_SOCIALACCOUNT_PROVIDERS: '{"openid_connect":{"SCOPE":["openid","profile","email"],"OAUTH_PKCE_ENABLED":true,"APPS":[{"provider_id":"authelia","name":"Authelia","client_id":"paperless","secret":"{{ container_authelia_client_secret_paperless_plain }}","settings":{"server_url":"https://authelia.{{ container_domain_base }}","token_auth_method":"client_secret_basic"}}]}}'
+      PAPERLESS_SOCIALACCOUNT_PROVIDERS: '{"openid_connect":{"SCOPE":["openid","profile","email"],"OAUTH_PKCE_ENABLED":true,"APPS":[{"provider_id":"authelia","name":"Authelia","client_id":"paperless","secret":"{{ config_authelia_client_secret_paperless_plain }}","settings":{"server_url":"https://authelia.{{ container_domain_base }}","token_auth_method":"client_secret_basic"}}]}}'
       PAPERLESS_MEDIA_ROOT: /usr/src/paperless/media
       PAPERLESS_EMPTY_TRASH_DIR: /usr/src/paperless/media/trash
       PAPERLESS_FILENAME_FORMAT: "{% raw %}{{ owner_username }}/{{ correspondent }}/{{ document_type }}/{{ created_year }}/{{ created_month }}-{{ created_day }}-{{ title }}{% endraw %}"
@@ -52,7 +53,7 @@ services:
         condition: service_started
 
     healthcheck:
-      test: [CMD, curl, -sf, -S, -L, --max-time, "2", http://localhost:8000]
+      test: [ CMD, curl, -sf, -S, -L, --max-time, "2", http://localhost:8000 ]
       interval: 300s
       timeout: 30s
       retries: "3"

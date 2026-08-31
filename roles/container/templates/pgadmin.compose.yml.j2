@@ -15,9 +15,6 @@ services:
       dev.dozzle.group: Administration
 
     environment:
-      # Needed for initial creation
-      # PGADMIN_DEFAULT_EMAIL: "{{ container_pgadmin_user }}"
-      # PGADMIN_DEFAULT_PASSWORD: "{{ container_pgadmin_pass }}"
       PGADMIN_DISABLE_POSTFIX: true
 
     volumes:
@@ -26,7 +23,7 @@ services:
       - /etc/localtime:/etc/localtime:ro
 
     healthcheck:
-      test: [CMD, wget, -q, --tries=1, --spider, http://127.0.0.1:80]
+      test: [ CMD, wget, -q, --tries=1, --spider, http://127.0.0.1:80 ]
       interval: 300s
       timeout: 30s
       retries: "3"

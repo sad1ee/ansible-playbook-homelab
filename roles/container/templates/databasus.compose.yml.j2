@@ -6,7 +6,7 @@ services:
       traefik.enable: true
       traefik.http.routers.databasus.rule: Host(`databasus.{{ container_domain_base }}`)
       traefik.http.services.databasus.loadbalancer.server.port: "4005"
-      # traefik.http.routers.databasus.middlewares: "authelia@docker" # TODO: fix login loop
+      traefik.http.routers.databasus.middlewares: "authelia@docker" # TODO: fix login loop
 
       dev.dozzle.group: Administration
 
@@ -15,11 +15,10 @@ services:
 
     volumes:
       - "{{ container_path.databasus }}:/databasus-data"
-      # - "{{ container_path_hdd_pool }}/backup/databasus/backup:/databasus-data/backups"
-      # - "{{ container_path_hdd_pool }}/backup/databasus/temp:/databasus-data/temp"
-      #
+
     healthcheck:
-      test: [ CMD, curl, -sf, http://127.0.0.1:4005/api/v1/system/health ]
+      test: [CMD, databasus, healthcheck]
+      # test: [ CMD, curl, -sf, http://127.0.0.1:4005/api/v1/system/health ]
       interval: 300s
       timeout: 30s
       retries: "3"
@@ -43,9 +42,6 @@ networks:
   postgres:
     external: true
     name: postgres
-  immich:
-    external: true
-    name: immich
   ntfy:
     external: true
     name: ntfy

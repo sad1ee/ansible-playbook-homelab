@@ -1,24 +1,29 @@
+# yaml-language-server: $schema=https://schemas.recyclarr.dev/latest/config-schema.json
+
 radarr:
   radarr-main:
     base_url: http://radarr:{{ config_webui_port.radarr }}
     api_key: "{{ config_recyclarr_radarr_key  }}"
 
     delete_old_custom_formats: true
-    replace_existing_custom_formats: true
 
-    include:
-      - template: radarr-quality-definition-movie
-      - template: radarr-custom-formats-anime
-      - template: radarr-quality-profile-anime
-      - config: radarr-custom-formats-uhd-bluray-web-german.yml
-      - config: radarr-quality-profile-uhd-bluray-web-german.yml
+    quality_definition:
+      type: movie
 
-    custom_formats:
-      - trash_ids:
-          - 923b6abef9b17f937fab56cfcf89e1f1 # DV (w/o HDR fallback)
-        assign_scores_to:
-          - name: German (UHD Bluray + WEB)
-          - name: German or English (UHD Bluray + WEB)
+    quality_profiles:
+      - name: German (UHD)
+        trash_id: 425da1ba30711b55d2eb371437ec98d7 # [German] UHD Bluray + WEB (Alternative)
+        reset_unmatched_scores:
+          enabled: true
+        upgrade:
+          allowed: true
+        min_format_score: 10000
+      - name: German & English (UHD)
+        trash_id: 425da1ba30711b55d2eb371437ec98d7 # [German] UHD Bluray + WEB (Alternative)
+        reset_unmatched_scores:
+          enabled: true
+        upgrade:
+          allowed: true
 
 sonarr:
   sonarr-main:
@@ -26,18 +31,27 @@ sonarr:
     api_key: "{{ config_recyclarr_sonarr_key }}"
 
     delete_old_custom_formats: true
-    replace_existing_custom_formats: true
 
-    include:
-      - template: sonarr-quality-definition-series
-      - template: sonarr-v4-custom-formats-anime
-      - template: sonarr-v4-quality-profile-anime
-      - config: sonarr-v4-custom-formats-uhd-bluray-web-german.yml
-      - config: sonarr-v4-quality-profile-uhd-bluray-web-german.yml
+    quality_definition:
+      type: series
 
-    custom_formats:
-      - trash_ids:
-          - 9b27ab6498ec0f31a3353992e19434ca # DV (w/o HDR fallback)
-        assign_scores_to:
-          - name: German (UHD Bluray + WEB)
-          - name: German or English (UHD Bluray + WEB)
+    quality_profiles:
+      - name: German (UHD)
+        trash_id: 7324309a7d1e10dc0dc2cea6c70ed852 # [German] UHD Bluray + WEB (Alternative)
+        reset_unmatched_scores:
+          enabled: true
+        upgrade:
+          allowed: true
+        min_format_score: 10000
+      - name: German & English (UHD)
+        trash_id: 7324309a7d1e10dc0dc2cea6c70ed852 # [German] UHD Bluray + WEB (Alternative)
+        reset_unmatched_scores:
+          enabled: true
+        upgrade:
+          allowed: true
+      - name: Anime (HD)
+        trash_id: 20e0fc959f1f1704bed501f23bdae76f # [Anime] Remux-1080p
+        reset_unmatched_scores:
+          enabled: true
+        upgrade:
+          allowed: true

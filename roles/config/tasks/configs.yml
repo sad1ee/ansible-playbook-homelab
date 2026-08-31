@@ -1,43 +1,42 @@
 ---
-- name: configs | Render jinja config templates locally
-  ansible.builtin.template:
-    src: "{{ role_path }}/templates/{{ item.service }}-{{ item.file }}.j2"
-    dest: "{{ playbook_dir }}/.ansible/configs/{{ item.file }}"
-    mode: "0640"
-    owner: "{{ config_user }}"
-    group: "{{ config_user }}"
-  when: item.service in config_list
-  loop:
-    - service: authelia
-      file: configuration.yml
-    - service: diun
-      file: external.yml
-    - service: homepage
-      file: docker.yaml
-    - service: homepage
-      file: services.yaml
-    - service: homepage
-      file: settings.yaml
-    - service: podsync
-      file: config.toml
-    - service: recyclarr
-      file: recyclarr.yml
-    - service: recyclarr
-      file: radarr-quality-profile-uhd-bluray-web-german.yml
-    - service: recyclarr
-      file: sonarr-v4-quality-profile-uhd-bluray-web-german.yml
-    - service: traefik
-      file: traefik.yml
-    - service: traefik
-      file: dynamic.yml
-    - service: pgadmin
-      file: config_local.py
-  delegate_to: localhost
-  tags: [config, configs]
+# - name: configs | Render jinja config templates locally
+#   ansible.builtin.template:
+#     src: "{{ role_path }}/templates/{{ item.service }}-{{ item.file }}.j2"
+#     dest: "{{ playbook_dir }}/.ansible/configs/{{ item.file }}"
+#     mode: "0640"
+#     owner: "{{ config_user }}"
+#     group: "{{ config_user }}"
+#   when: item.service in config_list
+#   loop:
+#     - service: authelia
+#       file: configuration.yml
+#     - service: homepage
+#       file: docker.yaml
+#     - service: homepage
+#       file: services.yaml
+#     - service: homepage
+#       file: settings.yaml
+#     - service: podsync
+#       file: config.toml
+#     - service: recyclarr
+#       file: recyclarr.yml
+#     - service: recyclarr
+#       file: radarr-quality-profile-uhd-bluray-web-german.yml
+#     - service: recyclarr
+#       file: sonarr-v4-quality-profile-uhd-bluray-web-german.yml
+#     - service: traefik
+#       file: traefik.yml
+#     - service: traefik
+#       file: dynamic.yml
+#     - service: pgadmin
+#       file: config_local.py
+#   delegate_to: localhost
+#   tags: [config, configs]
 
-- name: configs | Copy locally rendered compose templates to remote
-  ansible.builtin.copy:
-    src: "{{ playbook_dir }}/.ansible/configs/{{ item.file }}"
+- name: configs | Render and copy compose templates to remote
+  ansible.builtin.template:
+    # src: "{{ playbook_dir }}/.ansible/configs/{{ item.file }}"
+    src: "{{ role_path }}/templates/{{ item.service }}-{{ item.file }}.j2"
     dest: "{{ item.config_path_key }}/{{ item.path }}"
     mode: "0640"
     owner: "{{ config_user }}"
@@ -48,10 +47,6 @@
       config_path_key: "{{ config_path.authelia }}"
       file: configuration.yml
       path: configuration.yml
-    - service: diun
-      config_path_key: "{{ config_path.diun }}"
-      file: external.yml
-      path: external.yml
     - service: homepage
       config_path_key: "{{ config_path.homepage }}"
       file: docker.yaml
@@ -69,26 +64,31 @@
       file: config.toml
       path: config.toml
     - service: recyclarr
-      config_path_key: "{{ config_path.recyclarr.config }}"
+      config_path_key: "{{ config_path.recyclarr }}"
       file: recyclarr.yml
       path: recyclarr.yml
-    - service: recyclarr
-      config_path_key: "{{ config_path.recyclarr.config }}"
-      file: radarr-quality-profile-uhd-bluray-web-german.yml
-      path: includes/radarr-quality-profile-uhd-bluray-web-german.yml
-    - service: recyclarr
-      config_path_key: "{{ config_path.recyclarr.config }}"
-      file: sonarr-v4-quality-profile-uhd-bluray-web-german.yml
-      path: includes/sonarr-v4-quality-profile-uhd-bluray-web-german.yml
+    # - service: recyclarr
+    #   config_path_key: "{{ config_path.recyclarr }}"
+    #   file: radarr-quality-profile-uhd-bluray-web-german.yml
+    #   path: includes/radarr-quality-profile-uhd-bluray-web-german.yml
+    # - service: recyclarr
+    #   config_path_key: "{{ config_path.recyclarr }}"
+    #   file: sonarr-v4-quality-profile-uhd-bluray-web-german.yml
+    #   path: includes/sonarr-v4-quality-profile-uhd-bluray-web-german.yml
     - service: traefik
       config_path_key: "{{ config_path.traefik.config }}"
       file: traefik.yml
       path: traefik.yml
+    - service: komga
+      config_path_key: "{{ config_path.komga.config }}"
+      file: application.yml
+      path: application.yml
   tags: [config, configs]
 
-- name: configs | Copy locally rendered compose templates to remote
-  ansible.builtin.copy:
-    src: "{{ playbook_dir }}/.ansible/configs/{{ item.file }}"
+- name: configs | Render and copy compose templates to remote
+  ansible.builtin.template:
+    # src: "{{ playbook_dir }}/.ansible/configs/{{ item.file }}"
+    src: "{{ role_path }}/templates/{{ item.service }}-{{ item.file }}.j2"
     dest: "{{ item.config_path_key }}/{{ item.path }}"
     mode: "0640"
     owner: "5050"
@@ -103,7 +103,8 @@
 
 - name: configs | Copy locally rendered traefik templates to remote
   ansible.builtin.copy:
-    src: "{{ playbook_dir }}/.ansible/configs/{{ item.file }}"
+    # src: "{{ playbook_dir }}/.ansible/configs/{{ item.file }}"
+    src: "{{ role_path }}/templates/{{ item.service }}-{{ item.file }}.j2"
     dest: /tmp/{{ item.service }}-{{ item.file }}
     mode: "0644"
     owner: "{{ config_user }}"

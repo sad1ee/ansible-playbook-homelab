@@ -1,0 +1,41 @@
+services:
+  komga:
+    image: gotson/komga:1.x
+
+    labels:
+      traefik.enable: true
+      traefik.http.routers.komga.rule: Host(`komga.{{ container_domain_base }}`)
+      traefik.http.services.komga.loadbalancer.server.port: "25600"
+      traefik.http.routers.komga.middlewares: authelia@docker
+
+      dev.dozzle.group: Services
+
+    environment:
+      TZ: "{{ container_tz }}"
+
+    volumes:
+      - "{{ container_path.komga.config }}:/config"
+      - "{{ container_path.komga.data }}:/data"
+
+    security_opt: [ no-new-privileges:true ]
+    user: "{{ container_puid }}:{{ container_pgid }}"
+
+    healthcheck:
+      test: [ CMD, curl, -sf, http://127.0.0.1:25600/ ]
+      interval: 300s
+      timeout: 30s
+      retries: "3"
+      start_period: 60s
+      start_interval: 2s
+
+    container_name: komga
+    hostname: komga
+    restart: unless-stopped
+
+    networks:
+      - traefik
+
+networks:
+  traefik:
+    external: true
+    name: traefik

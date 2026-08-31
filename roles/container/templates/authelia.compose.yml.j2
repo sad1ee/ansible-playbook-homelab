@@ -9,10 +9,12 @@ services:
 
       traefik.http.middlewares.authelia.forwardAuth.address: http://authelia:9091/api/authz/forward-auth
       traefik.http.middlewares.authelia.forwardAuth.trustForwardHeader: true
+      traefik.http.middlewares.authelia.forwardauth.maxResponseBodySize: 1048576
 
       traefik.http.middlewares.authelia-legacy.forwardauth.address: http://authelia:9091/api/verify?rd=https://authelia.{{ container_domain_base }}
       traefik.http.middlewares.authelia-legacy.forwardauth.trustForwardHeader: "true"
       traefik.http.middlewares.authelia-legacy.forwardauth.authResponseHeaders: Remote-User
+      traefik.http.middlewares.authelia-legacy.forwardauth.maxResponseBodySize: 1048576
 
       # traefik.http.middlewares.authelia-basic.forwardauth.address:
       #   http://authelia:9091/api/verify?auth=basic

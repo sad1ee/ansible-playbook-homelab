@@ -63,6 +63,10 @@ container_path:
     config: "{{ container_path_docker }}/jellyseerr"
     cache: "{{ container_path_docker_cache }}/jellyseerr"
 
+  komga:
+    config: "{{ container_path_docker }}/komga"
+    data: "{{ container_path_docker_data }}/komga-data"
+
   linkding: "{{ container_path_docker }}/linkding"
 
   lldap: "{{ container_path_docker }}/lldap"
@@ -112,9 +116,7 @@ container_path:
     config: "{{ container_path_docker }}/radarr"
     cache: "{{ container_path_docker_cache }}/radarr/MediaCover"
 
-  recyclarr:
-    config: "{{ container_path_docker }}/recyclarr"
-    cache: "{{ container_path_docker_cache }}/recyclarr"
+  recyclarr: "{{ container_path_docker }}/recyclarr"
 
   redis: "{{ container_path_docker }}/redis"
 
@@ -123,6 +125,7 @@ container_path:
   shelfmark:
     config: "{{ container_path_docker }}/shelfmark"
     covers: "{{ container_path_docker_cache }}/shelfmark/covers"
+    downloads: "{{ container_path_docker_cache }}/shelfmark/downloads"
 
   sonarr:
     config: "{{ container_path_docker }}/sonarr"

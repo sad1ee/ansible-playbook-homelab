@@ -7,11 +7,11 @@ log:
 definitions:
   network:
     localhost:
-      - 10.40.0.10/32
+      - 10.40.0.10/24 # Homeserver
     localnet:
-      - 10.40.0.0/24
-      - 10.10.0.0/24
-      - 10.255.0.0/24
+      - 10.40.0.10/24 # Homeserver
+      - 10.10.0.0/24 # Trusted net
+      - 10.255.0.0/24 # VPN net
 ntp:
   address: udp://time.cloudflare.com:123
   version: 3
@@ -22,57 +22,60 @@ ntp:
 access_control:
   default_policy: deny
   rules:
-    # Bypass only locally (no oidc, just trusted header)
-    - domain: ntfy.{{ config_domain_base }}
-      policy: bypass
-      networks: localhost
+    # - domain:
+    #     - example.{{ config_domain_base }}
+    #   policy: bypass
+    #   networks: localnet
+    #   subject: 
+    #     - ["group:application_user"]
+    #     - ["group:application_admin"]
+    #   methods:
+    #     - GET
+    #     - HEAD
+    #   resources:
+    #     - ^/api([/?].*)?$
+    #   query:
+    #     - - operator: 'present'
+    #         key: 'secure'
 
-    - domain: navidrome.{{ config_domain_base }}
-      policy: bypass
-      networks: localnet
-
-    # Bypass paths for api and mobile access (has oidc)
-    - domain: beszel.{{ config_domain_base }}
+    - domain:
+        # Bypass api path for agent websocket access (has oidc only login)
+        - beszel.{{ config_domain_base }}
       policy: bypass
       resources:
         - ^/api([/?].*)?$
       networks: localnet
 
-    - domain: paperless.{{ config_domain_base }}
+    - domain:
+        # Bypass paths for mobile app access (has oidc only login)
+        - paperless.{{ config_domain_base }}
       policy: bypass
       resources:
         - ^/api([/?].*)?$
         - ^/static/frontend/en-US/manifest.webmanifest$
       networks: localnet
 
-    # Bypass completly for mobile access (has oidc)
-    - domain: audiobookshelf.{{ config_domain_base }}
+    - domain:
+        # Bypass on localhost for services access (no oidc login, just trusted header)
+        - ntfy.{{ config_domain_base }}
       policy: bypass
-      networks: localnet
+      networks: localhost
 
-    - domain: cwa.{{ config_domain_base }}
-      policy: bypass
-      networks: localnet
-
-    - domain: immich.{{ config_domain_base }}
-      policy: bypass
-      networks: localnet
-
-    - domain: vaultwarden.{{ config_domain_base }}
-      policy: bypass
-      networks: localnet
-
-    - domain: freshrss.{{ config_domain_base }}
-      policy: bypass
-      networks: localnet
-
-    # Bypass completly for browser addon access (has oidc)
-    - domain: linkding.{{ config_domain_base }}
-      policy: bypass
-      networks: localnet
-
-    # Bypass completly for mobile and tv access (has lldap)
-    - domain: jellyfin.{{ config_domain_base }}
+    - domain:
+        # Bypass only locally (no oidc login, just trusted header)
+        - navidrome.{{ config_domain_base }}
+        # Bypass completly for mobile app access (has oidc only login)
+        - audiobookshelf.{{ config_domain_base }}
+        - cwa.{{ config_domain_base }}
+        - immich.{{ config_domain_base }}
+        - vaultwarden.{{ config_domain_base }}
+        - freshrss.{{ config_domain_base }}
+        # Bypass completly for browser addon access (has oidc only login)
+        - linkding.{{ config_domain_base }}
+        # Bypass completly for mobile app and tv access (has oidc only login)
+        - jellyfin.{{ config_domain_base }}
+        # Bypass because of endless reload
+        - databasus.{{ config_domain_base }}
       policy: bypass
       networks: localnet
 
@@ -89,12 +92,12 @@ access_control:
       subject: [group:application_admin]
 
 authentication_backend:
-  password_change:
-    disable: true
+  refresh_interval: 5m
   password_reset:
     disable: true
     custom_url: ""
-  refresh_interval: 1m
+  password_change:
+    disable: true
   ldap:
     implementation: lldap
     address: ldap://lldap:3890
@@ -244,8 +247,8 @@ identity_providers:
           - refresh_token
         scopes:
           - openid
-          - email
           - profile
+          - email
           - offline_access
 
       - client_id: pgadmin
@@ -264,6 +267,16 @@ identity_providers:
         authorization_policy: allow-all
         redirect_uris:
           - https://freshrss.{{ config_domain_base }}:443/i/oidc/
+        pre_configured_consent_duration: 3M
+        require_pkce: false
+        pkce_challenge_method: ""
+
+      - client_id: komga
+        client_name: Komga
+        client_secret: "{{ config_authelia_client_secret_komga }}"
+        authorization_policy: allow-all
+        redirect_uris:
+          - https://komga.{{ config_domain_base }}/login/oauth2/code/authelia
         pre_configured_consent_duration: 3M
         require_pkce: false
         pkce_challenge_method: ""

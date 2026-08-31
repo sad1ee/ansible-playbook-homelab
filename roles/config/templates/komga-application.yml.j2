@@ -1,0 +1,18 @@
+komga:
+  oauth2-account-creation: true
+spring:
+  security:
+    oauth2:
+      client:
+        registration:
+          authelia:
+            client-id: "komga"
+            client-secret: "{{ config_authelia_client_secret_komga_plain }}"
+            client-name: "Authelia"
+            scope: "openid,profile,email"
+            authorization-grant-type: "authorization_code"
+            redirect-uri: "{baseScheme}://{baseHost}{basePort}{basePath}/login/oauth2/code/authelia"
+        provider:
+          authelia:
+            issuer-uri: "https://authelia.{{ config_domain_base }}"
+            user-name-attribute: "preferred_username"

@@ -8,15 +8,22 @@ services:
     environment:
       TZ: "{{ container_tz }}"
       LOG_LEVEL: notice # notice, info, debug
-      DISABLE_IPV6: 0
-      ALLOW_START: 1
-      ALLOW_STOP: 1
+      ALLOW_ARCHIVE: 0
+      ALLOW_CHANGES: 0
+      ALLOW_EXPORT: 0
+      ALLOW_LOGS: 1
+      ALLOW_PAUSE: 0
       ALLOW_RESTARTS: 1
+      ALLOW_STOP: 1
+      ALLOW_START: 1
+      ALLOW_TOP: 0
+      ALLOW_UNPAUSE: 0
       AUTH: 0
       BUILD: 0
       COMMIT: 0
       CONFIGS: 0
       CONTAINERS: 1
+      DISABLE_IPV6: 0
       DISTRIBUTION: 0
       EVENTS: 1
       EXEC: 0
@@ -26,7 +33,7 @@ services:
       NODES: 0
       PING: 1
       PLUGINS: 0
-      POST: 1
+      POST: 0
       SECRETS: 0
       SERVICES: 0
       SESSION: 0

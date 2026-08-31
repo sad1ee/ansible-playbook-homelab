@@ -1,6 +1,6 @@
 services:
   recyclarr:
-    image: ghcr.io/recyclarr/recyclarr:latest
+    image: ghcr.io/recyclarr/recyclarr:8
 
     labels:
       dev.dozzle.group: Arr
@@ -9,14 +9,13 @@ services:
       TZ: "{{ container_tz }}"
 
     volumes:
-      - "{{ container_path.recyclarr.config }}:/config"
-      - "{{ container_path.recyclarr.cache }}:/config/cache"
+      - "{{ container_path.recyclarr }}:/config"
 
-    security_opt: [no-new-privileges:true]
+    security_opt: [ no-new-privileges:true ]
     user: "{{ container_puid }}:{{ container_pgid }}"
 
     healthcheck:
-      test: [CMD, recyclarr, -v]
+      test: [ CMD, recyclarr, -v ]
       interval: 300s
       timeout: 30s
       retries: "3"

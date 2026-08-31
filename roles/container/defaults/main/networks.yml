@@ -1,10 +1,4 @@
 ---
-container_lan:
-  dhcp_start: 192.168.0.150
-  dhcp_end: 192.168.0.247
-  router: 192.168.0.1
-  netmask: 255.255.255.0
-
 container_traefik_network:
   subnet: 172.25.0.0/16
   gateway: 172.25.0.1

@@ -28,11 +28,11 @@ services:
     security_opt: [no-new-privileges:true]
     user: "{{ container_puid }}:{{ container_pgid }}"
 
-    # devices:
-    #   - /dev/dri:/dev/dri
-    #
-    # group_add:
-    #   - 993
+    devices:
+      - /dev/dri:/dev/dri
+
+    group_add:
+      - 993
 
     depends_on:
       immich-db:
@@ -58,26 +58,21 @@ services:
       - immich
 
   immich-ml:
-    image: ghcr.io/immich-app/immich-machine-learning:v2 # -rocm
+    image: ghcr.io/immich-app/immich-machine-learning:v2-openvino
 
     labels:
       dev.dozzle.group: Backend
 
-    # NOTE: GFX not jet supported by rocm
-    # environment:
-    #   HSA_OVERRIDE_GFX_VERSION: 11.0.0
-    #   HSA_USE_SVM: 0
-    #
-    # group_add:
-    #   - video
-    #
-    # devices:
-    #   - /dev/dri:/dev/dri
-    #   - /dev/kfd:/dev/kfd
+    devices:
+      - /dev/dri:/dev/dri
 
     volumes:
       - "{{ container_path.immich.ml }}:/cache"
       - /etc/localtime:/etc/localtime:ro
+      - /dev/bus/usb:/dev/bus/usb
+
+    device_cgroup_rules:
+      - 'c 189:* rmw'
 
     healthcheck:
       test: [CMD, python3, healthcheck.py]

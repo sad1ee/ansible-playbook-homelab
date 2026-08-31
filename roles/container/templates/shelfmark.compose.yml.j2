@@ -10,15 +10,16 @@ services:
       dev.dozzle.group: Acquisition
 
     environment:
-      UID: "{{ container_puid }}"
-      GID: "{{ container_pgid }}"
+      PUID: "{{ container_puid }}"
+      PGID: "{{ container_pgid }}"
       TZ: "{{ container_tz }}"
       LOGLEVEL: info # debug, info, warning, error, critical
 
     volumes:
       - "{{ container_path.shelfmark.config }}:/config"
       - "{{ container_path.shelfmark.covers }}:/config/covers"
-      - "{{ container_path.calibre.ingest }}:/cwa-book-ingest"
+      - "{{ container_path.shelfmark.downloads }}:/downloads"
+      - "{{ container_path.calibre.ingest }}:/downloads/cwa-ingest"
       - "{{ container_path.media }}:/media"
 
     depends_on:
@@ -26,7 +27,7 @@ services:
         condition: service_healthy
 
     healthcheck:
-      test: [CMD, curl, -sf, http://localhost:8084/api/health]
+      test: [ CMD, curl, -sf, http://localhost:8084/api/health ]
       interval: 300s
       timeout: 30s
       retries: "3"

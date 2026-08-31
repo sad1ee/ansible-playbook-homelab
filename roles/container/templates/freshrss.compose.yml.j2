@@ -14,10 +14,6 @@ services:
       TZ: "{{ container_tz }}"
       CRON_MIN: 13,43
       BASE_URL: https://freshrss.{{ container_domain_base }}
-      # DB_HOST: postgres
-      # DB_BASE: freshrss
-      # DB_USER: freshrss
-      # DB_PASSWORD: "{{ container_freshrss_db_pass }}"
       OIDC_ENABLED: 1
       OIDC_PROVIDER_METADATA_URL: https://authelia.{{ container_domain_base }}/.well-known/openid-configuration
       OIDC_CLIENT_ID: freshrss
@@ -31,7 +27,7 @@ services:
       - "{{ container_path.freshrss }}:/var/www/FreshRSS/data"
 
     healthcheck:
-      test: [CMD, cli/health.php]
+      test: [ CMD, cli/health.php ]
       interval: 300s
       timeout: 30s
       retries: "3"
