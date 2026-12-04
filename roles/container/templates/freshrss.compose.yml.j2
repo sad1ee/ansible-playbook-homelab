@@ -18,7 +18,7 @@ services:
       OIDC_PROVIDER_METADATA_URL: https://authelia.{{ container_domain_base }}/.well-known/openid-configuration
       OIDC_CLIENT_ID: freshrss
       OIDC_CLIENT_SECRET: "{{ config_authelia_client_secret_freshrss_plain }}"
-      OIDC_CLIENT_CRYPTO_KEY: "{{ config_freshrss_crypto_key }}"
+      OIDC_CLIENT_CRYPTO_KEY: "{{ container_freshrss_crypto_key }}"
       OIDC_REMOTE_USER_CLAIM: preferred_username
       OIDC_SCOPES: openid groups email profile
       OIDC_X_FORWARDED_HEADERS: X-Forwarded-Host X-Forwarded-Port X-Forwarded-Proto

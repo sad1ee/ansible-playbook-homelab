@@ -11,7 +11,7 @@
     create: "true"
   tags: [homeserver, spindown]
 
-- name: hdd_spindown | Start and enable hd-idle
+- name: hdd_spindown | Start and activate hd-idle
   ansible.builtin.systemd:
     name: hd-idle
     state: started

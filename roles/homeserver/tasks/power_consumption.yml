@@ -1,5 +1,5 @@
 ---
-- name: Update or create powertop.service
+- name: power_consumption | Update or create powertop.service
   ansible.builtin.blockinfile:
     path: /etc/systemd/system/powertop.service
     mode: "0644"
