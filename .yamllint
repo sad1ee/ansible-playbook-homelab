@@ -2,27 +2,69 @@
 extends: default
 
 rules:
-  document-start: "disable"
+  document-start: enable
+  document-end: disable
 
   line-length:
-    max: 100
-    level: "warning"
+    max: 160
+    level: warning
     allow-non-breakable-words: true
     allow-non-breakable-inline-mappings: true
 
+  truthy:
+    allowed-values: ["true", "false"]
+    check-keys: false
+
+  indentation:
+    spaces: 2
+    indent-sequences: true
+    check-multi-line-strings: false
+
+  empty-lines:
+    max: 2
+    max-start: 0
+    max-end: 0
+
+  new-lines:
+    type: unix
+
+  colons:
+    max-spaces-before: 0
+    max-spaces-after: 1
+
+  octal-values:
+    forbid-implicit-octal: true
+    forbid-explicit-octal: true
+
   quoted-strings:
-    quote-type: "any"
+    quote-type: any
     required: only-when-needed
+    extra-allowed:
+      - '.*[\\^$.*+?{}\[\]()|].*'
 
   braces:
+    forbid: false
+    min-spaces-inside: 0
     max-spaces-inside: 1
+    min-spaces-inside-empty: -1
+    max-spaces-inside-empty: -1
 
   brackets:
+    forbid: false
+    min-spaces-inside: 0
     max-spaces-inside: 1
 
   comments:
+    require-starting-space: true
+    ignore-shebangs: true
     min-spaces-from-content: 1
 
 yaml-files:
   - "*.yaml.j2"
   - "*.yml.j2"
+
+ignore: |
+  .ansible
+  .git
+  *secret.yaml
+  *secret.yml

@@ -17,3 +17,6 @@ enable_list:
   - name[prefix] # opt-in
   - galaxy-version-incorrect # opt-in
   - yaml
+
+skip_list:
+  - yaml
