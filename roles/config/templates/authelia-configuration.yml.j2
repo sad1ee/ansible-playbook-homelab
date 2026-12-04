@@ -280,3 +280,18 @@ identity_providers:
         pre_configured_consent_duration: 3M
         require_pkce: false
         pkce_challenge_method: ""
+
+      - client_id: shelfmark
+        client_name: Shelfmark
+        client_secret: "{{ config_authelia_client_secret_shelfmark }}"
+        authorization_policy: allow-all
+        redirect_uris:
+          - https://shelfmark.{{ config_domain_base }}/api/auth/oidc/callback
+        pre_configured_consent_duration: 3M
+        require_pkce: false
+        pkce_challenge_method: ""
+        scopes:
+          - openid
+          - profile
+          - email
+          - groups

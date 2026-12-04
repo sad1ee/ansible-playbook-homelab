@@ -14,6 +14,44 @@ services:
       PGID: "{{ container_pgid }}"
       TZ: "{{ container_tz }}"
       LOGLEVEL: info # debug, info, warning, error, critical
+      # HIDE_LOCAL_AUTH: true
+      # DISABLE_LOCAL_AUTH: true
+      # OIDC_AUTO_REDIRECT: true
+      CALIBRE_WEB_URL: "https://cwa.{{ container_domain_base }}"
+      AUDIOBOOK_LIBRARY_URL: "https://audiobookshelf.{{ container_domain_base }}"
+      LIBRARY_CHECK_CALIBRE_ENABLED: true
+      LIBRARY_CHECK_AUDIOBOOKSHELF_ENABLED: true
+      AUDIOBOOKSHELF_URL: http://audiobookshelf:80
+      AUDIOBOOKSHELF_TOKEN: "{{ container_audiobookshelf_token }}"
+      BOOK_LANGUAGE: "en,de"
+      INGEST_DIR: "/downloads/cwa-ingest"
+      AUTH_METHOD: "none"
+      # AUTH_METHOD: "oidc"
+      # OIDC_DISCOVERY_URL: "https://authelia.{{ container_domain_base }}/.well-known/openid-configuration"
+      # OIDC_CLIENT_ID: "shelfmark"
+      # OIDC_CLIENT_SECRET: "{{ config_authelia_client_secret_shelfmark_plain }}"
+      # OIDC_ADMIN_GROUP: "application_admin"
+      # OIDC_BUTTON_LABEL: "Login with Authelia"
+      PROWLARR_ENABLED: true
+      PROWLARR_URL: http://prowlarr:9696
+      PROWLARR_API_KEY: "{{ container_shelfmark_prowlarr_key }}"
+      PROWLARR_USE_SEED_PREFERENCES: true
+      ABB_ENABLED: true
+      ABB_HOSTNAME: "audiobookbay.lu"
+      ABB_SEED_TIME_MINUTES: 10080
+      ABB_SEED_RATIO: 1.5
+      LIBGEN_SEARCH_ENABLED: true
+      # PROWLARR_TORRENT_CLIENT:
+      QBITTORRENT_URL: "http://gluetun:8112"
+      QBITTORRENT_USERNAME: sarah
+      QBITTORRENT_PASSWORD: "{{ container_qbittorrent_pass }}"
+      QBITTORRENT_CATEGORY: books
+      QBITTORRENT_CATEGORY_AUDIOBOOK: audiobooks
+      HARDCOVER_ENABLED: false
+      HARDCOVER_API_KEY: "{{ container_shelfmark_hardcover_token }}" #TODO: doesnt work
+      HARDCOVER_EXCLUDE_UNRELEASED: true
+      DNB_ENABLED: true
+      DIRECT_DOWNLOAD_ENABLED: true
 
     volumes:
       - "{{ container_path.shelfmark.config }}:/config"
@@ -21,6 +59,7 @@ services:
       - "{{ container_path.shelfmark.downloads }}:/downloads"
       - "{{ container_path.calibre.ingest }}:/downloads/cwa-ingest"
       - "{{ container_path.media }}:/media"
+      - "{{ container_path.calibre.library }}/metadata.db:/calibre-library/metadata.db:ro"
 
     depends_on:
       gluetun:

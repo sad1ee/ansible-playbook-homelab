@@ -10,3 +10,7 @@
 
 Using ansible-vault with RBW:
 `ansible-vault --vault-id default@vault-rbw-client.py` (See Dotfiles/.local)
+
+## Other tbd
+
+Install terminfo for kitty 'kitty +kitten ssh homeserver'
