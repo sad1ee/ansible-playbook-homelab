@@ -1,16 +1,28 @@
 # Ansible Playbook Homelab
 
-## Readme TODO
+My Homelab's IaC (Infrastructure as Code). It currently only manages one
+system - my homeserver. Future additions will include some setup and maintenance
+for my OPNsense firewall.
 
-- [ ] Introduction, usage, prerequisites
-- [ ] Vars and defaults
-- [ ] (Once i figured out how) Using rbw to insert secrets at runtime
+## Usage
 
-## Dev Notes
+`ansible-playbook run.yml`
 
-Using ansible-vault with RBW:
-`ansible-vault --vault-id default@vault-rbw-client.py` (See Dotfiles/.local)
+## Using ansible-vault with RBW:
 
-## Other tbd
+`ansible-vault --vault-id default@vault-rbw-client.py`
 
-Install terminfo for kitty 'kitty +kitten ssh homeserver'
+## Installing terminfo for kitty on a remote
+
+'kitty +kitten ssh homeserver'
+
+## Technologies
+
+<!-- - Secret Managment: [ansible-sops]() and [SOPS](https://github.com/getsops/sops) -->
+<!-- - [Molecule]()  -->
+
+- [ansible-lint](https://github.com/ansible/ansible-lint) and
+  [yaml-lint](https://github.com/adrienverge/yamllint)
+- [![Pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen?logo=pre-commit)](https://github.com/pre-commit/pre-commit)
+  and
+  [![Conventional Commits](https://img.shields.io/badge/Conven tional%20Commits-1.0.0-%23FE5196?logo=conventionalcommits&logo Color=white)](https://conventionalcommits.org)
