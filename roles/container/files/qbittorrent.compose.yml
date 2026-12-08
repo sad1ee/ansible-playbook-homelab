@@ -20,7 +20,7 @@ services:
         condition: service_healthy
 
     healthcheck:
-      test: [CMD, ping, -c, 1, gluetun]
+      test: [CMD, ping, -c, "1", gluetun]
       interval: 300s
       timeout: 30s
       retries: 3

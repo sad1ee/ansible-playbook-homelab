@@ -30,7 +30,7 @@ services:
       PAPERLESS_TIKA_ENDPOINT: http://tika:9998
       PAPERLESS_APPS: allauth.socialaccount.providers.openid_connect
       PAPERLESS_DISABLE_REGULAR_LOGIN: true
-      PAPERLESS_SOCIALACCOUNT_PROVIDERS: '{"openid_connect":{"SCOPE":["openid","profile","email"],"OAUTH_PKCE_ENABLED":true,"APPS":[{"provider_id":"authelia","name":"Authelia","client_id":"paperless","secret":"${AUTHELIA_CLIENT_SECRET_PAPERLESS_PLAIN}","settings":{"server_url":"https://authelia.${DOMAI_BASE}","token_auth_method":"client_secret_basic"}}]}}'
+      PAPERLESS_SOCIALACCOUNT_PROVIDERS: '{"openid_connect":{"SCOPE":["openid","profile","email"],"OAUTH_PKCE_ENABLED":true,"APPS":[{"provider_id":"authelia","name":"Authelia","client_id":"paperless","secret":"${AUTHELIA_CLIENT_SECRET_PAPERLESS_PLAIN}","settings":{"server_url":"https://authelia.${DOMAIN_BASE}","token_auth_method":"client_secret_basic"}}]}}'
       PAPERLESS_MEDIA_ROOT: /usr/src/paperless/media
       PAPERLESS_EMPTY_TRASH_DIR: /usr/src/paperless/media/trash
       PAPERLESS_FILENAME_FORMAT: "{{ owner_username }}/{{ correspondent }}/{{ document_type }}/{{ created_year }}/{{ created_month }}-{{ created_day }}-{{ title }}"

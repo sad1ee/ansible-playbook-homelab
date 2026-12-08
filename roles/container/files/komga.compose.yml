@@ -14,8 +14,8 @@ services:
       TZ: ${TZ}
 
     volumes:
-      - ${PATH_KOMAGA_CONFIG}:/config
-      - ${PATH_KOMAGA_DATA}:/data
+      - ${PATH_KOMGA_CONFIG}:/config
+      - ${PATH_KOMGA_DATA}:/data
 
     security_opt: [no-new-privileges:true]
     user: ${PUID}:${PGID}

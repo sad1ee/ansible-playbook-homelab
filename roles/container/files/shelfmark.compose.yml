@@ -34,7 +34,7 @@ services:
       # OIDC_BUTTON_LABEL: Login with Authelia
       PROWLARR_ENABLED: true
       PROWLARR_URL: http://prowlarr:9696
-      PROWLARR_API_KEY: ${SHELFMARK_PROWLARR_KEY}
+      PROWLARR_API_KEY: ${SHELFMARK_PROWLARR_API_KEY}
       PROWLARR_USE_SEED_PREFERENCES: true
       ABB_ENABLED: true
       ABB_HOSTNAME: audiobookbay.lu

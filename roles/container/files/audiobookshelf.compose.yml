@@ -4,14 +4,14 @@ services:
 
     labels:
       traefik.enable: true
-      traefik.http.routers.audiobookshelf.rule: Host(`audiobookshelf.${container_domain_base }`)
+      traefik.http.routers.audiobookshelf.rule: Host(`audiobookshelf.${DOMAIN_BASE}`)
       traefik.http.services.audiobookshelf.loadbalancer.server.port: 80
       traefik.http.routers.audiobookshelf.middlewares: authelia@docker
 
       dev.dozzle.group: Media
 
     environment:
-      TZ: ${container_tz}
+      TZ: ${TZ}
       SSRF_REQUEST_FILTER_WHITELIST: podsync
 
     volumes:
@@ -23,7 +23,7 @@ services:
       - ${PATH_MEDIA}/library/podcasts:/podcasts
 
     security_opt: [no-new-privileges:true]
-    user: ${container_puid}:{container_pgid}
+    user: ${PUID}:${PGID}
 
     healthcheck:
       test:

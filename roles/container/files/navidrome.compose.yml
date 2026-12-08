@@ -19,7 +19,7 @@ services:
     volumes:
       - ${PATH_NAVIDROME_DATA}:/data
       - ${PATH_NAVIDROME_CACHE}:/data/cache
-      - ${PATH_NAVIDROME_MUSIC}/library/music:/music:ro
+      - ${PATH_MEDIA}/library/music:/music:ro
       - /etc/localtime:/etc/localtime:ro
 
     security_opt: [no-new-privileges:true]

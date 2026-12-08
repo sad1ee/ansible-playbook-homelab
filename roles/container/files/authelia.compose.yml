@@ -33,7 +33,7 @@ services:
         condition: service_started
 
     security_opt: [no-new-privileges:true]
-    user: ${container_puid}:${container_pgid}
+    user: ${PUID}:${PGID}
 
     healthcheck:
       test: [CMD, /app/healthcheck.sh]

@@ -5,7 +5,7 @@ services:
     labels:
       traefik.enable: true
       traefik.http.routers.sonarr.rule: Host(`sonarr.${DOMAIN_BASE}`)
-      traefik.http.services.sonarr.loadbalancer.server.port: ${WEBUI_PORT_SONARR}
+      traefik.http.services.sonarr.loadbalancer.server.port: ${SONARR_WEBUI_PORT}
       traefik.http.routers.sonarr.middlewares: authelia@docker
 
       dev.dozzle.group: Arr
@@ -28,7 +28,7 @@ services:
           -q,
           --tries=1,
           --spider,
-          "http://127.0.0.1:${WEBUI_PORT_SONARR}",
+          "http://127.0.0.1:${SONARR_WEBUI_PORT}",
         ]
       interval: 300s
       timeout: 30s

@@ -1,8 +1,7 @@
 ---
 - name: container_compose | Select compose files
   ansible.builtin.set_fact:
-    container_list_compose_files:
-      "{{ container_list_compose_files | default([]) + [item | string + '.compose.yml'] }}"
+    container_list_compose_files: "{{ container_list_compose_files | default([]) + [item | string + '.compose.yml'] }}"
   loop: "{{ container_list }}"
   tags: [container, container_compose, container_files_and_compose]
 
@@ -10,7 +9,7 @@
   community.docker.docker_compose_v2:
     project_src: "{{ container_path_compose }}"
     files: "{{ container_list_compose_files }}"
-    # env_files: "env"
+    env_files: default.env
     project_name: services
     state: present
   tags: [container, container_compose, container_files_and_compose]

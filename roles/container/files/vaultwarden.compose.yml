@@ -11,7 +11,7 @@ services:
       dev.dozzle.group: Services
 
     environment:
-      DATABASE_URL: postgresql://vaultwarden:${VAULTWARDEN_DB_PASS}}@postgres:5432/vaultwarden
+      DATABASE_URL: postgresql://vaultwarden:${VAULTWARDEN_DB_PASS}@postgres:5432/vaultwarden
       PUSH_ENABLED: true
       PUSH_INSTALLATION_ID: ${VAULTWARDEN_PUSH_INSTALLATION_ID}
       PUSH_INSTALLATION_KEY: ${VAULTWARDEN_PUSH_INSTALLATION_KEY}
