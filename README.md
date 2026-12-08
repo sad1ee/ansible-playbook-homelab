@@ -14,7 +14,7 @@ for my OPNsense firewall.
 
 ## Installing terminfo for kitty on a remote
 
-'kitty +kitten ssh homeserver'
+`kitty +kitten ssh homeserver`
 
 ## Technologies
 
