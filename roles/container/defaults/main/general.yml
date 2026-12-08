@@ -11,4 +11,3 @@ container_tz: OverrideMeInGroupVars
 container_list: OverrideMeInGroupVars
 
 container_dozzle_hostname: OverrideMeInGroupVars
-# container_dozzle_remote_agent: OverrideMeInGroupVars

@@ -93,10 +93,6 @@ container_path:
 
   pgadmin: "{{ container_path_docker }}/pgadmin"
 
-  pihole:
-    pihole: "{{ container_path_docker }}/pihole/pihole"
-    dnsmasq: "{{ container_path_docker }}/pihole/dnsmasq"
-
   podsync:
     data: "{{ container_path_docker_cache }}/podsync"
     db: "{{ container_path_docker }}/podsync/db"

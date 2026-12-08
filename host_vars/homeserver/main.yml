@@ -62,7 +62,6 @@ container_list:
   - podsync
   - postgres
   - prowlarr
-  # - pyload
   - qbittorrent
   - radarr
   - recyclarr
@@ -75,5 +74,5 @@ container_list:
   - syncthing
   - tika
   - traefik
-  # - uptime-kuma
+  - uptime-kuma
   - vaultwarden
