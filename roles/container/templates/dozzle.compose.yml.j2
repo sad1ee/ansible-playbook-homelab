@@ -4,30 +4,29 @@ services:
 
     labels:
       traefik.enable: true
-      traefik.http.routers.dozzle.rule: Host(`dozzle.{{ container_domain_base }}`)
-      traefik.http.services.dozzle.loadbalancer.server.port: "8080"
+      traefik.http.routers.dozzle.rule: Host(`dozzle.${DOMAIN_BASE}`)
+      traefik.http.services.dozzle.loadbalancer.server.port: 8080
       traefik.http.routers.dozzle.middlewares: authelia-legacy@docker
 
       dev.dozzle.group: Administration
 
     environment:
       DOZZLE_LEVEL: info
-      DOCKER_HOST: "{{ container_docker_proxy_host }}"
+      DOCKER_HOST: ${DOCKER_PROXY_HOST}
       DOZZLE_HOSTNAME: homeserver
       DOZZLE_ENABLE_ACTIONS: true
       DOZZLE_NO_ANALYTICS: true
-      # DOZZLE_REMOTE_AGENT: "{ { container_dozzle_remote_agent } }"
       DOZZLE_AUTH_PROVIDER: forward-proxy
 
     volumes:
       - /etc/localtime:/etc/localtime:ro
-      - "{{ container_path.dozzle }}:/data"
+      - ${PATH_DOZZLE}:/data
 
     healthcheck:
-      test: [ CMD, /dozzle, healthcheck ]
+      test: [CMD, /dozzle, healthcheck]
       interval: 300s
       timeout: 30s
-      retries: "3"
+      retries: 3
       start_period: 60s
       start_interval: 2s
 

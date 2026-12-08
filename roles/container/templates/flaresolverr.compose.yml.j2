@@ -6,7 +6,7 @@ services:
       dev.dozzle.group: Arr
 
     environment:
-      TZ: "{{ container_tz }}"
+      TZ: ${TZ}
       LOG_LEVEL: info # debug, info
 
     container_name: flaresolverr
@@ -17,7 +17,7 @@ services:
       test: [CMD, curl, -sf, http://127.0.0.1:8191]
       interval: 300s
       timeout: 30s
-      retries: "3"
+      retries: 3
       start_period: 60s
       start_interval: 2s
 

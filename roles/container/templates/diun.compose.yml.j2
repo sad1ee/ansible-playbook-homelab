@@ -6,14 +6,12 @@ services:
       dev.dozzle.group: Backend
 
     environment:
-      TZ: "{{ container_tz }}"
+      TZ: ${TZ}
       LOG_LEVEL: info # info, debug
-      DIUN_PROVIDERS_DOCKER_ENDPOINT: "{{ container_docker_proxy_host }}"
-      DIUN_PROVIDERS_DOCKER: "true"
-      DIUN_PROVIDERS_DOCKER_WATCHBYDEFAULT: "true"
-      DIUN_PROVIDERS_DOCKER_WATCHSTOPPED: "true"
-
-      DIUN_PROVIDERS_FILE_FILENAME: /data/external.yml
+      DIUN_PROVIDERS_DOCKER_ENDPOINT: ${DOCKER_PROXY_HOST}
+      DIUN_PROVIDERS_DOCKER: true
+      DIUN_PROVIDERS_DOCKER_WATCHBYDEFAULT: true
+      DIUN_PROVIDERS_DOCKER_WATCHSTOPPED: true
 
       DIUN_WATCH_WORKERS: 20
       DIUN_WATCH_SCHEDULE: 0 */24 * * *
@@ -21,22 +19,22 @@ services:
       DIUN_WATCH_RUNONSTARTUP: false
 
       DIUN_NOTIF_NTFY_ENDPOINT: http://ntfy:2586
-      DIUN_NOTIF_NTFY_TOKEN: "{{ container_diun_ntfy_token }}"
+      DIUN_NOTIF_NTFY_TOKEN: ${DIUN_NTFY_TOKEN}
       DIUN_NOTIF_NTFY_TOPIC: diun
-      DIUN_NOTIF_NTFY_PRIORITY: "1"
+      DIUN_NOTIF_NTFY_PRIORITY: 1
       DIUN_NOTIF_NTFY_TAGS: whale
       DIUN_NOTIF_NTFY_TIMEOUT: 10s
 
     volumes:
-      - "{{ container_path.diun }}:/data"
+      - ${PATH_DIUN}:/data
 
     command: serve
 
     healthcheck:
-      test: [CMD, diun, --version]
+      test: [CMD, diun, healthcheck]
       interval: 300s
       timeout: 30s
-      retries: "3"
+      retries: 3
       start_period: 60s
       start_interval: 2s
 

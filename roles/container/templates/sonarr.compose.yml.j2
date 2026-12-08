@@ -4,28 +4,35 @@ services:
 
     labels:
       traefik.enable: true
-      traefik.http.routers.sonarr.rule: Host(`sonarr.{{ container_domain_base }}`)
-      traefik.http.services.sonarr.loadbalancer.server.port: "{{ container_webui_port.sonarr }}"
+      traefik.http.routers.sonarr.rule: Host(`sonarr.${DOMAIN_BASE}`)
+      traefik.http.services.sonarr.loadbalancer.server.port: ${WEBUI_PORT_SONARR}
       traefik.http.routers.sonarr.middlewares: authelia@docker
 
       dev.dozzle.group: Arr
 
     environment:
-      PUID: "{{ container_puid }}"
-      PGID: "{{ container_pgid }}"
-      TZ: "{{ container_tz }}"
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
 
     volumes:
-      - "{{ container_path.sonarr.config }}:/config"
-      - "{{ container_path.sonarr.cache }}:/config/MediaCover"
-      - "{{ container_path.media }}:/media"
+      - ${PATH_SONARR_CONFIG}:/config
+      - ${PATH_SONARR_CACHE}:/config/MediaCover
+      - ${PATH_MEDIA}:/media
 
     healthcheck:
       test:
-        [CMD, wget, -q, --tries=1, --spider, "http://127.0.0.1:{{ container_webui_port.sonarr}}"]
+        [
+          CMD,
+          wget,
+          -q,
+          --tries=1,
+          --spider,
+          "http://127.0.0.1:${WEBUI_PORT_SONARR}",
+        ]
       interval: 300s
       timeout: 30s
-      retries: "3"
+      retries: 3
       start_period: 60s
       start_interval: 2s
 

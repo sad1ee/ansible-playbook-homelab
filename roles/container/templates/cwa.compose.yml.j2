@@ -4,29 +4,29 @@ services:
 
     labels:
       traefik.enable: true
-      traefik.http.routers.cwa.rule: Host(`cwa.{{ container_domain_base }}`)
-      traefik.http.services.cwa.loadbalancer.server.port: "8083"
+      traefik.http.routers.cwa.rule: Host(`cwa.${DOMAIN_BASE}`)
+      traefik.http.services.cwa.loadbalancer.server.port: 8083
       traefik.http.routers.cwa.middlewares: authelia@docker
 
       dev.dozzle.group: Media
 
     environment:
-      PUID: "{{ container_puid }}"
-      PGID: "{{ container_pgid }}"
-      TZ: "{{ container_tz }}"
-      HARDCOVER_TOKEN: "{{ container_cwa_hardcover_token }}"
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+      HARDCOVER_TOKEN: ${CWA_HARDCOVER_TOKEN}
 
     volumes:
-      - "{{ container_path.calibre.config }}:/config"
-      - "{{ container_path.calibre.thumbnails }}:/config/thumbnails"
-      - "{{ container_path.calibre.ingest }}:/cwa-book-ingest"
-      - "{{ container_path.calibre.library }}:/calibre-library"
+      - ${PATH_CALIBRE_CONFIG}:/config
+      - ${PATH_CALIBRE_THUMBNAILS}:/config/thumbnails
+      - ${PATH_CALIBRE_INGEST}:/cwa-book-ingest
+      - ${PATH_CALIBRE_LIBRARY}:/calibre-library
 
     healthcheck:
       test: [CMD, curl, -sf, http://127.0.0.1:8083/health]
       interval: 300s
       timeout: 30s
-      retries: "3"
+      retries: 3
       start_period: 60s
       start_interval: 2s
 
@@ -42,6 +42,6 @@ networks:
   traefik:
     external: true
     name: traefik
-  lldap:
+  lldap: # TODO: switch to oidc
     external: true
     name: lldap

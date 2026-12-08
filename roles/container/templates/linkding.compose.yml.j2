@@ -4,40 +4,40 @@ services:
 
     labels:
       traefik.enable: true
-      traefik.http.routers.linkding.rule: Host(`linkding.{{ container_domain_base }}`)
-      traefik.http.services.linkding.loadbalancer.server.port: "9090"
+      traefik.http.routers.linkding.rule: Host(`linkding.${DOMAIN_BASE}`)
+      traefik.http.services.linkding.loadbalancer.server.port: 9090
       traefik.http.routers.linkding.middlewares: authelia@docker
 
       dev.dozzle.group: Services
 
     environment:
-      PUID: "{{ container_puid }}"
-      PGID: "{{ container_pgid }}"
-      TZ: "{{ container_tz }}"
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
       LD_ENABLE_OIDC: true
-      LD_CSRF_TRUSTED_ORIGINS: https://authelia.{{ container_domain_base }}
+      LD_CSRF_TRUSTED_ORIGINS: https://authelia.${DOMAIN_BASE}
       LD_DISABLE_LOGIN_FORM: true
       OIDC_RP_CLIENT_ID: linkding
-      OIDC_RP_CLIENT_SECRET: "{{ config_authelia_client_secret_linkding_plain }}"
-      OIDC_OP_AUTHORIZATION_ENDPOINT: https://authelia.{{ container_domain_base }}/api/oidc/authorization
-      OIDC_OP_TOKEN_ENDPOINT: https://authelia.{{ container_domain_base }}/api/oidc/token
-      OIDC_OP_USER_ENDPOINT: https://authelia.{{ container_domain_base }}/api/oidc/userinfo
-      OIDC_OP_JWKS_ENDPOINT: https://authelia.{{ container_domain_base }}/jwks.json
+      OIDC_RP_CLIENT_SECRET: ${AUTHELIA_CLIENT_SECRET_LINKDING_PLAIN}
+      OIDC_OP_AUTHORIZATION_ENDPOINT: https://authelia.${DOMAIN_BASE}/api/oidc/authorization
+      OIDC_OP_TOKEN_ENDPOINT: https://authelia.${DOMAIN_BASE}/api/oidc/token
+      OIDC_OP_USER_ENDPOINT: https://authelia.${DOMAIN_BASE}/api/oidc/userinfo
+      OIDC_OP_JWKS_ENDPOINT: https://authelia.${DOMAIN_BASE}/jwks.json
       LD_DB_ENGINE: postgres
       LD_DB_HOST: postgres
-      LD_DB_PORT: "5432"
+      LD_DB_PORT: 5432
       PAPERLESS_DBNAME: linkding
       LD_DB_USER: linkding
-      LD_DB_PASSWORD: "{{ container_linkding_db_pass }}"
+      LD_DB_PASSWORD: ${LINKDING_DB_PASS}
 
     volumes:
-      - "{{ container_path.linkding }}:/etc/linkding/data"
+      - ${PATH_LINKDING}:/etc/linkding/data
 
     healthcheck:
-      test: [ CMD, curl, -sf, http://127.0.0.1:9090 ]
+      test: [CMD, curl, -sf, http://127.0.0.1:9090]
       interval: 300s
       timeout: 30s
-      retries: "3"
+      retries: 3
       start_period: 60s
       start_interval: 2s
 

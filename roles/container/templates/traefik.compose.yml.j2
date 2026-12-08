@@ -1,46 +1,46 @@
 services:
   traefik:
-    image: traefik:v3.6
+    image: traefik:v3
 
     environment:
-      TZ: "{{ container_tz }}"
-      CF_DNS_API_TOKEN: "{{ container_cf_dns_api_token }}" # NOTE: Use secrets
-      DOCKER_HOST: "{{ container_docker_proxy_host }}"
+      TZ: ${TZ}
+      CF_DNS_API_TOKEN: ${CF_DNS_API_TOKEN}
+      DOCKER_HOST: ${DOCKER_PROXY_HOST}
 
     labels:
       traefik.enable: true
 
       # Dashboard
       traefik.http.routers.traefik.rule: >
-        Host(`traefik.{{ container_domain_base }}`) && PathPrefix(`/dashboard`) || Host(`traefik.{{ container_domain_base }}`) && PathPrefix(`/api`) || Host(`traefik.{{ container_domain_base }}`) && Path(`/`)
+        Host(`traefik.${DOMAIN_BASE}`) && PathPrefix(`/dashboard`) || Host(`traefik.${DOMAIN_BASE}`) && PathPrefix(`/api`) || Host(`traefik.${DOMAIN_BASE}`) && Path(`/`)
       traefik.http.routers.traefik.entrypoints: websecure
       traefik.http.routers.traefik.service: api@internal
       traefik.http.routers.traefik.middlewares: authelia@docker,traefik-dashboard-redirect
       traefik.http.middlewares.traefik-dashboard-redirect.redirectregex.regex: ^/$
       traefik.http.middlewares.traefik-dashboard-redirect.redirectregex.replacement: /dashboard/
-      traefik.http.middlewares.traefik-dashboard-redirect.redirectregex.permanent: "true"
+      traefik.http.middlewares.traefik-dashboard-redirect.redirectregex.permanent: true
 
       # Wildcard cert configuration
       traefik.http.routers.traefik.tls: true
       traefik.http.routers.traefik.tls.certresolver: cloudflare
-      traefik.http.routers.traefik.tls.domains[0].main: "{{ container_domain_base }}"
-      traefik.http.routers.traefik.tls.domains[0].sans: "*.{{ container_domain_base }}"
+      traefik.http.routers.traefik.tls.domains[0].main: ${DOMAIN_BASE}
+      traefik.http.routers.traefik.tls.domains[0].sans: "*.${DOMAIN_BASE}"
 
       # App Labels
       dev.dozzle.group: Administration
 
     volumes:
-      - "{{ container_path.traefik.config }}/acme.json:/certs/acme.json:rw"
-      - "{{ container_path.traefik.config }}/traefik.yml:/etc/traefik/traefik.yml:ro"
-      - "{{ container_path.traefik.config }}/dynamic:/etc/traefik/dynamic:rw"
-      - "{{ container_path.traefik.plugins }}:/plugins-storage:rw"
+      - ${PATH_TRAEFIK_CONFIG}/acme.json:/certs/acme.json:rw
+      - ${PATH_TRAEFIK_CONFIG}/traefik.yml:/etc/traefik/traefik.yml:ro
+      - ${PATH_TRAEFIK_CONFIG}/dynamic:/etc/traefik/dynamic:rw
+      - ${PATH_TRAEFIK_PLUGINS}:/plugins-storage:rw
 
     ports:
       - 80:80
       - 443:443
 
     security_opt: [no-new-privileges:true]
-    user: "{{ container_puid }}:{{ container_pgid }}"
+    user: ${PUID}:${PGID}
 
     depends_on:
       docker-proxy:
@@ -55,7 +55,7 @@ services:
       test: [CMD, traefik, healthcheck]
       interval: 60s
       timeout: 30s
-      retries: "3"
+      retries: 3
       start_period: 60s
       start_interval: 5s
 
@@ -64,11 +64,11 @@ services:
     restart: unless-stopped
 
     extra_hosts:
-      - host.docker.internal:{{ container_traefik_network.gateway }}
+      - host.docker.internal:${TRAEFIK_NETWORK_GATEWAY}
 
     networks:
       traefik:
-        ipv4_address: "{{ container_traefik_network.traefik }}"
+        ipv4_address: ${TRAEFIK_NETWORK_TRAEFIK}
       docker-proxy:
       lldap:
       sablier:

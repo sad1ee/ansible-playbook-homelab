@@ -6,24 +6,24 @@ services:
       dev.dozzle.group: Acquisition
 
     environment:
-      PUID: "{{ container_puid }}"
-      PGID: "{{ container_pgid }}"
-      TZ: "{{ container_tz }}"
-      WEBUI_PORT: "{{ container_webui_port.qbittorrent }}"
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+      WEBUI_PORT: ${WEBUI_PORT_QBITTORRENT}
 
     volumes:
-      - "{{ container_path.qbittorrent}}:/config"
-      - "{{ container_path.media }}:/media"
+      - ${PATH_QBITTORRENT}:/config
+      - ${PATH_MEDIA}:/media
 
     depends_on:
       gluetun:
         condition: service_healthy
 
     healthcheck:
-      test: [CMD, ping, -c, "1", gluetun]
+      test: [CMD, ping, -c, 1, gluetun]
       interval: 300s
       timeout: 30s
-      retries: "3"
+      retries: 3
       start_period: 60s
       start_interval: 2s
 

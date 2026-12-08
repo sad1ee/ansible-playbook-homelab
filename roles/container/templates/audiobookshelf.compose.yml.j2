@@ -4,33 +4,33 @@ services:
 
     labels:
       traefik.enable: true
-      traefik.http.routers.audiobookshelf.rule: Host(`audiobookshelf.{{ container_domain_base }}`)
-      traefik.http.services.audiobookshelf.loadbalancer.server.port: "80"
+      traefik.http.routers.audiobookshelf.rule: Host(`audiobookshelf.${container_domain_base }`)
+      traefik.http.services.audiobookshelf.loadbalancer.server.port: 80
       traefik.http.routers.audiobookshelf.middlewares: authelia@docker
 
       dev.dozzle.group: Media
 
     environment:
-      TZ: "{{ container_tz }}"
+      TZ: ${container_tz}
       SSRF_REQUEST_FILTER_WHITELIST: podsync
-      PODCAST_DOWNLOAD_TIMEOUT: 1800000 # equals 30 minutes in ms
 
     volumes:
-      - "{{ container_path.audiobookshelf.config }}:/config"
-      - "{{ container_path.audiobookshelf.metadata }}:/metadata"
-      - "{{ container_path.audiobookshelf.cache }}:/metadata/cache"
-      - "{{ container_path.audiobookshelf.streams }}:/metadata/streams"
-      - "{{ container_path.media }}/library/audiobooks:/audiobooks:ro"
-      - "{{ container_path.media }}/library/podcasts:/podcasts"
+      - ${PATH_AUDIOBOOKSHELF_CONFIG}:/config
+      - ${PATH_AUDIOBOOKSHELF_METADATA}:/metadata
+      - ${PATH_AUDIOBOOKSHELF_CACHE}:/metadata/cache
+      - ${PATH_AUDIOBOOKSHELF_STREAMS}:/metadata/streams
+      - ${PATH_MEDIA}/library/audiobooks:/audiobooks:ro
+      - ${PATH_MEDIA}/library/podcasts:/podcasts
 
-    security_opt: [ no-new-privileges:true ]
-    user: "{{ container_puid }}:{{ container_pgid }}"
+    security_opt: [no-new-privileges:true]
+    user: ${container_puid}:{container_pgid}
 
     healthcheck:
-      test: [ CMD, wget, -q, --tries=1, --spider, http://127.0.0.1:80/healthcheck ]
+      test:
+        [CMD, wget, -q, --tries=1, --spider, http://127.0.0.1:80/healthcheck]
       interval: 300s
       timeout: 30s
-      retries: "3"
+      retries: 3
       start_period: 60s
       start_interval: 2s
 

@@ -1,28 +1,40 @@
 services:
   beszel-agent:
-    image: henrygd/beszel-agent:latest
+    image: henrygd/beszel-agent-intel:latest
 
     labels:
       dev.dozzle.group: Backend
 
     environment:
-      LOG_LEVEL: info # debug, info, warn, error
-      DOCKER_HOST: tcp://localhost:2375
-      LISTEN: "45876"
-      HUB_URL: https://beszel.{{ container_domain_base }}
-      KEY: "{{ container_beszel_key }}"
-      TOKEN: "{{ container_beszel_token }}"
+      LOG_LEVEL: debug # debug, info, warn, error
+      LISTEN: /beszel_socket/beszel.sock
+      HUB_URL: https://beszel.${DOMAIN_BASE}
+      KEY: ${BESZEL_KEY}
+      TOKEN: ${BESZEL_TOKEN}
       DISK_USAGE_CACHE: 24h
+      PACKAGE_UPDATES_INTERVAL: 12h
+      DOCKER_HOST:
+      DOCKER_IMAGE_CHECK: false
+      SKIP_WIFI: true
+      SKIP_SYSTEMD_LOGS: true
 
     volumes:
-      - "{{ container_path.beszel_agent }}:/var/lib/beszel-agent"
+      - ${PATH_BESZEL_AGENT}:/var/lib/beszel-agent
+      - ${PATH_BESZEL}/beszel_socket:/beszel_socket
       - /var/run/dbus/system_bus_socket:/var/run/dbus/system_bus_socket:ro
       - /etc/localtime:/etc/localtime:ro
-      # NOTE: Use ansible facts for device names
-      - /mnt/ssd1/.beszel:/extra-filesystems/nvme0n1p1__ssd1:ro
+      - /mnt/ssd1/.beszel:/extra-filesystems/sdb1__ssd1:ro
       - /mnt/hdd1/.beszel:/extra-filesystems/sdc1__hdd1:ro
       - /mnt/hdd2/.beszel:/extra-filesystems/sdd1__hdd2:ro
-      - /mnt/parity1/.beszel:/extra-filesystems/sdb1__parity1:ro
+      - /mnt/parity1/.beszel:/extra-filesystems/sde1__parity1:ro
+
+    devices:
+      - /dev/dri/card1:/dev/dri/card1
+      - /dev/sda:/dev/sda
+      - /dev/sdb:/dev/sdb
+      - /dev/sdc:/dev/sdc
+      - /dev/sdd:/dev/sdd
+      - /dev/sde:/dev/sde
 
     security_opt:
       - apparmor:unconfined
@@ -33,10 +45,10 @@ services:
       - SYS_ADMIN
 
     healthcheck:
-      test: [ CMD, /agent, health ]
+      test: [CMD, /agent, health]
       interval: 300s
       timeout: 30s
-      retries: "3"
+      retries: 3
       start_period: 60s
       start_interval: 2s
 

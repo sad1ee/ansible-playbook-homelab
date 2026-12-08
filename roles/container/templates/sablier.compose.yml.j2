@@ -7,7 +7,6 @@ services:
 
     environment:
       LOGGING_LEVEL: info # info, debug
-      # DOCKER_HOST: "{{ container_docker_proxy_host }}"
       PROVIDER_NAME: docker
       PROVIDER_NAME_STRATEGY: stop
       SERVER_PORT: 10000
@@ -31,10 +30,10 @@ services:
     #     condition: service_healthy
 
     healthcheck:
-      test: [ CMD, sablier, health ]
+      test: [CMD, sablier, health]
       interval: 300s
       timeout: 30s
-      retries: "3"
+      retries: 3
       start_period: 60s
       start_interval: 2s
 
@@ -44,7 +43,6 @@ services:
 
     networks:
       - sablier
-      # - docker-proxy
 
 networks:
   sablier:

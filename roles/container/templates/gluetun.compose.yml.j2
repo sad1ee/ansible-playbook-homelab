@@ -5,35 +5,35 @@ services:
     labels:
       traefik.enable: true
 
-      traefik.http.routers.shelfmark.rule: Host(`shelfmark.{{ container_domain_base }}`)
+      traefik.http.routers.shelfmark.rule: Host(`shelfmark.${DOMAIN_BASE}`)
       traefik.http.routers.shelfmark.service: shelfmark
-      traefik.http.services.shelfmark.loadbalancer.server.port: "{{ container_webui_port.shelfmark }}"
+      traefik.http.services.shelfmark.loadbalancer.server.port: ${WEBUI_PORT_SHELFMARK}
       traefik.http.routers.shelfmark.middlewares: authelia@docker, sablier-shelfmark@file
 
-      traefik.http.routers.qbittorrent.rule: Host(`qbittorrent.{{ container_domain_base }}`)
+      traefik.http.routers.qbittorrent.rule: Host(`qbittorrent.${DOMAIN_BASE}`)
       traefik.http.routers.qbittorrent.service: qbittorrent
-      traefik.http.services.qbittorrent.loadbalancer.server.port: "{{ container_webui_port.qbittorrent }}"
+      traefik.http.services.qbittorrent.loadbalancer.server.port: ${WEB_PORT_QBITTORRENT}
       traefik.http.routers.qbittorrent.middlewares: authelia@docker
 
       dev.dozzle.group: Acquisition
 
     environment:
-      PUID: "{{ container_puid }}"
-      PGID: "{{ container_pgid }}"
-      TZ: "{{ container_tz }}"
+      PUID: ${container_puid}
+      PGID: ${container_pgid}
+      TZ: ${container_tz}
       LOGLEVEL: debug # debug, info, warning, error
       VPN_SERVICE_PROVIDER: protonvpn
       VPN_TYPE: wireguard
-      WIREGUARD_PRIVATE_KEY: "{{ container_gluetun_wireguard_key }}"
+      WIREGUARD_PRIVATE_KEY: ${GLUETUN_WIREGUARD_KEY}
       SERVER_COUNTRIES: Germany
-      PORT_FORWARD_ONLY: "on"
-      VPN_PORT_FORWARDING: "on"
+      PORT_FORWARD_ONLY: on
+      VPN_PORT_FORWARDING: on
       VPN_PORT_FORWARDING_PROVIDER: protonvpn
       UPDATER_PERIOD: 24h
-      UPDATER_PROTONVPN_EMAIL: "{{ container_gluetun_protonvpn_email }}"
-      UPDATER_PROTONVPN_PASSWORD: "{{ container_gluetun_protonvpn_password }}"
-      VPN_PORT_FORWARDING_UP_COMMAND: '/bin/sh -c ''wget -O- --retry-connrefused --post-data {% raw %}"json={"listen_port":{{PORT}},"current_network_interface":"{{VPN_INTERFACE}}","random_port":false,"upnp":false }" {% endraw %} http://127.0.0.1:{{ container_webui_port.qbittorrent }}/api/v2/app/setPreferences 2>&1'''
-      VPN_PORT_FORWARDING_DOWN_COMMAND: '/bin/sh -c ''wget -O- --retry-connrefused --post-data {% raw %}"json={"listen_port":0,"current_network_interface":"lo" }"{% endraw %} http://127.0.0.1:{{ container_webui_port.qbittorrent }}/api/v2/app/setPreferences 2>&1'''
+      UPDATER_PROTONVPN_EMAIL: ${GLUETUN_PROTONVPN_EMAIL}
+      UPDATER_PROTONVPN_PASSWORD: ${GLUETUN_PROTONVPN_PASSWORD}
+      VPN_PORT_FORWARDING_UP_COMMAND: '/bin/sh -c ''wget -O- --retry-connrefused --post-data "json={"listen_port":{{PORT}},"current_network_interface":"{{VPN_INTERFACE}}","random_port":false,"upnp":false }" http://127.0.0.1:${WEBUI_PORT_QBITTORRENT}/api/v2/app/setPreferences 2>&1'''
+      VPN_PORT_FORWARDING_DOWN_COMMAND: '/bin/sh -c ''wget -O- --retry-connrefused --post-data "json={"listen_port":0,"current_network_interface":"lo" }" http://127.0.0.1:${WEBUI_PORT_QBITTORRENT}/api/v2/app/setPreferences 2>&1'''
 
     devices:
       - /dev/net/tun:/dev/net/tun
@@ -42,10 +42,10 @@ services:
       - NET_ADMIN
 
     healthcheck:
-      test: [ CMD, /gluetun-entrypoint, healthcheck ]
+      test: [CMD, /gluetun-entrypoint, healthcheck]
       interval: 300s
       timeout: 30s
-      retries: "3"
+      retries: 3
       start_period: 60s
       start_interval: 2s
 

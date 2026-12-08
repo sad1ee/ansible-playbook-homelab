@@ -1,14 +1,14 @@
 services:
   gotenberg:
-    image: docker.io/gotenberg/gotenberg:8.25
+    image: docker.io/gotenberg/gotenberg:8.38
 
     labels:
       dev.dozzle.group: Backend
 
     command:
       - gotenberg
-      - --chromium-disable-javascript=true
-      - --chromium-allow-list=file:///tmp/.*
+      - "--chromium-disable-javascript=true"
+      - "--chromium-allow-list=^file:///tmp/.*"
 
     volumes:
       - /etc/localtime:/etc/localtime:ro
@@ -17,7 +17,7 @@ services:
       test: [CMD, curl, -sf, http://127.0.0.1:3000/health]
       interval: 300s
       timeout: 30s
-      retries: "3"
+      retries: 3
       start_period: 60s
       start_interval: 2s
 

@@ -4,33 +4,33 @@ services:
 
     labels:
       traefik.enable: true
-      traefik.http.routers.freshrss.rule: Host(`freshrss.{{ container_domain_base }}`)
-      traefik.http.services.freshrss.loadbalancer.server.port: "80"
+      traefik.http.routers.freshrss.rule: Host(`freshrss.${DOMAIN_BASE}`)
+      traefik.http.services.freshrss.loadbalancer.server.port: 80
       traefik.http.routers.freshrss.middlewares: authelia@docker
 
       dev.dozzle.group: Services
 
     environment:
-      TZ: "{{ container_tz }}"
+      TZ: ${TZ}
       CRON_MIN: 13,43
-      BASE_URL: https://freshrss.{{ container_domain_base }}
+      BASE_URL: https://freshrss.${DOMAIN_BASE}
       OIDC_ENABLED: 1
-      OIDC_PROVIDER_METADATA_URL: https://authelia.{{ container_domain_base }}/.well-known/openid-configuration
+      OIDC_PROVIDER_METADATA_URL: https://authelia.${DOMAIN_BASE}/.well-known/openid-configuration
       OIDC_CLIENT_ID: freshrss
-      OIDC_CLIENT_SECRET: "{{ config_authelia_client_secret_freshrss_plain }}"
-      OIDC_CLIENT_CRYPTO_KEY: "{{ container_freshrss_crypto_key }}"
+      OIDC_CLIENT_SECRET: ${AUTHELIA_CLIENT_SECRET_FRESHRSS_PLAIN}
+      OIDC_CLIENT_CRYPTO_KEY: ${FRESHRSS_CRYPTO_KEY}
       OIDC_REMOTE_USER_CLAIM: preferred_username
       OIDC_SCOPES: openid groups email profile
       OIDC_X_FORWARDED_HEADERS: X-Forwarded-Host X-Forwarded-Port X-Forwarded-Proto
 
     volumes:
-      - "{{ container_path.freshrss }}:/var/www/FreshRSS/data"
+      - ${PATH_FRESHRSS}:/var/www/FreshRSS/data"
 
     healthcheck:
-      test: [ CMD, cli/health.php ]
+      test: [CMD, cli/health.php]
       interval: 300s
       timeout: 30s
-      retries: "3"
+      retries: 3
       start_period: 60s
       start_interval: 2s
 

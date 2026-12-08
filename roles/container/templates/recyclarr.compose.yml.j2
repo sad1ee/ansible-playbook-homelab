@@ -6,19 +6,19 @@ services:
       dev.dozzle.group: Arr
 
     environment:
-      TZ: "{{ container_tz }}"
+      TZ: ${TZ}
 
     volumes:
-      - "{{ container_path.recyclarr }}:/config"
+      - ${PATH_RECYCLARR}:/config
 
-    security_opt: [ no-new-privileges:true ]
-    user: "{{ container_puid }}:{{ container_pgid }}"
+    security_opt: [no-new-privileges:true]
+    user: ${PUID}:${PGID}
 
     healthcheck:
-      test: [ CMD, recyclarr, -v ]
+      test: [CMD, recyclarr, -v]
       interval: 300s
       timeout: 30s
-      retries: "3"
+      retries: 3
       start_period: 60s
       start_interval: 2s
 

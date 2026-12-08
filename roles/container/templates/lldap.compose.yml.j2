@@ -4,35 +4,36 @@ services:
 
     labels:
       traefik.enable: true
-      traefik.http.routers.lldap.rule: Host(`lldap.{{ container_domain_base }}`)
-      traefik.http.services.lldap.loadbalancer.server.port: "17170"
+      traefik.http.routers.lldap.rule: Host(`lldap.${DOMAIN_BASE}`)
+      traefik.http.services.lldap.loadbalancer.server.port: 17170
       traefik.http.routers.lldap.middlewares: authelia@docker
       traefik.docker.network: lldap
 
       dev.dozzle.group: Administration
 
     environment:
-      TZ: "{{ container_tz }}"
-      LLDAP_JWT_SECRET: "{{ container_lldap_jwt_secret }}"
-      LLDAP_KEY_SEED: "{{ container_lldap_key_seed }}"
-      LLDAP_LDAP_BASE_DN: dc={{ container_domain_base_seperated[0] }},dc={{ container_domain_base_seperated[1] }}
-      LLDAP_DATABASE_URL: postgres://lldap:{{ container_lldap_db_pass }}@postgres/lldap
+      TZ: ${TZ}
+      LLDAP_JWT_SECRET: ${LLDAP_JWT_SECRET}
+      LLDAP_KEY_SEED: ${LLDAP_KEY_SEED}
+      LLDAP_LDAP_BASE_DN: dc=${LLDAP_BASE_DN_1},dc=${LLDAP_BASE_DN_2}
+      LLDAP_DATABASE_URL: postgres://lldap:${LLDAP_DB_PASS}@postgres/lldap
 
     security_opt: [no-new-privileges:true]
-    user: "{{ container_puid }}:{{ container_pgid }}"
+    user: ${PUID}:${PGID}
 
     depends_on:
       postgres:
         condition: service_healthy
 
     volumes:
-      - "{{ container_path.lldap }}:/data"
+      - ${PATH_LLDAP}:/data
 
     healthcheck:
-      test: [CMD, /app/lldap, healthcheck, --config-file, /data/lldap_config.toml]
+      test:
+        [CMD, /app/lldap, healthcheck, --config-file, /data/lldap_config.toml]
       interval: 300s
       timeout: 30s
-      retries: "3"
+      retries: 3
       start_period: 60s
       start_interval: 2s
 

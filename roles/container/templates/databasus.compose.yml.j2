@@ -4,24 +4,23 @@ services:
 
     labels:
       traefik.enable: true
-      traefik.http.routers.databasus.rule: Host(`databasus.{{ container_domain_base }}`)
-      traefik.http.services.databasus.loadbalancer.server.port: "4005"
-      traefik.http.routers.databasus.middlewares: "authelia@docker" # TODO: fix login loop
+      traefik.http.routers.databasus.rule: Host(`databasus.${DOMAIN_BASE}`)
+      traefik.http.services.databasus.loadbalancer.server.port: 4005
+      traefik.http.routers.databasus.middlewares: authelia@docker
 
       dev.dozzle.group: Administration
 
     environment:
-      TZ: "{{ container_tz }}"
+      TZ: ${TZ}
 
     volumes:
-      - "{{ container_path.databasus }}:/databasus-data"
+      - ${PATH_DATABASUS}:/databasus-data
 
     healthcheck:
       test: [CMD, databasus, healthcheck]
-      # test: [ CMD, curl, -sf, http://127.0.0.1:4005/api/v1/system/health ]
       interval: 300s
       timeout: 30s
-      retries: "3"
+      retries: 3
       start_period: 60s
       start_interval: 2s
 

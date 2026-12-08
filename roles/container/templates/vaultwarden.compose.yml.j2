@@ -4,32 +4,32 @@ services:
 
     labels:
       traefik.enable: true
-      traefik.http.routers.vaultwarden.rule: Host(`vaultwarden.{{ container_domain_base }}`)
-      traefik.http.services.vaultwarden.loadbalancer.server.port: "80"
+      traefik.http.routers.vaultwarden.rule: Host(`vaultwarden.${DOMAIN_BASE}`)
+      traefik.http.services.vaultwarden.loadbalancer.server.port: 80
       traefik.http.routers.vaultwarden.middlewares: authelia@docker
 
       dev.dozzle.group: Services
 
     environment:
-      DATABASE_URL: postgresql://vaultwarden:{{ container_vaultwarden_db_pass }}@postgres:5432/vaultwarden
+      DATABASE_URL: postgresql://vaultwarden:${VAULTWARDEN_DB_PASS}}@postgres:5432/vaultwarden
       PUSH_ENABLED: true
-      PUSH_INSTALLATION_ID: "{{ container_vaultwarden_push_installation_id }}"
-      PUSH_INSTALLATION_KEY: "{{ container_vaultwarden_push_installation_key }}"
+      PUSH_INSTALLATION_ID: ${VAULTWARDEN_PUSH_INSTALLATION_ID}
+      PUSH_INSTALLATION_KEY: ${VAULTWARDEN_PUSH_INSTALLATION_KEY}
       PUSH_RELAY_URI: https://api.bitwarden.eu
       PUSH_IDENTITY_URI: https://identity.bitwarden.eu
 
     volumes:
-      - "{{ container_path.vaultwarden }}:/data"
+      - ${PATH_VAULTWARDEN}:/data
       - /etc/localtime:/etc/localtime:ro
 
-    security_opt: [ no-new-privileges:true ]
-    user: "{{ container_puid }}:{{ container_pgid }}"
+    security_opt: [no-new-privileges:true]
+    user: ${PUID}:${PGID}
 
     healthcheck:
-      test: [ CMD, curl, -sf, http://127.0.0.1:80/alive ]
+      test: [CMD, curl, -sf, http://127.0.0.1:80/alive]
       interval: 300s
       timeout: 30s
-      retries: "3"
+      retries: 3
       start_period: 60s
       start_interval: 2s
 

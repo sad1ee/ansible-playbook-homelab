@@ -1,37 +1,39 @@
 services:
   jellyfin:
     image: lscr.io/linuxserver/jellyfin:latest
-    # image: "jellyfin/jellyfin:latest"
 
     labels:
       traefik.enable: true
-      traefik.http.routers.jellyfin.rule: Host(`jellyfin.{{ container_domain_base }}`)
-      traefik.http.services.jellyfin.loadbalancer.server.port: "8096"
+      traefik.http.routers.jellyfin.rule: Host(`jellyfin.${DOMAIN_BASE}`)
+      traefik.http.services.jellyfin.loadbalancer.server.port: 8096
       traefik.http.routers.jellyfin.middlewares: authelia@docker
 
       dev.dozzle.group: Media
 
     environment:
-      PUID: "{{ container_puid }}"
-      PGID: "{{ container_pgid }}"
-      TZ: "{{ container_tz }}"
-      # DOCKER_MODS: linuxserver/mods:jellyfin-opencl-intel
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+      DOCKER_MODS: linuxserver/mods:jellyfin-opencl-intel
 
     volumes:
-      - "{{ container_path.jellyfin.config }}:/config"
-      - "{{ container_path.jellyfin.cache }}:/config/cache"
-      - "{{ container_path.jellyfin.dot_cache }}:/config/.cache"
-      - "{{ container_path.jellyfin.transcodes }}:/config/data/transcodes"
-      - "{{ container_path.media }}/library:/media/library"
+      - ${PATH_JELLYFIN_CONFIG}:/config
+      - ${PATH_JELLYFIN_CACHE}:/config/cache
+      - ${PATH_JELLYFIN_DOT_CACHE}:/config/.cache
+      - ${PATH_JELLYFIN_TRANSCODES}:/config/data/transcodes
+      - ${PATH_MEDIA}/library:/media/library
 
     devices:
-      - /dev/dri:/dev/dri
+      - /dev/dri/renderD128:/dev/dri/renderD128
+
+    group_add:
+      - 993
 
     healthcheck:
-      test: [ CMD, curl, -sf, http://127.0.0.1:8096/health ]
+      test: [CMD, curl, -sf, http://127.0.0.1:8096/health]
       interval: 300s
       timeout: 30s
-      retries: "3"
+      retries: 3
       start_period: 60s
       start_interval: 2s
 

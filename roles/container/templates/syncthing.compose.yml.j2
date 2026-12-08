@@ -4,31 +4,29 @@ services:
 
     labels:
       traefik.enable: true
-      traefik.http.routers.syncthing.rule: Host(`syncthing.{{ container_domain_base }}`)
-      traefik.http.services.syncthing.loadbalancer.server.port: "8384"
+      traefik.http.routers.syncthing.rule: Host(`syncthing.${DOMAIN_BASE}`)
+      traefik.http.services.syncthing.loadbalancer.server.port: 8384
       traefik.http.routers.syncthing.middlewares: authelia@docker
 
       dev.dozzle.group: Services
 
     environment:
-      PUID: "{{ container_puid }}"
-      PGID: "{{ container_pgid }}"
-      TZ: "{{ container_tz }}"
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
 
     volumes:
-      - "{{ container_path.syncthing.config }}:/config"
-      - "{{ container_path.syncthing.data }}:/sync"
+      - ${PATH_SYNCTHING_CONFIG}:/config
+      - ${PATH_SYNCTHING_DATA}:/sync
 
     ports:
       - 22000:22000/tcp
-      # - 22000:22000/udp
-      # - 21027:21027/udp
 
     healthcheck:
       test: [CMD, wget, -q, --tries=1, --spider, http://127.0.0.1:8384]
       interval: 300s
       timeout: 30s
-      retries: "3"
+      retries: 3
       start_period: 60s
       start_interval: 2s
 

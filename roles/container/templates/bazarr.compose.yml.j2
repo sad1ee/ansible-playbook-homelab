@@ -4,27 +4,27 @@ services:
 
     labels:
       traefik.enable: true
-      traefik.http.routers.bazarr.rule: Host(`bazarr.{{ container_domain_base }}`)
-      traefik.http.services.bazarr.loadbalancer.server.port: "6767"
+      traefik.http.routers.bazarr.rule: Host(`bazarr.${DOMAIN_BASE}`)
+      traefik.http.services.bazarr.loadbalancer.server.port: 6767
       traefik.http.routers.bazarr.middlewares: authelia@docker
 
       dev.dozzle.group: Arr
 
     environment:
-      PUID: "{{ container_puid }}"
-      PGID: "{{ container_pgid }}"
-      TZ: "{{ container_tz }}"
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
 
     volumes:
-      - "{{ container_path.bazarr.config }}:/config"
-      - "{{ container_path.bazarr.cache }}:/config/cache"
-      - "{{ container_path.media }}/library:/media/library"
+      - ${PATH_BAZARR_CONFIG}:/config
+      - ${PATH_BAZARR_CACHE}:/config/cache
+      - ${PATH_MEDIA}/library:/media/library
 
     healthcheck:
       test: [CMD, wget, -q, --tries=1, --spider, http://127.0.0.1:6767]
       interval: 300s
       timeout: 30s
-      retries: "3"
+      retries: 3
       start_period: 60s
       start_interval: 2s
 

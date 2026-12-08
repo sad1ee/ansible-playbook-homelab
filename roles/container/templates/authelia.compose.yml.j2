@@ -4,30 +4,25 @@ services:
 
     labels:
       traefik.enable: true
-      traefik.http.routers.authelia.rule: Host(`authelia.{{ container_domain_base }}`)
-      traefik.http.services.authelia.loadbalancer.server.port: "9091"
+      traefik.http.routers.authelia.rule: Host(`authelia.${DOMAIN_BASE}`)
+      traefik.http.services.authelia.loadbalancer.server.port: 9091
 
       traefik.http.middlewares.authelia.forwardAuth.address: http://authelia:9091/api/authz/forward-auth
       traefik.http.middlewares.authelia.forwardAuth.trustForwardHeader: true
       traefik.http.middlewares.authelia.forwardauth.maxResponseBodySize: 1048576
 
-      traefik.http.middlewares.authelia-legacy.forwardauth.address: http://authelia:9091/api/verify?rd=https://authelia.{{ container_domain_base }}
-      traefik.http.middlewares.authelia-legacy.forwardauth.trustForwardHeader: "true"
-      traefik.http.middlewares.authelia-legacy.forwardauth.authResponseHeaders: Remote-User
+      traefik.http.middlewares.authelia-legacy.forwardauth.address: http://authelia:9091/api/verify?rd=https://authelia.${DOMAIN_BASE}
+      traefik.http.middlewares.authelia-legacy.forwardauth.trustForwardHeader: true
       traefik.http.middlewares.authelia-legacy.forwardauth.maxResponseBodySize: 1048576
-
-      # traefik.http.middlewares.authelia-basic.forwardauth.address:
-      #   http://authelia:9091/api/verify?auth=basic
-      # traefik.http.middlewares.authelia-basic.forwardauth.trustForwardHeader: "true"
-      # traefik.http.middlewares.authelia-basic.forwardauth.authResponseHeaders: Remote-User
+      traefik.http.middlewares.authelia-legacy.forwardauth.authResponseHeaders: Remote-User
 
       dev.dozzle.group: Administration
 
     environment:
-      TZ: "{{ container_tz }}"
+      TZ: ${TZ}
 
     volumes:
-      - "{{ container_path.authelia }}:/config"
+      - ${PATH_AUTHELIA}:/config
 
     depends_on:
       postgres:
@@ -38,13 +33,13 @@ services:
         condition: service_started
 
     security_opt: [no-new-privileges:true]
-    user: "{{ container_puid }}:{{ container_pgid }}"
+    user: ${container_puid}:${container_pgid}
 
     healthcheck:
       test: [CMD, /app/healthcheck.sh]
       interval: 300s
       timeout: 30s
-      retries: "3"
+      retries: 3
       start_period: 60s
       start_interval: 2s
 

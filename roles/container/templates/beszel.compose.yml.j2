@@ -4,26 +4,29 @@ services:
 
     labels:
       traefik.enable: true
-      traefik.http.routers.beszel.rule: Host(`beszel.{{ container_domain_base }}`)
-      traefik.http.services.beszel.loadbalancer.server.port: "8090"
+      traefik.http.routers.beszel.rule: Host(`beszel.${DOMAIN_BASE}`)
+      traefik.http.services.beszel.loadbalancer.server.port: 8090
       traefik.http.routers.beszel.middlewares: authelia@docker
 
       dev.dozzle.group: Administration
 
     environment:
-      APP_URL: https://beszel.{{ container_domain_base }}
+      APP_URL: https://beszel.${DOMAIN_BASE}
+      # TODO: add uptime kuma here -> HEARTBEAT_URL:
       DISABLE_PASSWORD_AUTH: true
       USER_CREATION: true
+      OAUTH_DISABLE_POPUP: true
 
     volumes:
-      - "{{ container_path.beszel }}:/beszel_data"
+      - ${PATH_BESZEL}:/beszel_data
+      - ${PATH_BESZEL}/beszel_socket:/beszel_socket
       - /etc/localtime:/etc/localtime:ro
 
     healthcheck:
       test: [CMD, /beszel, health, --url, http://localhost:8090]
       interval: 300s
       timeout: 30s
-      retries: "3"
+      retries: 3
       start_period: 60s
       start_interval: 2s
 

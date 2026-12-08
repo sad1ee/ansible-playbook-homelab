@@ -1,35 +1,35 @@
 services:
   immich:
-    image: ghcr.io/immich-app/immich-server:v2
+    image: ghcr.io/immich-app/immich-server:v3
 
     labels:
       traefik.enable: true
-      traefik.http.routers.immich.rule: Host(`immich.{{ container_domain_base }}`)
-      traefik.http.services.immich.loadbalancer.server.port: "2283"
+      traefik.http.routers.immich.rule: Host(`immich.${DOMAIN_BASE}`)
+      traefik.http.services.immich.loadbalancer.server.port: 2283
       traefik.http.routers.immich.middlewares: authelia@docker
 
       dev.dozzle.group: Services
 
     environment:
-      TZ: "{{ container_tz }}"
+      TZ: ${TZ}
       IMMICH_LOG_LEVEL: log # debug, log
       DB_HOSTNAME: immich-db
-      DB_PORT: "5432"
+      DB_PORT: 5432
       DB_DATABASE_NAME: immich
       DB_USERNAME: postgres
-      DB_PASSWORD: "{{ container_immich_db_pass }}"
+      DB_PASSWORD: ${IMMICH_DB_PASS}
       REDIS_HOSTNAME: redis
-      REDIS_PORT: "6379"
-      REDIS_DBINDEX: "2"
+      REDIS_PORT: 6379
+      REDIS_DBINDEX: 2
 
     volumes:
-      - "{{ container_path.immich.data }}:/data"
+      - ${PATH_IMMICH_DATA}:/data
 
     security_opt: [no-new-privileges:true]
-    user: "{{ container_puid }}:{{ container_pgid }}"
+    user: ${PUID}:${PGID}
 
     devices:
-      - /dev/dri:/dev/dri
+      - /dev/dri/renderD128:/dev/dri/renderD128
 
     group_add:
       - 993
@@ -44,7 +44,7 @@ services:
       test: [CMD, immich-healthcheck]
       interval: 60s
       timeout: 30s
-      retries: "3"
+      retries: 3
       start_period: 60s
       start_interval: 5s
 
@@ -58,27 +58,33 @@ services:
       - immich
 
   immich-ml:
-    image: ghcr.io/immich-app/immich-machine-learning:v2-openvino
+    image: ghcr.io/immich-app/immich-machine-learning:v3-openvino
 
     labels:
       dev.dozzle.group: Backend
 
+    environment:
+      MACHINE_LEARNING_MODEL_REVISION: v2
+
     devices:
-      - /dev/dri:/dev/dri
+      - /dev/dri/renderD128:/dev/dri/renderD128
+
+    group_add:
+      - 993
 
     volumes:
-      - "{{ container_path.immich.ml }}:/cache"
+      - ${PATH_IMMICH_ML}:/cache
       - /etc/localtime:/etc/localtime:ro
-      - /dev/bus/usb:/dev/bus/usb
-
-    device_cgroup_rules:
-      - 'c 189:* rmw'
+    #   - /dev/bus/usb:/dev/bus/usb
+    #
+    # device_cgroup_rules:
+    #   - "c 189:* rmw"
 
     healthcheck:
       test: [CMD, python3, healthcheck.py]
       interval: 60s
       timeout: 30s
-      retries: "3"
+      retries: 3
       start_period: 60s
       start_interval: 5s
 
@@ -98,11 +104,11 @@ services:
     environment:
       POSTGRES_DB: immich
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: "{{ container_immich_db_pass }}"
+      POSTGRES_PASSWORD: ${IMMICH_DB_PASS}
       POSTGRES_INITDB_ARGS: --data-checksums
 
     volumes:
-      - "{{ container_path.immich.db }}:/var/lib/postgresql/data"
+      - ${PATH_IMMICH_DB}:/var/lib/postgresql/data
       - /etc/localtime:/etc/localtime:ro
 
     shm_size: 128mb
@@ -111,7 +117,7 @@ services:
       test: [CMD, pg_isready, -U, postgres, -d, postgres]
       interval: 60s
       timeout: 30s
-      retries: "3"
+      retries: 3
       start_period: 60s
       start_interval: 5s
 

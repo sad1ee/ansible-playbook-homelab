@@ -8,11 +8,10 @@ services:
     environment:
       POSTGRES_DB: postgres
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: "{{ container_postgres_db_pass }}"
+      POSTGRES_PASSWORD: ${POSTGRES_DB_PASS}
 
     volumes:
-      - "{{ container_path.postgres }}:/var/lib/postgresql"
-      # - /etc/passwd:/etc/passwd:ro
+      - ${PATH_POSTGRES}:/var/lib/postgresql
       - /etc/localtime:/etc/localtime:ro
 
     # security_opt: [ no-new-privileges:true ]
@@ -21,10 +20,10 @@ services:
     shm_size: 128mb
 
     healthcheck:
-      test: [ CMD, pg_isready, -U, postgres, -d, postgres ]
+      test: [CMD, pg_isready, -U, postgres, -d, postgres]
       interval: 60s
       timeout: 30s
-      retries: "3"
+      retries: 3
       start_period: 60s
       start_interval: 5s
 

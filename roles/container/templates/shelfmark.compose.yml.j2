@@ -10,66 +10,66 @@ services:
       dev.dozzle.group: Acquisition
 
     environment:
-      PUID: "{{ container_puid }}"
-      PGID: "{{ container_pgid }}"
-      TZ: "{{ container_tz }}"
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
       LOGLEVEL: info # debug, info, warning, error, critical
       # HIDE_LOCAL_AUTH: true
       # DISABLE_LOCAL_AUTH: true
       # OIDC_AUTO_REDIRECT: true
-      CALIBRE_WEB_URL: "https://cwa.{{ container_domain_base }}"
-      AUDIOBOOK_LIBRARY_URL: "https://audiobookshelf.{{ container_domain_base }}"
+      CALIBRE_WEB_URL: https://cwa.${DOMAIN_BASE}
+      AUDIOBOOK_LIBRARY_URL: https://audiobookshelf.${DOMAIN_BASE}
       LIBRARY_CHECK_CALIBRE_ENABLED: true
       LIBRARY_CHECK_AUDIOBOOKSHELF_ENABLED: true
       AUDIOBOOKSHELF_URL: http://audiobookshelf:80
-      AUDIOBOOKSHELF_TOKEN: "{{ container_audiobookshelf_token }}"
-      BOOK_LANGUAGE: "en,de"
-      INGEST_DIR: "/downloads/cwa-ingest"
-      AUTH_METHOD: "none"
-      # AUTH_METHOD: "oidc"
-      # OIDC_DISCOVERY_URL: "https://authelia.{{ container_domain_base }}/.well-known/openid-configuration"
-      # OIDC_CLIENT_ID: "shelfmark"
-      # OIDC_CLIENT_SECRET: "{{ config_authelia_client_secret_shelfmark_plain }}"
-      # OIDC_ADMIN_GROUP: "application_admin"
-      # OIDC_BUTTON_LABEL: "Login with Authelia"
+      AUDIOBOOKSHELF_TOKEN: ${AUDIOBOOKSHELF_TOKEN}
+      BOOK_LANGUAGE: en,de
+      INGEST_DIR: /downloads/cwa-ingest
+      AUTH_METHOD: none
+      # AUTH_METHOD: oidc
+      # OIDC_DISCOVERY_URL: https://authelia.${DOMAIN_BASE}/.well-known/openid-configuration
+      # OIDC_CLIENT_ID: shelfmark
+      # OIDC_CLIENT_SECRET: ${AUTHELIA_CLIENT_SECRET_SHELFMARK_PLAIN}
+      # OIDC_ADMIN_GROUP: application_admin
+      # OIDC_BUTTON_LABEL: Login with Authelia
       PROWLARR_ENABLED: true
       PROWLARR_URL: http://prowlarr:9696
-      PROWLARR_API_KEY: "{{ container_shelfmark_prowlarr_key }}"
+      PROWLARR_API_KEY: ${SHELFMARK_PROWLARR_KEY}
       PROWLARR_USE_SEED_PREFERENCES: true
       ABB_ENABLED: true
-      ABB_HOSTNAME: "audiobookbay.lu"
+      ABB_HOSTNAME: audiobookbay.lu
       ABB_SEED_TIME_MINUTES: 10080
       ABB_SEED_RATIO: 1.5
       LIBGEN_SEARCH_ENABLED: true
       # PROWLARR_TORRENT_CLIENT:
-      QBITTORRENT_URL: "http://gluetun:8112"
+      QBITTORRENT_URL: http://gluetun:8112
       QBITTORRENT_USERNAME: sarah
-      QBITTORRENT_PASSWORD: "{{ container_qbittorrent_pass }}"
+      QBITTORRENT_PASSWORD: ${QBITTORRENT_PASS}
       QBITTORRENT_CATEGORY: books
       QBITTORRENT_CATEGORY_AUDIOBOOK: audiobooks
       HARDCOVER_ENABLED: false
-      HARDCOVER_API_KEY: "{{ container_shelfmark_hardcover_token }}" #TODO: doesnt work
+      HARDCOVER_API_KEY: ${SHELFMARK_HARDCOVER_TOKEN} #TODO: doesnt work
       HARDCOVER_EXCLUDE_UNRELEASED: true
       DNB_ENABLED: true
       DIRECT_DOWNLOAD_ENABLED: true
 
     volumes:
-      - "{{ container_path.shelfmark.config }}:/config"
-      - "{{ container_path.shelfmark.covers }}:/config/covers"
-      - "{{ container_path.shelfmark.downloads }}:/downloads"
-      - "{{ container_path.calibre.ingest }}:/downloads/cwa-ingest"
-      - "{{ container_path.media }}:/media"
-      - "{{ container_path.calibre.library }}/metadata.db:/calibre-library/metadata.db:ro"
+      - ${PATH_SHELFMARK_CONFIG}:/config
+      - ${PATH_SHELFMARK_COVERS}:/config/covers
+      - ${PATH_SHELFMARK_DOWNLOADS}:/downloads
+      - ${PATH_CALIBRE_INGEST}:/downloads/cwa-ingest
+      - ${PATH_MEDIA}:/media
+      - ${PATH_CALIBRE_LIBRARY}/metadata.db:/calibre-library/metadata.db:ro
 
     depends_on:
       gluetun:
         condition: service_healthy
 
     healthcheck:
-      test: [ CMD, curl, -sf, http://localhost:8084/api/health ]
+      test: [CMD, curl, -sf, http://localhost:8084/api/health]
       interval: 300s
       timeout: 30s
-      retries: "3"
+      retries: 3
       start_period: 60s
       start_interval: 2s
 

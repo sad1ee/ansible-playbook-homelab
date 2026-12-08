@@ -4,8 +4,8 @@ services:
 
     labels:
       traefik.enable: true
-      traefik.http.routers.metube.rule: Host(`metube.{{ container_domain_base }}`)
-      traefik.http.services.metube.loadbalancer.server.port: "8081"
+      traefik.http.routers.metube.rule: Host(`metube.${DOMAIN_BASE}`)
+      traefik.http.services.metube.loadbalancer.server.port: 8081
       traefik.http.routers.metube.middlewares: authelia@docker, sablier-metube@file
 
       sablier.enable: true
@@ -15,12 +15,11 @@ services:
       dev.dozzle.group: Acquisition
 
     environment:
-      PUID: "{{ container_puid }}"
-      PGID: "{{ container_pgid }}"
-      TZ: "{{ container_tz }}"
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
       LOGLEBEL: INFO # INFO, DEBUG
-      # YTDL_OPTIONS: "{'extractor_args': {'youtube': {'player_client': ['web_embedded','web','tv']}}}"
-      MAX_CONCURRENT_DOWNLOADS: "4"
+      MAX_CONCURRENT_DOWNLOADS: 4
       TEMP_DIR: /tmp
       DOWNLOAD_DIR: /video
       AUDIO_DOWNLOAD_DIR: /audio
@@ -29,15 +28,15 @@ services:
       OUTPUT_TEMPLATE_PLAYLIST: "%(title)s.%(ext)s"
 
     volumes:
-      - "{{ container_path.metube.video }}:/video"
-      - "{{ container_path.metube.audio }}:/audio"
-      - "{{ container_path.metube.cache }}:/tmp"
+      - ${PATH_METUBE_VIDEO}:/video
+      - ${PATH_METUBE_AUDIO}:/audio
+      - ${PATH_METUBE_TMP}:/tmp
 
     healthcheck:
-      test: [ CMD, curl, -sf, http://127.0.0.1:8081 ]
+      test: [CMD, curl, -sf, http://127.0.0.1:8081]
       interval: 300s
       timeout: 30s
-      retries: "3"
+      retries: 3
       start_period: 60s
       start_interval: 2s
 

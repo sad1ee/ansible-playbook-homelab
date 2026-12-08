@@ -6,19 +6,19 @@ services:
       dev.dozzle.group: Backend
 
     volumes:
-      - "{{ container_path.redis }}:/data"
+      - ${PATH_REDIS}:/data
       - /etc/localtime:/etc/localtime:ro
 
     healthcheck:
       test: [CMD, redis-cli, ping]
       interval: 60s
       timeout: 30s
-      retries: "3"
+      retries: 3
       start_period: 60s
       start_interval: 5s
 
     security_opt: [no-new-privileges:true]
-    user: "{{ container_puid }}:{{ container_pgid }}"
+    user: ${PUID}:${PGID}
 
     container_name: redis
     hostname: redis
