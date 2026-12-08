@@ -7,7 +7,7 @@ services:
 
     command:
       - gotenberg
-      - "--chromium-disable-javascript=true"
+      - --chromium-disable-javascript=true
       - "--chromium-allow-list=^file:///tmp/.*"
 
     volumes:
