@@ -106,10 +106,6 @@ container_path:
 
   prowlarr: "{{ container_path_docker }}/prowlarr"
 
-  pyload:
-    config: "{{ container_path_docker }}/pyload/config"
-    downloads: "{{ container_path_docker }}/pyload/downloads"
-
   qbittorrent: "{{ container_path_docker }}/qbittorrent"
 
   radarr:
