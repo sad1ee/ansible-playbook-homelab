@@ -25,4 +25,4 @@ for my OPNsense firewall.
   [yaml-lint](https://github.com/adrienverge/yamllint)
 - [![Pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen?logo=pre-commit)](https://github.com/pre-commit/pre-commit)
   and
-  [![Conventional Commits](https://img.shields.io/badge/Conven tional%20Commits-1.0.0-%23FE5196?logo=conventionalcommits&logo Color=white)](https://conventionalcommits.org)
+  [![Conventional Commits](https://img.shields.io/badge/Conventional%20Commits-1.0.0-%23FE5196?logo=conventionalcommits&logoColor=white)](https://conventionalcommits.org)
