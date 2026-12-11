@@ -68,8 +68,8 @@ yaml-files:
   - "*.yaml.j2"
   - "*.yml.j2"
 
-ignore: |
-  .ansible
-  .git
-  *secret.yaml
-  *secret.yml
+ignore:
+  - .ansible
+  - .git
+  - "*.sops.yaml"
+  - "*.sops.yml"
