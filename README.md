@@ -8,10 +8,6 @@ for my OPNsense firewall.
 
 `ansible-playbook run.yml`
 
-## Using ansible-vault with RBW:
-
-`ansible-vault --vault-id default@vault-rbw-client.py`
-
 ## Installing terminfo for kitty on a remote
 
 `kitty +kitten ssh homeserver`
