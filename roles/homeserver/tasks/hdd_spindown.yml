@@ -38,6 +38,7 @@
   ansible.builtin.lineinfile:
     path: /etc/smartd.conf
     regexp: ^DEVICESCAN
+    # TODO: review and adjust for hdds, make sure beszel-agent only collects and does not run
     line: >
       DEVICESCAN -d removable -n standby,120 -o off -S off -m root -M exec
       /usr/share/smartmontools/smartd-runner
