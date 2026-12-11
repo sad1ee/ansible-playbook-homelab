@@ -18,9 +18,10 @@ for my OPNsense firewall.
 
 ## Technologies
 
-<!-- - Secret Managment: [ansible-sops]() and [SOPS](https://github.com/getsops/sops) -->
 <!-- - [Molecule]()  -->
 
+- [ansible-sops](https://docs.ansible.com/projects/ansible/latest/collections/community/sops)
+  and [SOPS](https://github.com/getsops/sops)
 - [ansible-lint](https://github.com/ansible/ansible-lint) and
   [yaml-lint](https://github.com/adrienverge/yamllint)
 - [![Pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen?logo=pre-commit)](https://github.com/pre-commit/pre-commit)
