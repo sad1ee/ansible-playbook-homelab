@@ -3,8 +3,6 @@
   hosts: all
   become: true
   gather_facts: false
-  vars_files:
-    - group_vars/all/secret.yml
 
   pre_tasks:
     - name: Gather minimal facts
@@ -30,9 +28,6 @@
   hosts: homeserver
   become: true
   gather_facts: false
-  vars_files:
-    - group_vars/all/secret.yml
-    - host_vars/homeserver/secret.yml
 
   roles:
     - role: homeserver

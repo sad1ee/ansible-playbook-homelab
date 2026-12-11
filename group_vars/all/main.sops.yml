@@ -1,0 +1,17 @@
+ansible_become_pass: ENC[AES256_GCM,data:vUiAuDr6AbbvLw==,iv:bXuF+J+siGIjcFAVDyElFLsEQ4hscNzETZst1uZwczc=,tag:saR87jozNvQzp92s7Wh5bw==,type:str]
+domain_base: ENC[AES256_GCM,data:hRNur/m6lD3xTw==,iv:eWxSTdtfiSPeyt0o8wIWmRGvdTvP+z569y5bYh82GHw=,tag:TOgiWyV/A1LruZKub7Ypyg==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSAxQkN3eWw5MXdPUXU4dity
+            L0JleGRsanpGS2QyY3drMENoSDhBWmxadEZZCk8wTlprbmhCM0E4VlNUTkQ0Zkl5
+            QWFzaTZoQzBYb2RpbHNOVTFyT0c1dFkKLS0tIGM5OWhVZmhlZUF3bWFBcjNLKzhM
+            OThBR2c0M0NPRFdSVHAxMnVNTmxTK1EKPrQKYKIMbJoES3Lld0LAn6YW2x+whN4o
+            eDfr51Vh99ZXc8qLj8GBvjEstG3nt+6yMwrA0u19/rbZtMBqYbSpxA==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age15resep7u9xl6nzmq89a7g43gsskdu2tacagpd5ehpfrthucu8y9qajsz38
+    lastmodified: "2026-12-11T16:55:10Z"
+    mac: ENC[AES256_GCM,data:lZKKecIGQeNl+cBbygxKNN1qOO7H3vBxa41fkwBtTiME7a4EjypXawiQ76nK1K0ItExnfpuKrFwfvI9AJKORegWXv2n6W09msM1Eoy1jQFQ3QgB58ge9Ta/zbVLoeRXp+nml4kBxV7odBHtuB2IhbEmPafEX0Yg97uPXkuVpi7o=,iv:uKPQpgRxZdTGalwqdOjJ3XoCH2VtblQNaWSnbRcwxBw=,tag:nEXzdhdvj4RLaTOyFChUXA==,type:str]
+    unencrypted_suffix: _unencrypted
+    version: 3.13.3
