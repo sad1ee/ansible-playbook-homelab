@@ -10,6 +10,16 @@
     upgrade: dist
   tags: [never, maintainance]
 
+- name: maintainance | Update mergerfs-cache-mover git repo
+  become: false
+  ansible.builtin.git:
+    repo: https://github.com/MonsterMuffin/mergerfs-cache-mover.git
+    dest: /home/user/repos/github/mergerfs-cache-mover
+    version: main
+    force: false
+    update: true
+  tags: [never, maintainance]
+
 - name: maintainance | Prune containers, images, networks, volumes and builder_cache
   community.docker.docker_prune:
     containers: true
