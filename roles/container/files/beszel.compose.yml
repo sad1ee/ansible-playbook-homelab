@@ -15,7 +15,7 @@ services:
       # TODO: add uptime kuma here -> HEARTBEAT_URL:
       DISABLE_PASSWORD_AUTH: true
       USER_CREATION: true
-      OAUTH_DISABLE_POPUP: true
+    # OAUTH_DISABLE_POPUP: true
 
     volumes:
       - ${PATH_BESZEL}:/beszel_data
