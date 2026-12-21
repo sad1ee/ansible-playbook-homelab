@@ -5,9 +5,9 @@
     path: /usr/bin/vim.tiny
   tags: [common, general]
 
-- name: general | Ensure timezone is Europe/Berlin
+- name: general | Ensure timezone is set correctly
   community.general.timezone:
-    name: Europe/Berlin
+    name: "{{ timezone }}"
   notify: Restart cron
   tags: [common, general]
 
