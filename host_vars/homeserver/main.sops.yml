@@ -38,7 +38,7 @@ config_podsync_youtube_api_key: ENC[AES256_GCM,data:/Q2Ryr5PmvOW+12f/CyFcTZPcuUn
 #ENC[AES256_GCM,data:JRskKPvxfbBPYA==,iv:CNTyaR2LTftffAiSBjctuWQJeYKn5kXCLsucgpyeKy8=,tag:sYdIVR7UiBQ86zrgjkhUxg==,type:comment]
 config_recyclarr_radarr_key: ENC[AES256_GCM,data:NTBaWObjfU1hTl/iL+dOlIAbYngPKvGF0Gf2RlGfo4Y=,iv:VFOA2XHPQhdz3DoP5MM8s5q6tHHEbbXaUXI5Y+tz5T4=,tag:VYrC9StjSG+42Eb3ssNXFw==,type:str]
 config_recyclarr_sonarr_key: ENC[AES256_GCM,data:6bcXPzrppKgBXKJl44ON9AJDACraRIFfNRxn0/LeZN8=,iv:dTebQwM/qOjHeK0EfG3W3IA8NfV2i17nYxp+O635Cnk=,tag:Y/h06chv7ktC3gj7cuasDA==,type:str]
-#ENC[AES256_GCM,data:Kpi/6vVelDI=,iv:4VAjx2Oi32iLNfJlAnFn0xP96ttdq6OqJJf+zDtDw6U=,tag:jvzkqSb0Rqr/+NMqcj6pNQ==,type:comment]
+#ENC[AES256_GCM,data:oXkER14/wpk=,iv:pOXeG7CBTGiiLjgsUJTgIZxFdAvS5CnMHHv0RzgNKl0=,tag:tFz9FrTChkqoafJ9eHUVFg==,type:comment]
 config_traefik_acme_email: ENC[AES256_GCM,data:b+ZI9XA7esOysUPNZLObcBeBN1Am/ZY=,iv:XdcsrdprFf7Du0JKmbgVEuzzLi/DpaC1dSS1nI9gZSU=,tag:likwR3d0ElqDb1twzPhSKA==,type:str]
 #ENC[AES256_GCM,data:jnDalfsPIbT4BIx++n9BY+h7,iv:+xiQLJluQxRhhGOU5iA0S9iLnWdM3dtPeCuFhTbM+30=,tag:Ny2vQ6mOjYbEzEjFH8azXg==,type:comment]
 #ENC[AES256_GCM,data:FaRD3Kk9ow2TjzDl5Q==,iv:tYjAvHIX7kzPKrvtjRSaY3zUZWq2RIOBbrg1xcFLeV0=,tag:q7Xt5xf3xbdi606wYyueaQ==,type:comment]
@@ -73,6 +73,7 @@ container_postgres_db_pass: ENC[AES256_GCM,data:yswV/AJk1Eo3b9R+vMWZBljpHZE=,iv:
 container_vaultwarden_db_pass: ENC[AES256_GCM,data:wHTT5WDglM5fO1k59N3v3W5HaE0=,iv:E5Q5IBy9KHVe8zyO4xUNhsSuyJMzpABG9zU01Opnbgw=,tag:EuD+4OVeejMj6CTZvpnU7Q==,type:str]
 container_immich_db_pass: ENC[AES256_GCM,data:qGw9Z3LNMdMMbI/Rcr3KdvhCDzk=,iv:USf+zGKCVXsrfZ/R5ZKNMSuDxMD+ESmDhgWshfpUemQ=,tag:j0ryvdJ3c+vEKgcIzFzlZw==,type:str]
 container_linkding_db_pass: ENC[AES256_GCM,data:CJxCboci/FcStytqmArsSVzw8No=,iv:VygH9ReyRGis64EH8jyvOdp3pbqRnz/CQnL+u/73Z5c=,tag:SIjuibY7twskeIjtjIjoPA==,type:str]
+#ENC[AES256_GCM,data:ew8kvVPglbUKKjxV6yq5dS8oHeTpKJcq6z+NjWmHi5se5vc5tGvd2CAS09qMRls1Uw==,iv:twQqR2yuK+gx6HkNF8FT7PjA3+m4eFR6Cki2sP/oHY0=,tag:Cx5IPAQvGWCjQQYdPXsfBw==,type:comment]
 #ENC[AES256_GCM,data:zvNkkccr,iv:/+Z4cS5KNh69dKma7bibzYyO4X9A0f5OaaTpH9wi0aw=,tag:Rutzgo7HVlodmvdsEKfi7Q==,type:comment]
 container_samba_user: ENC[AES256_GCM,data:rlnClzU=,iv:TQ1FlOYvdsATTT3cOiJJT/y3XAYBFLm1oS8/+k1w+k4=,tag:QcjfxBQzOUz5us16PdY8qQ==,type:str]
 container_samba_pass: ENC[AES256_GCM,data:AJw4CQdvdGs5Gg==,iv:9IGt3T2aZyYLeQ0fwKDt9yM+f9jHC38aWq4lzccRGts=,tag:5dIuTAn4MxPzygV9SIQ1/g==,type:str]
@@ -94,7 +95,7 @@ sops:
             1UtSWK+2Tx3dY0WZicljAFve/lS9cgEyMLQV9gRY0xqhnNFlKY4Nqw==
             -----END AGE ENCRYPTED FILE-----
           recipient: age15resep7u9xl6nzmq89a7g43gsskdu2tacagpd5ehpfrthucu8y9qajsz38
-    lastmodified: "2026-12-11T16:54:01Z"
-    mac: ENC[AES256_GCM,data:1Dj+tRVUQ59p7S3IPXt+XS+O29vETS4TpFbPNOln1/KsZ0yNRVWGhrQOZpSIIQ9eodwg3heO2JlP/HpQM05yubrSkbhldjoosNAAPaWSodN+etWXORSmMxNacIPvd3emegVjxcsNo7IyjQkIFt06s27Tfs7yr7Mj8zh2lQAlPJs=,iv:3+Jg2yKvo7KMM6MTTkr27sOMYgTVEaG35AZcGJjPqR8=,tag:y1lU6q0YUPU8H8pobBIorA==,type:str]
+    lastmodified: "2026-12-20T21:07:39Z"
+    mac: ENC[AES256_GCM,data:rjO+FgEfd/Mmee9ilXRPwQDuFf4o9kXzsVsz9j5aaFAPYPQlYgu8txHsDqA7Lk1xAaTMyF//+TgUdPEx3dRahTBdrAFEuGaO5/72e2UbLypEwF+YHdfixJ6tzYA3YeYZhZl3e604Ss4zo/c/g9ukXtF8kfjcRyFXsMNZlrIoU0k=,iv:Eb6ss6TkWUlOkF0seQctVQE8TGZfIokgNlGrU4haGeM=,tag:0vVZVAQPoBO5rYdpfhQScw==,type:str]
     unencrypted_suffix: _unencrypted
     version: 3.13.3
