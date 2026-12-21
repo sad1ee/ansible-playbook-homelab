@@ -1,10 +1,10 @@
 ---
 user: user
+user_uid: 1000
+user_gid: 1000
 
 timezone: Europe/Berlin
 
-# user_gid: 1000
-# user_gid: 1000
 # container_uid:
 # container_gid
 # path_docker_compose: /opt/docker/compose

@@ -1,7 +1,7 @@
 ---
-homeserver_user: user
-homeserver_uid: 1000
-homeserver_gid: 1000
+homeserver_user: "{{ user }}"
+homeserver_uid: "{{ user_uid }}"
+homeserver_gid: "{{ user_gid }}"
 
 homeserver_mount_dirs:
   ssd1: ssd1
@@ -13,22 +13,18 @@ homeserver_mount_dirs:
 
 homeserver_physical_drives:
   - mnt: "{{ homeserver_mount_dirs.ssd1 }}"
-    uuid: fda22c38-eb4d-481a-adff-1b14d8f0288d # 22442d6e-d092-4897-8aca-d3200b936986
     type: ext4
     opts: defaults
     spindown: false
   - mnt: "{{ homeserver_mount_dirs.hdd1 }}"
-    uuid: da637766-54e1-4441-8b5b-5c906138d8a7
     type: xfs
     opts: defaults,noatime
     spindown: true
   - mnt: "{{ homeserver_mount_dirs.hdd2 }}"
-    uuid: 2a085e2e-a05a-4e30-b730-b28e22ded775
     type: xfs
     opts: defaults,noatime
     spindown: true
   - mnt: "{{ homeserver_mount_dirs.parity1 }}"
-    uuid: b828bf4f-4787-4afe-850c-dd784b220131
     type: xfs
     opts: defaults,noatime
     spindown: true
@@ -82,12 +78,3 @@ homeserver_rsnapshot:
   paths:
     - src: /mnt/{{ homeserver_mount_dirs.ssd1 }}/docker/
       dest: homeserver/
-
-# *********************************************************************************** #
-# ******************************* Override in secrets ******************************* #
-# *********************************************************************************** #
-homeserver_domain_base: OverrideMeInSecrets
-
-# Ntfy
-homeserver_ntfy_cache_mover_token: OverrideMeInSecrets
-# *********************************************************************************** #

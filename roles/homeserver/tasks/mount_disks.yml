@@ -9,6 +9,70 @@
   loop: "{{ homeserver_mount_dirs.values() }}"
   tags: [homeserver, mount_disks]
 
+- name: mount_disks | Gather device facts
+  ansible.builtin.setup:
+    gather_subset:
+      - "!all"
+      - "!min"
+      - devices
+
+- name: mount_disks | Get device by filesystem label
+  ansible.builtin.set_fact:
+    homeserver_devices_by_label: >-
+      {{
+        dict(
+          ansible_facts['device_links']['labels'].values()
+          | map('first')
+          | zip(ansible_facts['device_links']['labels'].keys())
+        )
+      }}
+  loop: "{{ homeserver_physical_drives }}"
+  loop_control:
+    label: "{{ item.mnt }}"
+  tags: [homeserver, mount_disks]
+
+- name: mount_disks | Get uuid by device id
+  ansible.builtin.set_fact:
+    homeserver_uuids_by_device: >-
+      {{
+        dict(
+          homeserver_devices_by_label.keys()
+          | zip(
+              homeserver_devices_by_label.values()
+              | map('extract', ansible_facts['device_links']['uuids'])
+              | map('first')
+            )
+        )
+      }}
+  loop: "{{ homeserver_physical_drives }}"
+  loop_control:
+    label: "{{ item.mnt }}"
+  tags: [homeserver, mount_disks]
+
+- name: mount_disks | Initialize physical_drives_with_uuid
+  ansible.builtin.set_fact:
+    homeserver_physical_drives_with_uuid: []
+
+- name: mount_disks | Add uuids to homeserver_physical_drives
+  ansible.builtin.set_fact:
+    homeserver_physical_drives_with_uuid: >-
+      {{
+        homeserver_physical_drives_with_uuid
+        + [
+            item | combine({
+              'uuid': homeserver_uuids_by_device[item.mnt]
+            })
+          ]
+      }}
+  loop: "{{ homeserver_physical_drives }}"
+  loop_control:
+    label: "{{ item.mnt }}"
+  tags: [homeserver, mount_disks]
+
+- name: mount_disks | Update physical drives
+  ansible.builtin.set_fact:
+    homeserver_physical_drives: "{{ homeserver_physical_drives_with_uuid }}"
+
 - name: mount_disks | Mount physical drives
   ansible.posix.mount:
     path: /mnt/{{ item.mnt }}
@@ -17,6 +81,8 @@
     opts: "{{ item.opts }}"
     state: mounted
   loop: "{{ homeserver_physical_drives }}"
+  loop_control:
+    label: "{{ item.mnt }}"
   tags: [homeserver, mount_disks]
 
 - name: mount_disks | Mount mergerfs pools
@@ -27,4 +93,6 @@
     opts: "{{ item.opts }}"
     state: mounted
   loop: "{{ homeserver_mergerfs_pools }}"
+  loop_control:
+    label: "{{ item.mnt }}"
   tags: [homeserver, mount_disks]
