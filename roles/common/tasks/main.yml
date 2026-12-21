@@ -7,10 +7,6 @@
   ansible.builtin.include_tasks: packages.yml
   tags: [common, packages]
 
-- name: Install chezmoi dotfiles
-  ansible.builtin.include_tasks: dotfiles.yml
-  tags: [common, dotfiles]
-
 - name: Configure network
   ansible.builtin.include_tasks: network.yml
   tags: [common, network]
