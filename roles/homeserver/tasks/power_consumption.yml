@@ -8,17 +8,19 @@
     create: true
     block: |
       [Unit]
-      Description=Powertop tunings
+      Description=Powertop auto-tune
 
       [Service]
       Type=oneshot
-      RemainAfterExit=yes
+      RemainAfterExit=true
       ExecStart=/usr/sbin/powertop --auto-tune
 
       [Install]
-      WantedBy=multi-user.target sleep.target
-    # also powertop autotune freezes systen
-  # BUG: task doesnt even work
-  when: false
+      WantedBy=multi-user.target
 
-  # TODO: add aspm force enable
+- name: power_consumption | Enable powertop.service
+  ansible.builtin.systemd:
+    name: powertop
+    state: started
+    enabled: true
+    daemon_reload: true
