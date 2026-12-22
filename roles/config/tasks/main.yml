@@ -6,7 +6,3 @@
 - name: Copy configuration files
   ansible.builtin.include_tasks: configs.yml
   tags: [config, configs]
-
-# - name: Build and copy recyclarr configuration
-#   ansible.builtin.include_tasks: recyclarr.yml
-#   tags: [config, recyclarr, recyclarr_noget]
