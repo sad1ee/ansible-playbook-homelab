@@ -3,6 +3,12 @@ services:
     image: dockurr/samba:4
 
     labels:
+      traefik.enable: true
+      traefik.tcp.routers.samba-tcp.rule: ClientIP(`10.10.0.0/24`)
+      traefik.tcp.routers.samba-tcp.entrypoints: samba-tcp
+      traefik.tcp.routers.samba-tcp.service: samba-tcp
+      traefik.tcp.services.samba-tcp.loadbalancer.server.port: 445
+
       dev.dozzle.group: Services
 
     environment:
@@ -15,9 +21,6 @@ services:
 
     volumes:
       - ${PATH_SAMBA}:/storage
-
-    ports:
-      - 445:445
 
     healthcheck:
       test:
@@ -36,9 +39,9 @@ services:
     restart: unless-stopped
 
     networks:
-      - samba
+      - traefik
 
 networks:
-  samba:
+  traefik:
     external: true
-    name: samba
+    name: traefik

@@ -42,6 +42,10 @@ entryPoints:
         readTimeout: 600s
         idleTimeout: 600s
         writeTimeout: 600s
+  syncthing-tcp:
+    address: :22000/tcp
+  samba-tcp:
+    address: :445/tcp
 
 certificatesResolvers:
   cloudflare:
