@@ -1,13 +1,12 @@
 ---
+container_domain_base: "{{ domain_base }}"
 container_domain_base_seperated: "{{ container_domain_base | split('.') }}"
 
 container_docker_proxy_host: tcp://docker-proxy:2375
 
-container_user: OverrideMeInGroupVars
-container_puid: OverrideMeInGroupVars
-container_pgid: OverrideMeInGroupVars
-container_tz: OverrideMeInGroupVars
+container_user: "{{ services_user }}"
+container_puid: "{{ services_uid }}"
+container_pgid: "{{ services_gid }}"
+container_tz: "{{ timezone }}"
 
-container_list: OverrideMeInGroupVars
-
-container_dozzle_hostname: OverrideMeInGroupVars
+container_list: []
