@@ -30,19 +30,12 @@ services:
 
     devices:
       - /dev/dri/card1:/dev/dri/card1
-      - /dev/sda:/dev/sda
-      - /dev/sdb:/dev/sdb
-      - /dev/sdc:/dev/sdc
-      - /dev/sdd:/dev/sdd
-      - /dev/sde:/dev/sde
 
     security_opt:
       - apparmor:unconfined
 
     cap_add:
       - CAP_PERFMON
-      - SYS_RAWIO
-      - SYS_ADMIN
 
     healthcheck:
       test: [CMD, /agent, health]
