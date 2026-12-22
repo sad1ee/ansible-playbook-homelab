@@ -1,13 +1,13 @@
 ---
-config_user: OverrideMeInGroupVars
-
+config_domain_base: "{{ domain_base }}"
 config_domain_base_seperated: "{{ config_domain_base | split('.') }}"
 
-config_list: [OverrideMeInGroupVars]
+config_user: "{{ user }}"
 
-config_path_compose: OverrideMeInGroupVars
-config_path_tmp: OverrideMeInGroupVars
-config_path: [OverrideMeInGroupVars]
-config_webui_port: [OverrideMeInGroupVars]
+config_docker_proxy_host: ""
+config_webui_port: []
+config_path_compose: ""
+config_path_tmp: ""
+config_path: []
 
-config_docker_proxy_host: OverrideMeInGroupVars
+config_list: []
