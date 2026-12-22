@@ -2,6 +2,7 @@
 homeserver_user: "{{ user }}"
 homeserver_uid: "{{ user_uid }}"
 homeserver_gid: "{{ user_gid }}"
+homeserver_domain_base: "{{ domain_base }}"
 
 homeserver_mount_dirs:
   ssd1: ssd1
@@ -65,16 +66,6 @@ homeserver_mergerfs_cache_mover:
     - media/torrents/audiobooks
     - media/torrents/books
     - media/torrents/incomplete
-
-homeserver_disabled_services: []
+  ntfy_token: "{{ secret_ntfy_cache_mover_token }}"
 
 homeserver_fwupd_get_update_time: 05:00
-
-homeserver_rsnapshot:
-  count:
-    daily: 7
-    weekly: 4
-    monthly: 3
-  paths:
-    - src: /mnt/{{ homeserver_mount_dirs.ssd1 }}/docker/
-      dest: homeserver/

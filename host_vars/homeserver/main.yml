@@ -6,6 +6,7 @@ common_packages:
   - snapraid # for hdd parity
   - mergerfs # for mounting pools
   - python3-venv # for cache_mover dependencies
+  - python3-pip # for cache_mover dependencies
   - powertop # for c-states checking
   - intel-gpu-tools # for intel_gpu_top to see gpu transcoding activity
   - smartmontools # for disk health reports

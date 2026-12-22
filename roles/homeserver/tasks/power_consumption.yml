@@ -17,3 +17,8 @@
 
       [Install]
       WantedBy=multi-user.target sleep.target
+    # also powertop autotune freezes systen
+  # BUG: task doesnt even work
+  when: false
+
+  # TODO: add aspm force enable
