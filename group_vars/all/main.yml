@@ -5,6 +5,14 @@ user_gid: 1000
 
 timezone: Europe/Berlin
 
-# container_uid:
-# container_gid
-# path_docker_compose: /opt/docker/compose
+services_user: user
+services_uid: 1000
+services_gid: 1000
+
+# Inserts from container to config
+config_list: "{{ container_list }}"
+config_path_compose: "{{ container_path_compose }}"
+config_path_tmp: "{{ container_path_tmp }}"
+config_path: "{{ container_path }}"
+config_webui_port: "{{ container_webui_port }}"
+config_docker_proxy_host: "{{ container_docker_proxy_host }}"

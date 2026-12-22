@@ -53,7 +53,7 @@ container_shelfmark_prowlarr_key: ENC[AES256_GCM,data:7+XvjvYFTCvFkCVddmmWwxMWkq
 #ENC[AES256_GCM,data:WaQPiSk=,iv:NbGwrTkKLMUPmb8wrPdbynY9CZyojdA39sIG2w57BB8=,tag:E/NGKL+MamsWlsBa5RsEvw==,type:comment]
 container_diun_ntfy_token: ENC[AES256_GCM,data:5kd3HCSermb0TOQhZP3hftr9oubFqFX23vG3Rm9ExZY=,iv:Ilz1v+ERd6uqmOZcvIQ0OGmfSEDAT2GxTtsC0+okQTY=,tag:R1DVvTUCucifs48uFZjIHQ==,type:str]
 #ENC[AES256_GCM,data:SC0PQFKett68,iv:qAUfyZeVKy3BiQFYED8QO9VZ8hEcSYLwL6XsP+jS8sI=,tag:/uU4Y/RIts8FwWB8sPprkg==,type:comment]
-config_freshrss_crypto_key: ENC[AES256_GCM,data:OTr7hERWBj293xZgGmQrceCRHSInBIUwKXsFkY9QG+oEUxKdagskBPS5jkdTlecP/o3Nm8HTUROsCMGCFXO7RA==,iv:48iVdevVKXZVIk2RT3BVE/8ATbao1zQQ5HIovGgL+b8=,tag:XAvYJlJdbDqPw/IR5qjDrg==,type:str]
+container_freshrss_crypto_key: ENC[AES256_GCM,data:Flf09DxJLHLMKOveNJpAqyXhqnzDwNw5lcUZx+R9ZyF/+GKSwpvjI+LrIrlTFk2GLpGPyjsg9fyNHBbDZBAt4g==,iv:32SLSgZEfr2AB615EXXKIJBQufk1UpyZewAp7AqSHr8=,tag:2m9P0D8QDiRJjFpEOWRmjA==,type:str]
 #ENC[AES256_GCM,data:qsXDF6sZH58=,iv:53VfOOeBuY1PXtlU3m24DPJnBW5NBLPAfmM6wGFqd8s=,tag:9HCKUvtVTpXbU9MdLMHEzQ==,type:comment]
 container_gluetun_wireguard_key: ENC[AES256_GCM,data:/no8NwSCKr1ADxS0nOxlsnsdjIpRlx/uvuvNvxt95liI49O1CK8yURszWCU=,iv:/vOvs+ih+CdwOHlEc5wLQvzbkbRdZWnSENEhYsxXyW8=,tag:jX/8S8Vf07+4zlDFPqsf3Q==,type:str]
 container_gluetun_protonvpn_email: ENC[AES256_GCM,data:03U4zm2g3BX0IimRDg57lBBHqooTDkc=,iv:0pz6UJvGcrmRs1Vgy9BqixsXsRCmome5ZUXyWma+xxE=,tag:fNr3VZuzOWynKrBaC9r61A==,type:str]
@@ -95,7 +95,7 @@ sops:
             1UtSWK+2Tx3dY0WZicljAFve/lS9cgEyMLQV9gRY0xqhnNFlKY4Nqw==
             -----END AGE ENCRYPTED FILE-----
           recipient: age15resep7u9xl6nzmq89a7g43gsskdu2tacagpd5ehpfrthucu8y9qajsz38
-    lastmodified: "2026-12-21T20:53:10Z"
-    mac: ENC[AES256_GCM,data:SnU16kYIK4wLFKn1P4GIJg9GiC1AnaVRKmDir+rjt02bVrZVT7zlWuBAhTtiPyz7jGTgFmoMxrUHZvQc+YBt3OQAJpGP7zkpkcdiB05HieKgQuQ6iROn1q8P+oVdERkFSIZz1Z0pDczFL3IOk3Ykx0oxsjWjaOfP+67zOQXdq2Y=,iv:3mItYOPntAwZQHHCEZnCH7ASe+g647ZdDDJs/kJnv5E=,tag:t2whdzf4Gk+r9aTSN8frPw==,type:str]
+    lastmodified: "2026-12-22T16:36:28Z"
+    mac: ENC[AES256_GCM,data:7ic0yOEz8FbjM3LSfK8jXMdMlAeobY5FdPaYDRwmItSzXkL0MdftR/8e6ZivW1mjHrYRlnVpO+n4CBQrMF7FWbBDV0XYgW84GWL+guPlwiqPNid9VhX+ZgHV0YJV9OzPDqZldvHJxio9CrlMsz/iYr2tS9Juowxb8m8WbS1R5A4=,iv:scvQnswOOOekW6IgILWJ1LXZxCusYTgEI5/970koXu0=,tag:gDZwq6TX0WC3NjlWIxh++g==,type:str]
     unencrypted_suffix: _unencrypted
     version: 3.13.3
