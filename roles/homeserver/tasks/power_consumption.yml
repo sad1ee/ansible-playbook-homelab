@@ -17,6 +17,7 @@
 
       [Install]
       WantedBy=multi-user.target
+  tags: [homeserver, power_consumption]
 
 - name: power_consumption | Enable powertop.service
   ansible.builtin.systemd:
@@ -24,3 +25,45 @@
     state: started
     enabled: true
     daemon_reload: true
+  tags: [homeserver, power_consumption]
+
+- name: power_consumption | Clone notthebee's autoaspm git repo
+  become: false
+  ansible.builtin.git:
+    repo: https://git.notthebe.ee/notthebee/AutoASPM.git
+    dest: /home/user/repos/notthebee/AutoASPM
+    version: main
+    depth: 1
+    force: true
+    update: true
+  tags: [homeserver, power_consumption]
+
+- name: power_consumption | Update or create autoaspm.service
+  ansible.builtin.blockinfile:
+    path: /etc/systemd/system/autoaspm.service
+    mode: "0644"
+    owner: root
+    group: root
+    create: true
+    block: |
+      [Unit]
+      Description=Enable PCIe ASPM with AutoASPM
+      Wants=systemd-udev-settle.service
+      After=systemd-udev-settle.service
+
+      [Service]
+      Type=oneshot
+      RemainAfterExit=true
+      ExecStart=/usr/bin/python3 /home/{{ homeserver_user }}/repos/notthebee/AutoASPM/pkgs/autoaspm.py
+
+      [Install]
+      WantedBy=multi-user.target
+  tags: [homeserver, power_consumption]
+
+- name: power_consumption | Enable autoaspm.service
+  ansible.builtin.systemd:
+    name: autoaspm
+    state: started
+    enabled: true
+    daemon_reload: true
+  tags: [homeserver, power_consumption]
