@@ -31,7 +31,7 @@
   become: false
   ansible.builtin.git:
     repo: https://git.notthebe.ee/notthebee/AutoASPM.git
-    dest: /home/user/repos/notthebee/AutoASPM
+    dest: /home/{{ homeserver_user }}/repos/notthebee/AutoASPM
     version: main
     depth: 1
     force: true

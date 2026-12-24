@@ -3,7 +3,7 @@
   become: false
   ansible.builtin.git:
     repo: https://github.com/MonsterMuffin/mergerfs-cache-mover.git
-    dest: /home/user/repos/github/mergerfs-cache-mover
+    dest: /home/{{ homeserver_user }}/repos/github/mergerfs-cache-mover
     version: main
     force: true
     update: true
@@ -12,17 +12,17 @@
 - name: cache_mover | Install mergerfs-cache-mover requirements
   become: false
   ansible.builtin.pip:
-    requirements: /home/user/repos/github/mergerfs-cache-mover/requirements.txt
-    virtualenv: /home/user/repos/github/mergerfs-cache-mover/venv
+    requirements: /home/{{ homeserver_user }}/repos/github/mergerfs-cache-mover/requirements.txt
+    virtualenv: /home/{{ homeserver_user }}/repos/github/mergerfs-cache-mover/venv
     virtualenv_command: python3 -m venv
   tags: [homeserver, cache_mover]
 
 - name: cache_mover | Copy mergerfs-cache-mover config
   ansible.builtin.template:
     src: "{{ role_path }}/templates/mergerfs-cache-mover-config.yml.j2"
-    dest: /home/user/repos/github/mergerfs-cache-mover/config.yml
-    owner: user
-    group: user
+    dest: /home/{{ homeserver_user }}/repos/github/mergerfs-cache-mover/config.yml
+    owner: "{{ homeserver_user }}"
+    group: "{{ homeserver_user }}"
     mode: "0644"
   tags: [homeserver, cache_mover]
 
@@ -31,8 +31,8 @@
     name: mergerfs-cache-mover daily run
     user: root
     job: >
-      /home/user/repos/github/mergerfs-cache-mover/venv/bin/python
-      /home/user/repos/github/mergerfs-cache-mover/cache-mover.py
+      /home/{{ homeserver_user }}/repos/github/mergerfs-cache-mover/venv/bin/python
+      /home/{{ homeserver_user }}/repos/github/mergerfs-cache-mover/cache-mover.py
     weekday: "{{ homeserver_mergerfs_cache_mover.cron.weekday }}"
     hour: "{{ homeserver_mergerfs_cache_mover.cron.hour }}"
     minute: "{{ homeserver_mergerfs_cache_mover.cron.minute }}"
