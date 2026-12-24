@@ -5,9 +5,8 @@ services:
     labels:
       traefik.enable: true
       traefik.http.routers.navidrome.rule: Host(`navidrome.${DOMAIN_BASE}`)
-      traefik.http.routers.navidrome.service: navidrome
       traefik.http.services.navidrome.loadbalancer.server.port: 4533
-      traefik.http.routers.navidrome.middlewares: authelia-legacy@docker
+      traefik.http.routers.navidrome.middlewares: authelia@docker
 
       dev.dozzle.group: Media
 

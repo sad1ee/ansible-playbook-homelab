@@ -6,7 +6,7 @@ services:
       traefik.enable: true
       traefik.http.routers.dozzle.rule: Host(`dozzle.${DOMAIN_BASE}`)
       traefik.http.services.dozzle.loadbalancer.server.port: 8080
-      traefik.http.routers.dozzle.middlewares: authelia-legacy@docker
+      traefik.http.routers.dozzle.middlewares: authelia@docker
 
       dev.dozzle.group: Administration
 

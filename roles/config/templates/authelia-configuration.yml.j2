@@ -1,101 +1,20 @@
 ---
-theme: auto
-
 log:
   level: info # info, debug, trace
 
 definitions:
   network:
-    localhost:
-      - 10.40.0.10/24 # Homeserver
-    localnet:
-      - 10.40.0.10/24 # Homeserver
+    local-host:
+      - 10.40.0.10 # Homeserver
+    fw-host:
+      - 10.40.0.1 # Firewall host
+    internal:
       - 10.10.0.0/24 # Trusted net
       - 10.255.0.0/24 # VPN net
-ntp:
-  address: udp://time.cloudflare.com:123
-  version: 3
-  max_desync: 3s
-  disable_startup_check: true
-  disable_failure: true
-
-access_control:
-  default_policy: deny
-  rules:
-    # - domain:
-    #     - example.{{ config_domain_base }}
-    #   policy: bypass
-    #   networks: localnet
-    #   subject:
-    #     - ["group:application_user"]
-    #     - ["group:application_admin"]
-    #   methods:
-    #     - GET
-    #     - HEAD
-    #   resources:
-    #     - ^/api([/?].*)?$
-    #   query:
-    #     - - operator: 'present'
-    #         key: 'secure'
-
-    - domain:
-        # Bypass api path for agent websocket access (has oidc only login)
-        - beszel.{{ config_domain_base }}
-      policy: bypass
-      resources:
-        - ^/api([/?].*)?$
-      networks: localnet
-
-    - domain:
-        # Bypass paths for mobile app access (has oidc only login)
-        - paperless.{{ config_domain_base }}
-      policy: bypass
-      resources:
-        - ^/api([/?].*)?$
-        - ^/static/frontend/en-US/manifest.webmanifest$
-      networks: localnet
-
-    - domain:
-        # Bypass on localhost for services access (no oidc login, just trusted header)
-        - ntfy.{{ config_domain_base }}
-      policy: bypass
-      networks: localhost
-
-    - domain:
-        # Bypass only locally (no oidc login, just trusted header)
-        - navidrome.{{ config_domain_base }}
-        # Bypass completly for mobile app access (has oidc only login)
-        - audiobookshelf.{{ config_domain_base }}
-        - cwa.{{ config_domain_base }}
-        - immich.{{ config_domain_base }}
-        - vaultwarden.{{ config_domain_base }}
-        - freshrss.{{ config_domain_base }}
-        # Bypass completly for browser addon access (has oidc only login)
-        - linkding.{{ config_domain_base }}
-        # Bypass completly for mobile app and tv access (has oidc only login)
-        - jellyfin.{{ config_domain_base }}
-        # Bypass because of endless reload
-        - databasus.{{ config_domain_base }}
-      policy: bypass
-      networks: localnet
-
-    # RBAC for groups
-    - domain:
-        - stirlingpdf.{{ config_domain_base }}
-        - jellyseer.{{ config_domain_base }}
-        - shelfmark.{{ config_domain_base }}
-      policy: one_factor
-      subject: [group:application_user]
-
-    - domain: "*.{{ config_domain_base }}"
-      policy: one_factor
-      subject: [group:application_admin]
 
 authentication_backend:
-  refresh_interval: 5m
   password_reset:
     disable: true
-    custom_url: ""
   password_change:
     disable: true
   ldap:
@@ -104,24 +23,33 @@ authentication_backend:
     base_dn: DC={{ config_domain_base_seperated[0] }},DC={{ config_domain_base_seperated[1] }}
     user: UID=authelia_bind_user,OU=people,DC={{ config_domain_base_seperated[0] }},DC={{ config_domain_base_seperated[1] }}
     password: "{{ config_authelia_lldap_pass }}"
+    attributes:
+      picture: avatar
+
+totp:
+  issuer: "authelia.{{ config_domain_base }}"
+  # apps:
+  #   apple_store:
+  #     disable: true
+  #   google_play:
+  #     disable: true
+
+identity_validation:
+  elevated_session:
+    require_second_factor: true
+    skip_second_factor: true
 
 session:
   secret: "{{ config_authelia_session_secret }}"
-  inactivity: 5m
-  expiration: 1d
   remember_me: 3M
-  redis:
-    host: redis
-    port: 6379
-    database_index: 1
   cookies:
     - domain: "{{ config_domain_base }}"
       authelia_url: https://authelia.{{ config_domain_base }}
       default_redirection_url: https://homepage.{{ config_domain_base }}
-
-regulation:
-  modes:
-    - ip
+  redis:
+    host: redis
+    port: 6379
+    database_index: 1
 
 storage:
   encryption_key: "{{ config_authelia_storage_key }}"
@@ -132,7 +60,6 @@ storage:
     password: "{{ config_authelia_db_pass }}"
 
 notifier:
-  disable_startup_check: false
   filesystem:
     filename: /config/notification.txt
 
@@ -141,8 +68,90 @@ server:
     authz:
       forward-auth:
         implementation: ForwardAuth
-      legacy:
-        implementation: Legacy
+
+theme: auto
+
+regulation:
+  modes:
+    - ip
+
+access_control:
+  default_policy: deny
+  rules:
+    # Required for firewall bezel-agent
+    - domain:
+        # Bypass api path for agent websocket access (oidc only login)
+        - beszel.{{ config_domain_base }}
+      policy: bypass
+      resources:
+        - ^/api/beszel/agent-connect$
+        - ^/api([/?].*)?$
+      networks: [fw-host, local-host]
+
+    # Required for android & other client applications
+    - domain:
+        # Bypass only locally (trusted header & local login)
+        - navidrome.{{ config_domain_base }} # Tempus Android (Subsonic API)
+      resources:
+        - ^/rest([/?].*)?$
+      policy: bypass
+      networks: internal
+    - domain:
+        # Bypass only locally (oidc login & local login)
+        - cwa.{{ config_domain_base }} # EReader OPDS
+      resources:
+        - ^/opds([/?].*)?$
+      policy: bypass
+      networks: internal
+    - domain:
+        # Bypass only locally (oidc login & local login)
+        - freshrss.{{ config_domain_base }} # ReadYou Android
+      resources:
+        - ^/api/greader.php([/?].*)?$
+      policy: bypass
+      networks: internal
+    - domain:
+        # Bypass only locally (oidc only login + local login)
+        - vaultwarden.{{ config_domain_base }} # Bitwarden Android & RBW CLI
+        # Bypass only locally (lldap only login)
+        - jellyfin.{{ config_domain_base }} # Findroid Android & Jellyfin WebOS
+        # Bypass only locall (local login only)
+        - ntfy.{{ config_domain_base }} # Ntfy Android
+        # Bypass only locally (oidc only login)
+        - immich.{{ config_domain_base }} # Immich Android
+        # Bypass only locally (oidc login & local login)
+        - audiobookshelf.{{ config_domain_base }} # Lissen Android (Audiobookshelf API)
+      policy: bypass
+      networks: internal
+
+    # RBAC
+    - domain:
+        - homepage.{{ config_domain_base }}
+        - paperless.{{ config_domain_base }}
+        - immich.{{ config_domain_base }}
+        - stirlingpdf.{{ config_domain_base }}
+        - jellyfin.{{ config_domain_base }}
+        - cwa.{{ config_domain_base }}
+        - jellyseer.{{ config_domain_base }}
+        - shelfmark.{{ config_domain_base }}
+      policy: one_factor
+      subject: [group:application_user]
+
+    - domain:
+        - "beszel.{{ config_domain_base }}"
+        - "dozzle.{{ config_domain_base }}"
+        - "uptime-kuma.{{ config_domain_base }}"
+        - "traefik.{{ config_domain_base }}"
+        - "backrest.{{ config_domain_base }}"
+        - "databasus.{{ config_domain_base }}"
+        - "pgadmin.{{ config_domain_base }}"
+        - "lldap.{{ config_domain_base }}"
+      policy: two_factor
+      subject: [group:application_admin]
+
+    - domain: '*.{{ config_domain_base }}'
+      policy: one_factor
+      subject: [group:application_admin]
 
 identity_providers:
   oidc:

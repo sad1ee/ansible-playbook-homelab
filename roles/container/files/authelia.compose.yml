@@ -10,11 +10,8 @@ services:
       traefik.http.middlewares.authelia.forwardAuth.address: http://authelia:9091/api/authz/forward-auth
       traefik.http.middlewares.authelia.forwardAuth.trustForwardHeader: true
       traefik.http.middlewares.authelia.forwardauth.maxResponseBodySize: 8192
-
-      traefik.http.middlewares.authelia-legacy.forwardauth.address: http://authelia:9091/api/verify?rd=https://authelia.${DOMAIN_BASE}
-      traefik.http.middlewares.authelia-legacy.forwardauth.trustForwardHeader: true
-      traefik.http.middlewares.authelia-legacy.forwardauth.maxResponseBodySize: 8192
-      traefik.http.middlewares.authelia-legacy.forwardauth.authResponseHeaders: Remote-User,Remote-Groups,Remote-Name,Remote-Email
+      traefik.http.middlewares.authelia.forwardAuth.authResponseHeaders: Remote-User,Remote-Groups,Remote-Email,Remote-Name
+      traefik.http.middlewares.authelia.forwardauth.authRequestHeaders: Accept,Cookie,X-Forwarded-Proto,X-Forwarded-Host,X-Forwarded-Uri,X-Forwarded-For,X-Forwarded-Method
 
       dev.dozzle.group: Administration
 
