@@ -1,11 +1,11 @@
 ---
-user: user
+user: sarah
 user_uid: 1000
 user_gid: 1000
 
 timezone: Europe/Berlin
 
-services_user: user
+services_user: sarah
 services_uid: 1000
 services_gid: 1000
 

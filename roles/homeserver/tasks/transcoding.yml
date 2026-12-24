@@ -12,6 +12,7 @@
 
 - name: transcoding | Update initramfs
   ansible.builtin.command: update-initramfs -u
+  # BUG: detection doesnt work
   when: i915_changed is defined and i915_changed.changed
   changed_when: homeserver_i915_changed.changed
   tags: [homeserver, transcoding]

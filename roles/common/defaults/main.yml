@@ -18,7 +18,7 @@ common_firewall_allowed_tcp_udp_ports:
 
 # network.yml
 common_network_lan:
-  interface: enp0s31f6
+  interface: enp3s0 # enp0s31f6
   ipv4:
     addr: 10.40.0.10
     cidr: /24
