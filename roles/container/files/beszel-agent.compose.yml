@@ -12,8 +12,8 @@ services:
       KEY: ${BESZEL_KEY}
       TOKEN: ${BESZEL_TOKEN}
       DISK_USAGE_CACHE: 24h
-      PACKAGE_UPDATES_INTERVAL: 12h
-      DOCKER_HOST:
+      PACKAGE_UPDATES_INTERVAL: 0
+      PRIMARY_SENSOR: coretemp_core_0
       DOCKER_IMAGE_CHECK: false
       SKIP_WIFI: true
       SKIP_SYSTEMD_LOGS: true
@@ -21,6 +21,7 @@ services:
     volumes:
       - ${PATH_BESZEL_AGENT}:/var/lib/beszel-agent
       - ${PATH_BESZEL}/beszel_socket:/beszel_socket
+      - /var/run/docker.sock:/var/run/docker.sock:ro
       - /var/run/dbus/system_bus_socket:/var/run/dbus/system_bus_socket:ro
       - /etc/localtime:/etc/localtime:ro
       - /mnt/ssd1/.beszel:/extra-filesystems/sda1__ssd1:ro
