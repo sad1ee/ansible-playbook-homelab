@@ -49,6 +49,7 @@ session:
   redis:
     host: redis
     port: 6379
+    password: "{{ config_redis_pass }}"
     database_index: 1
 
 storage:
@@ -158,7 +159,6 @@ identity_providers:
     hmac_secret: "{{ config_authelia_hmac_secret }}"
     jwks:
       - algorithm: RS256
-        use: sig
         key: |
           {{ config_authelia_jwks_rs256 | trim | indent(10) }}
     authorization_policies:
@@ -167,8 +167,10 @@ identity_providers:
         rules:
           - policy: one_factor
             subject: group:application_user
+            networks: [internal]
           - policy: one_factor
             subject: group:application_admin
+            networks: [internal]
       allow-admin:
         default_policy: deny
         rules:
@@ -202,8 +204,6 @@ identity_providers:
         redirect_uris:
           - https://cwa.{{ config_domain_base }}/login/generic/authorized
         pre_configured_consent_duration: 3M
-        require_pkce: false
-        pkce_challenge_method: ""
 
       - client_id: audiobookshelf
         client_name: Audiobookshelf
@@ -227,8 +227,6 @@ identity_providers:
           - https://immich.{{ config_domain_base }}/user-settings
           - app.immich:///oauth-callback
         pre_configured_consent_duration: 3M
-        require_pkce: false
-        pkce_challenge_method: ""
         token_endpoint_auth_method: client_secret_post
 
       - client_id: linkding
@@ -238,8 +236,6 @@ identity_providers:
         redirect_uris:
           - https://linkding.{{ config_domain_base }}/oidc/callback/
         pre_configured_consent_duration: 3M
-        require_pkce: false
-        pkce_challenge_method: ""
         token_endpoint_auth_method: client_secret_post
 
       - client_id: vaultwarden
@@ -267,8 +263,6 @@ identity_providers:
         redirect_uris:
           - https://pgadmin.{{ config_domain_base }}/oauth2/authorize
         pre_configured_consent_duration: 3M
-        require_pkce: true
-        pkce_challenge_method: S256
 
       - client_id: freshrss
         client_name: FreshRSS
@@ -277,8 +271,6 @@ identity_providers:
         redirect_uris:
           - https://freshrss.{{ config_domain_base }}:443/i/oidc/
         pre_configured_consent_duration: 3M
-        require_pkce: false
-        pkce_challenge_method: ""
 
       - client_id: komga
         client_name: Komga
@@ -287,8 +279,6 @@ identity_providers:
         redirect_uris:
           - https://komga.{{ config_domain_base }}/login/oauth2/code/authelia
         pre_configured_consent_duration: 3M
-        require_pkce: false
-        pkce_challenge_method: ""
 
       - client_id: shelfmark
         client_name: Shelfmark
@@ -297,10 +287,3 @@ identity_providers:
         redirect_uris:
           - https://shelfmark.{{ config_domain_base }}/api/auth/oidc/callback
         pre_configured_consent_duration: 3M
-        require_pkce: false
-        pkce_challenge_method: ""
-        scopes:
-          - openid
-          - profile
-          - email
-          - groups

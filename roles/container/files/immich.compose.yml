@@ -20,6 +20,7 @@ services:
       DB_PASSWORD: ${IMMICH_DB_PASS}
       REDIS_HOSTNAME: redis
       REDIS_PORT: 6379
+      REDIS_PASSWORD: ${REDIS_PASS}
       REDIS_DBINDEX: 2
 
     volumes:

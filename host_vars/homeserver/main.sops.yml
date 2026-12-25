@@ -11,6 +11,7 @@ config_recyclarr_sonarr_key: ENC[AES256_GCM,data:6bcXPzrppKgBXKJl44ON9AJDACraRIF
 #ENC[AES256_GCM,data:oXkER14/wpk=,iv:pOXeG7CBTGiiLjgsUJTgIZxFdAvS5CnMHHv0RzgNKl0=,tag:tFz9FrTChkqoafJ9eHUVFg==,type:comment]
 config_traefik_acme_email: ENC[AES256_GCM,data:b+ZI9XA7esOysUPNZLObcBeBN1Am/ZY=,iv:XdcsrdprFf7Du0JKmbgVEuzzLi/DpaC1dSS1nI9gZSU=,tag:likwR3d0ElqDb1twzPhSKA==,type:str]
 #ENC[AES256_GCM,data:jnDalfsPIbT4BIx++n9BY+h7,iv:+xiQLJluQxRhhGOU5iA0S9iLnWdM3dtPeCuFhTbM+30=,tag:Ny2vQ6mOjYbEzEjFH8azXg==,type:comment]
+container_redis_pass: ENC[AES256_GCM,data:Uy6QNo8uwtie2GzgO6HTmGTqnzd4mGL1CQ==,iv:KmL+bm6zHGuVDOjrN2z3K7uZadwTdthWpOY67UiJrlI=,tag:g39V3KRueWEtHmz7JCphtg==,type:str]
 #ENC[AES256_GCM,data:FaRD3Kk9ow2TjzDl5Q==,iv:tYjAvHIX7kzPKrvtjRSaY3zUZWq2RIOBbrg1xcFLeV0=,tag:q7Xt5xf3xbdi606wYyueaQ==,type:comment]
 container_beszel_key: ENC[AES256_GCM,data:Z37IU8+a0n0I5WqVtEGjq8Opl/a9FMNjpaEUDq1H21/doTNqbuXG8A7Q1+Eg9Ar+t95x2AeXNOonCOLYA1v0XzCidtIXECYUISF/J3cVcD8=,iv:MUDZS4Q7Pg44UO/AoKYVOKDor6HdB6FQuNkF0/6giA8=,tag:WnMoCUQOkiiS4oPGhzIaRg==,type:str]
 container_beszel_token: ENC[AES256_GCM,data:Gl1C0e0A8p05+p0J0E1G6wX90E2QoIv/l4z48IVwQ+0MvqjA,iv:mYherHLga6F3jITAuhoukLMiFd2cUXP77wWH6fz8WY8=,tag:Qdk/yX6XD1PmzFl3JOiUqQ==,type:str]
@@ -65,7 +66,7 @@ sops:
             1UtSWK+2Tx3dY0WZicljAFve/lS9cgEyMLQV9gRY0xqhnNFlKY4Nqw==
             -----END AGE ENCRYPTED FILE-----
           recipient: age15resep7u9xl6nzmq89a7g43gsskdu2tacagpd5ehpfrthucu8y9qajsz38
-    lastmodified: "2026-12-22T17:12:24Z"
-    mac: ENC[AES256_GCM,data:ePRYgS8OwYFP6Y7dyFoM67IpiiEu6nk7LzNlX4T7i4XMRQ0H6qhiwVhgoi4+UNF+F91LQ+AskU5CjopbQeA4qvpNLFUMbMM0dLeXA3y7RlkStwroIgyBqtbatJR8bj1O/m5P9lZdJvcgxeNyaCtW34ppvT/+gYq1kEpuGYGk7AE=,iv:9fe2IZtHq8kQd2JBP+0sfZLKboWjXxf4XbHIFS/+RUY=,tag:RSnK7BpZAoXLXLwWQzO0Vw==,type:str]
+    lastmodified: "2026-12-25T09:30:45Z"
+    mac: ENC[AES256_GCM,data:qfm+Lk/duTf71nAqABf7EX6D3FQ+DUnd7Y9svL5B/ZweBbYQCqgf3EGa+fVcH6s56c7DmgT2dRBLDQ2vkxkfDJl9boswDdkObR4hxOjUXL1Ilz0iEPd13liV/qrAhdnNBPOs6fYji3D8+xJD2VDqhKI/oo3OpMH1OTKcSTBtpek=,iv:9ngdE84ovgLQ4A7qBBsDqF4Z97/J+vCbyZgEi9V6cto=,tag:lf6suYZiX+oFZBivIv/AqA==,type:str]
     unencrypted_suffix: _unencrypted
     version: 3.13.3

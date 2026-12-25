@@ -17,7 +17,7 @@ services:
       PAPERLESS_TIME_ZONE: ${TZ}
       PAPERLESS_OCR_LANGUAGE: deu
       PAPERLESS_OCR_LANGUAGES: eng
-      PAPERLESS_REDIS: redis://redis:6379/0
+      PAPERLESS_REDIS: redis://:${REDIS_PASS}@redis:6379/0
       PAPERLESS_REDIS_PREFIX: paperless
       PAPERLESS_DBHOST: postgres
       PAPERLESS_DBPORT: 5432

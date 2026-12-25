@@ -9,6 +9,11 @@ services:
       - ${PATH_REDIS}:/data
       - /etc/localtime:/etc/localtime:ro
 
+    command: >
+      redis-server
+      --protected-mode yes
+      --requirepass ${REDIS_PASS}
+
     healthcheck:
       test: [CMD, redis-cli, ping]
       interval: 60s
