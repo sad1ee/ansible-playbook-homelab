@@ -1,0 +1,10 @@
+---
+- name: Update initramfs
+  ansible.builtin.command: update-initramfs -u
+  changed_when: true
+  tags: [homeserver, transcoding]
+
+- name: Update grub
+  ansible.builtin.command: update-grub
+  changed_when: true
+  tags: [homeserver, transcoding]

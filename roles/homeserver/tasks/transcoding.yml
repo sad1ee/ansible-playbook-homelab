@@ -7,18 +7,7 @@
     group: root
     mode: "0644"
     create: "true"
-  register: homeserver_i915_changed
-  tags: [homeserver, transcoding]
-
-- name: transcoding | Update initramfs
-  ansible.builtin.command: update-initramfs -u
-  # BUG: detection doesnt work
-  when: i915_changed is defined and i915_changed.changed
-  changed_when: homeserver_i915_changed.changed
-  tags: [homeserver, transcoding]
-
-- name: transcoding | Update grub
-  ansible.builtin.command: update-grub
-  when: i915_changed is defined and i915_changed.changed
-  changed_when: homeserver_i915_changed.changed
+  notify:
+    - Update initramfs
+    - Update grub
   tags: [homeserver, transcoding]
