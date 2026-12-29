@@ -7,7 +7,6 @@ services:
       traefik.http.routers.lldap.rule: Host(`lldap.${DOMAIN_BASE}`)
       traefik.http.services.lldap.loadbalancer.server.port: 17170
       traefik.http.routers.lldap.middlewares: authelia@docker
-      traefik.docker.network: lldap
 
       dev.dozzle.group: Administration
 
@@ -42,10 +41,14 @@ services:
     restart: unless-stopped
 
     networks:
-      - lldap
-      - postgres
+      proxy:
+      lldap:
+      postgres:
 
 networks:
+  proxy:
+    external: true
+    name: proxy
   lldap:
     external: true
     name: lldap

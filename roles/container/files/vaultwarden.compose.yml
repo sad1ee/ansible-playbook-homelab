@@ -38,13 +38,13 @@ services:
     restart: unless-stopped
 
     networks:
-      - traefik
-      - postgres
+      proxy:
+      postgres:
 
 networks:
-  traefik:
+  proxy:
     external: true
-    name: traefik
+    name: proxy
   postgres:
     external: true
     name: postgres

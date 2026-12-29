@@ -49,17 +49,17 @@ services:
     restart: unless-stopped
 
     networks:
-      - diun
-      - ntfy
-      - docker-proxy
+      diun-extern:
+      docker-proxy:
+      ntfy:
 
 networks:
-  diun:
+  diun-extern:
     external: true
-    name: diun
-  ntfy:
-    external: true
-    name: ntfy
+    name: diun-extern
   docker-proxy:
     external: true
     name: docker-proxy
+  ntfy:
+    external: true
+    name: ntfy

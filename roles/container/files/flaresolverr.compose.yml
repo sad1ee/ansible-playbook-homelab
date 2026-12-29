@@ -22,9 +22,13 @@ services:
       start_interval: 2s
 
     networks:
-      - flaresolverr
+      flaresolverr-extern:
+      flaresolverr:
 
 networks:
+  flaresolverr-extern:
+    external: true
+    name: flaresolverr-extern
   flaresolverr:
     external: true
     name: flaresolverr

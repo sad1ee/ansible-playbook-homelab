@@ -27,9 +27,13 @@ services:
     restart: unless-stopped
 
     networks:
-      - recyclarr
+      recyclarr-extern:
+      recyclarr:
 
 networks:
+  recyclarr-extern:
+    external: true
+    name: recyclarr-extern
   recyclarr:
     external: true
     name: recyclarr

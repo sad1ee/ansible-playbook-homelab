@@ -39,13 +39,13 @@ services:
     restart: unless-stopped
 
     networks:
-      - traefik
-      - podsync
+      proxy:
+      podsync:
 
 networks:
-  traefik:
+  proxy:
     external: true
-    name: traefik
+    name: proxy
   podsync:
     external: true
     name: podsync

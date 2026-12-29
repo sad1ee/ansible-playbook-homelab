@@ -35,13 +35,13 @@ services:
     restart: unless-stopped
 
     networks:
-      - traefik
-      - ntfy
+      proxy:
+      ntfy:
 
 networks:
-  traefik:
+  proxy:
     external: true
-    name: traefik
+    name: proxy
   ntfy:
     external: true
     name: ntfy

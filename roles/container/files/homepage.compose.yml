@@ -45,13 +45,13 @@ services:
     restart: unless-stopped
 
     networks:
-      - traefik
-      - docker-proxy
+      proxy:
+      docker-proxy:
 
 networks:
-  traefik:
+  proxy:
     external: true
-    name: traefik
+    name: proxy
   docker-proxy:
     external: true
     name: docker-proxy

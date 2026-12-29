@@ -33,14 +33,14 @@ services:
     restart: unless-stopped
 
     networks:
-      - traefik
-      - docker-proxy
-      - ntfy
+      proxy:
+      docker-proxy:
+      ntfy:
 
 networks:
-  traefik:
+  proxy:
     external: true
-    name: traefik
+    name: proxy
   docker-proxy:
     external: true
     name: docker-proxy

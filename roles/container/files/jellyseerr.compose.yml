@@ -54,17 +54,17 @@ services:
     restart: unless-stopped
 
     networks:
-      - traefik
-      - postgres
-      - ntfy
+      proxy:
+      ntfy:
+      postgres:
 
 networks:
-  traefik:
+  proxy:
     external: true
-    name: traefik
-  postgres:
-    external: true
-    name: postgres
+    name: proxy
   ntfy:
     external: true
     name: ntfy
+  postgres:
+    external: true
+    name: postgres

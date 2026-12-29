@@ -42,12 +42,9 @@ services:
     restart: unless-stopped
 
     networks:
-      - sablier
+      sablier:
 
 networks:
   sablier:
     external: true
     name: sablier
-  # docker-proxy:
-  #   external: true
-  #   name: docker-proxy

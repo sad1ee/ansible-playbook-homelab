@@ -75,7 +75,7 @@ services:
     restart: unless-stopped
 
     networks:
-      - docker-proxy
+      docker-proxy:
 
 networks:
   docker-proxy:

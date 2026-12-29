@@ -37,9 +37,9 @@ services:
     restart: unless-stopped
 
     networks:
-      - traefik
+      proxy:
 
 networks:
-  traefik:
+  proxy:
     external: true
-    name: traefik
+    name: proxy

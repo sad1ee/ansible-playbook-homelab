@@ -45,21 +45,21 @@ services:
     restart: unless-stopped
 
     networks:
-      - traefik
-      - postgres
-      - redis
-      - lldap
+      proxy:
+      lldap:
+      postgres:
+      redis:
 
 networks:
-  traefik:
+  proxy:
     external: true
-    name: traefik
+    name: proxy
+  lldap:
+    external: true
+    name: lldap
   postgres:
     external: true
     name: postgres
   redis:
     external: true
     name: redis
-  lldap:
-    external: true
-    name: lldap

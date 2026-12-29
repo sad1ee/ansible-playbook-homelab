@@ -65,25 +65,25 @@ services:
     restart: unless-stopped
 
     networks:
-      - traefik
-      - postgres
-      - redis
-      - gotenberg
-      - tika
+      proxy:
+      gotenberg:
+      tika:
+      postgres:
+      redis:
 
 networks:
-  traefik:
+  proxy:
     external: true
-    name: traefik
-  postgres:
-    external: true
-    name: postgres
-  redis:
-    external: true
-    name: redis
+    name: proxy
   gotenberg:
     external: true
     name: gotenberg
   tika:
     external: true
     name: tika
+  postgres:
+    external: true
+    name: postgres
+  redis:
+    external: true
+    name: redis

@@ -37,13 +37,13 @@ services:
     restart: unless-stopped
 
     networks:
-      - traefik
-      - lldap
+      proxy:
+      lldap:
 
 networks:
-  traefik:
+  proxy:
     external: true
-    name: traefik
+    name: proxy
   lldap:
     external: true
     name: lldap

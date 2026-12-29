@@ -54,9 +54,10 @@ services:
     restart: unless-stopped
 
     networks:
-      - traefik
-      - redis
-      - immich
+      proxy:
+      immich-ml:
+      immich-db:
+      redis:
 
   immich-ml:
     image: ghcr.io/immich-app/immich-machine-learning:v3-openvino
@@ -76,10 +77,6 @@ services:
     volumes:
       - ${PATH_IMMICH_ML}:/cache
       - /etc/localtime:/etc/localtime:ro
-    #   - /dev/bus/usb:/dev/bus/usb
-    #
-    # device_cgroup_rules:
-    #   - "c 189:* rmw"
 
     healthcheck:
       test: [CMD, python3, healthcheck.py]
@@ -94,7 +91,8 @@ services:
     restart: unless-stopped
 
     networks:
-      - immich
+      immich-ml:
+      immich-ml-extern:
 
   immich-db:
     image: ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0@sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23
@@ -127,15 +125,21 @@ services:
     restart: unless-stopped
 
     networks:
-      - immich
+      immich-db:
 
 networks:
-  traefik:
+  proxy:
     external: true
-    name: traefik
+    name: proxy
+  immich-ml:
+    external: true
+    name: immich-ml
+  immich-ml-extern:
+    external: true
+    name: immich-ml-extern
+  immich-db:
+    external: true
+    name: immich-db
   redis:
     external: true
     name: redis
-  immich:
-    external: true
-    name: immich

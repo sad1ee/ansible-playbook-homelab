@@ -66,25 +66,23 @@ services:
     restart: unless-stopped
 
     extra_hosts:
-      - host.docker.internal:${TRAEFIK_NETWORK_GATEWAY}
+      - host.docker.internal:${PROXY_NETWORK_GATEWAY}
 
     networks:
-      traefik:
-        ipv4_address: ${TRAEFIK_NETWORK_TRAEFIK}
+      proxy:
+        ipv4_address: ${PROXY_NETWORK_TRAEFIK}
+        aliases:
+          - authelia.sad1ee.dev
       docker-proxy:
-      lldap:
       sablier:
 
 networks:
-  traefik:
+  proxy:
     external: true
-    name: traefik
+    name: proxy
   docker-proxy:
     external: true
     name: docker-proxy
-  lldap:
-    external: true
-    name: lldap
   sablier:
     external: true
     name: sablier

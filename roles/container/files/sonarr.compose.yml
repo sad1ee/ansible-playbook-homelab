@@ -41,14 +41,14 @@ services:
     restart: unless-stopped
 
     networks:
-      - traefik
-      - flaresolverr
-      - recyclarr
+      proxy:
+      flaresolverr:
+      recyclarr:
 
 networks:
-  traefik:
+  proxy:
     external: true
-    name: traefik
+    name: proxy
   flaresolverr:
     external: true
     name: flaresolverr

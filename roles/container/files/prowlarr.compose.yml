@@ -31,13 +31,13 @@ services:
     restart: unless-stopped
 
     networks:
-      - traefik
-      - flaresolverr
+      proxy:
+      flaresolverr:
 
 networks:
-  traefik:
+  proxy:
     external: true
-    name: traefik
+    name: proxy
   flaresolverr:
     external: true
     name: flaresolverr

@@ -32,7 +32,7 @@ services:
     restart: unless-stopped
 
     networks:
-      - postgres
+      postgres:
 
 networks:
   postgres:

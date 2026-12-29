@@ -54,13 +54,17 @@ services:
     restart: unless-stopped
 
     networks:
-      - traefik
-      - ntfy
+      proxy:
+      ntfy-extern:
+      ntfy:
 
 networks:
-  traefik:
+  proxy:
     external: true
-    name: traefik
+    name: proxy
+  ntfy-extern:
+    external: true
+    name: ntfy-extern
   ntfy:
     external: true
     name: ntfy

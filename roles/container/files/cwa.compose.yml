@@ -35,13 +35,9 @@ services:
     restart: unless-stopped
 
     networks:
-      - traefik
-      - lldap
+      proxy:
 
 networks:
-  traefik:
+  proxy:
     external: true
-    name: traefik
-  lldap: # TODO: switch to oidc
-    external: true
-    name: lldap
+    name: proxy

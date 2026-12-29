@@ -29,18 +29,21 @@ services:
     restart: unless-stopped
 
     networks:
-      - traefik
-      - postgres
-      - immich
-      - ntfy
+      proxy:
+      immich-db:
+      ntfy:
+      postgres:
 
 networks:
-  traefik:
+  proxy:
     external: true
-    name: traefik
-  postgres:
+    name: proxy
+  immich-db:
     external: true
-    name: postgres
+    name: immich-db
   ntfy:
     external: true
     name: ntfy
+  postgres:
+    external: true
+    name: postgres

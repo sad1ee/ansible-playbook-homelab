@@ -24,7 +24,7 @@ services:
       OIDC_X_FORWARDED_HEADERS: X-Forwarded-Host X-Forwarded-Port X-Forwarded-Proto
 
     volumes:
-      - ${PATH_FRESHRSS}:/var/www/FreshRSS/data"
+      - ${PATH_FRESHRSS}:/var/www/FreshRSS/data
 
     healthcheck:
       test: [CMD, cli/health.php]
@@ -39,13 +39,13 @@ services:
     restart: unless-stopped
 
     networks:
-      - traefik
-      - postgres
+      proxy:
+      postgres:
 
 networks:
-  traefik:
+  proxy:
     external: true
-    name: traefik
+    name: proxy
   postgres:
     external: true
     name: postgres

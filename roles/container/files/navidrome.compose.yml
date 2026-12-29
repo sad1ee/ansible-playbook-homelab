@@ -12,7 +12,7 @@ services:
 
     environment:
       ND_LOGLEVEL: info # debug
-      ND_EXTAUTH_TRUSTEDSOURCES: ${TRAEFIK_NETWORK_TRAEFIK}/32
+      ND_EXTAUTH_TRUSTEDSOURCES: ${PROXY_NETWORK_TRAEFIK}/32
       ND_ENABLEINSIGHTSCOLLECTOR: false
 
     volumes:
@@ -37,9 +37,9 @@ services:
     restart: unless-stopped
 
     networks:
-      - traefik
+      proxy:
 
 networks:
-  traefik:
+  proxy:
     external: true
-    name: traefik
+    name: proxy
