@@ -1,30 +1,31 @@
 ---
-- name: container_networks | Ensure proxy network exist
+- name: container_networks | Ensure proxy network exists
   community.docker.docker_network:
-    name: traefik
+    name: proxy
     driver: bridge
+    internal: false
     ipam_config:
-      - subnet: "{{ container_traefik_network.subnet }}"
-        gateway: "{{ container_traefik_network.gateway }}"
+      - subnet: "{{ container_proxy_network.subnet }}"
+        gateway: "{{ container_proxy_network.gateway }}"
     state: present
-  when: "'traefik' in container_list"
   tags: [container, container_networks]
 
-- name: container_networks | Ensure bridge networks exist
-  community.docker.docker_network:
-    name: "{{ item }}"
-    driver: bridge
-    state: present
-  when: item in container_list
-  loop: "{{ container_bridge_networks }}"
-  tags: [container, container_networks]
-
-- name: container_networks | Ensure internal network exists
+- name: container_networks | Ensure internal networks exists
   community.docker.docker_network:
     name: "{{ item }}"
     driver: bridge
     internal: true
     state: present
-  when: item in container_list
+  # when: item in container_list
   loop: "{{ container_internal_networks }}"
+  tags: [container, container_networks]
+
+- name: container_networks | Ensure external networks exists
+  community.docker.docker_network:
+    name: "{{ item }}"
+    driver: bridge
+    internal: false
+    state: present
+  # when: item in container_list
+  loop: "{{ container_external_networks }}"
   tags: [container, container_networks]

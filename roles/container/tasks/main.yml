@@ -1,7 +1,7 @@
 ---
 - name: Ensure container networks exist
   ansible.builtin.include_tasks: container_networks.yml
-  tags: [container, container_network]
+  tags: [container, container_networks]
 
 - name: Ensure compose and env files exist
   ansible.builtin.include_tasks: container_files.yml

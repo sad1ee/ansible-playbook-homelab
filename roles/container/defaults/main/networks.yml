@@ -1,29 +1,34 @@
 ---
-container_traefik_network:
+container_proxy_network:
   subnet: 172.25.0.0/16
   gateway: 172.25.0.1
   traefik: 172.25.255.254
-
-container_bridge_networks:
-  - diun
-  - docker-proxy
-  - flaresolverr
-  - immich
-  - podsync
-  - recyclarr
-  - traefik
-
-container_internal_networks:
-  - gotenberg
-  - lldap
-  - ntfy
-  - postgres
-  - redis
-  - sablier
-  - tika
 
 container_webui_port:
   qbittorrent: 8112
   shelfmark: 8084
   radarr: 7878
   sonarr: 8989
+
+container_external_networks:
+  - diun-extern
+  - flaresolverr-extern
+  - immich-ml-extern
+  - ntfy-extern
+  - podsync-extern
+  - recyclarr-extern
+
+container_internal_networks:
+  - docker-proxy
+  - flaresolverr
+  - gotenberg
+  - immich-ml
+  - immich-db
+  - lldap
+  - ntfy
+  - podsync
+  - postgres
+  - recyclarr
+  - redis
+  - sablier
+  - tika
