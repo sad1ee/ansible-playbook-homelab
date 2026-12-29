@@ -255,7 +255,6 @@ identity_providers:
           - profile
           - email
           - offline_access
-
       - client_id: pgadmin
         client_name: pgAdmin
         client_secret: "{{ config_authelia_client_secret_pgadmin }}"
@@ -263,6 +262,8 @@ identity_providers:
         redirect_uris:
           - https://pgadmin.{{ config_domain_base }}/oauth2/authorize
         pre_configured_consent_duration: 3M
+        require_pkce: true
+        pkce_challenge_method: S256
 
       - client_id: freshrss
         client_name: FreshRSS

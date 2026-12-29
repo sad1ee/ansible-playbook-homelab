@@ -5,4 +5,4 @@
 
 - name: Copy configuration files
   ansible.builtin.include_tasks: configs.yml
-  tags: [config, configs]
+  tags: [config]

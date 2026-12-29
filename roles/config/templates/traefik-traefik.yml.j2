@@ -17,7 +17,7 @@ providers:
   docker:
     endpoint: "{{ config_docker_proxy_host }}"
     exposedByDefault: false
-    network: traefik
+    network: proxy
   file:
     directory: /etc/traefik/dynamic
 
