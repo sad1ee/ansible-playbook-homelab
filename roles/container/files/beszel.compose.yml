@@ -8,18 +8,20 @@ services:
       traefik.http.services.beszel.loadbalancer.server.port: 8090
       traefik.http.routers.beszel.middlewares: authelia@docker
 
-      dev.dozzle.group: Administration
+      dev.dozzle.group: Monitoring
 
     environment:
       APP_URL: https://beszel.${DOMAIN_BASE}
-      # TODO: add uptime kuma here -> HEARTBEAT_URL:
       DISABLE_PASSWORD_AUTH: true
       USER_CREATION: true
+      CHECK_UPDATES: false
+      CONTAINER_DETAILS: false
+      HEARTBEAT_URL: http://uptime-kuma:3001/api/push/6ShWJrOb7DkpVCDv5L6HdqSTmUPvTF9x?status=up&msg=OK&ping=
     # OAUTH_DISABLE_POPUP: true
 
     volumes:
-      - ${PATH_BESZEL}:/beszel_data
-      - ${PATH_BESZEL}/beszel_socket:/beszel_socket
+      - ${PATH_BESZEL_CONFIG}:/beszel_data
+      - ${PATH_BESZEL_SOCKET}/beszel_socket:/beszel_socket
       - /etc/localtime:/etc/localtime:ro
 
     healthcheck:

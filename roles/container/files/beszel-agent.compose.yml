@@ -3,7 +3,7 @@ services:
     image: henrygd/beszel-agent-intel:latest
 
     labels:
-      dev.dozzle.group: Backend
+      dev.dozzle.group: Monitoring
 
     environment:
       LOG_LEVEL: debug # debug, info, warn, error
@@ -11,17 +11,17 @@ services:
       HUB_URL: https://beszel.${DOMAIN_BASE}
       KEY: ${BESZEL_KEY}
       TOKEN: ${BESZEL_TOKEN}
+      DOCKER_HOST: tcp://${DP_NETWORK_DP}:2375 # needed: CONTAINERS
       DISK_USAGE_CACHE: 24h
-      PACKAGE_UPDATES_INTERVAL: 0
       PRIMARY_SENSOR: coretemp_core_0
+      PACKAGE_UPDATES_INTERVAL: 0
       DOCKER_IMAGE_CHECK: false
       SKIP_WIFI: true
       SKIP_SYSTEMD_LOGS: true
 
     volumes:
       - ${PATH_BESZEL_AGENT}:/var/lib/beszel-agent
-      - ${PATH_BESZEL}/beszel_socket:/beszel_socket
-      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ${PATH_BESZEL_SOCKET}/beszel_socket:/beszel_socket
       - /var/run/dbus/system_bus_socket:/var/run/dbus/system_bus_socket:ro
       - /etc/localtime:/etc/localtime:ro
       - /mnt/ssd1/.beszel:/extra-filesystems/sda1__ssd1:ro

@@ -4,6 +4,11 @@ container_proxy_network:
   gateway: 172.25.0.1
   traefik: 172.25.255.254
 
+container_dp_network:
+  subnet: 172.255.0.0/16
+  gateway: 172.255.0.1
+  dp: 172.255.255.254
+
 container_webui_port:
   qbittorrent: 8112
   shelfmark: 8084
@@ -19,7 +24,6 @@ container_external_networks:
   - recyclarr-extern
 
 container_internal_networks:
-  - docker-proxy
   - flaresolverr
   - gotenberg
   - immich-ml

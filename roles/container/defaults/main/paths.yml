@@ -28,7 +28,9 @@ container_path:
     config: "{{ container_path_docker }}/bazarr"
     cache: "{{ container_path_docker_cache }}/bazarr"
 
-  beszel: "{{ container_path_docker }}/beszel"
+  beszel:
+    config: "{{ container_path_docker }}/beszel"
+    socket: "{{ container_path_tmp }}/beszel-socket"
 
   beszel_agent: "{{ container_path_docker }}/beszel-agent"
 

@@ -1,78 +1,100 @@
+x-docker-proxy-common: &docker-proxy-common
+  image: lscr.io/linuxserver/socket-proxy:latest
+
+  labels:
+    dev.dozzle.group: Backend
+
+  environment:
+    TZ: ${TZ}
+    LOG_LEVEL: notice # notice, info, debug
+    DISABLE_IPV6: 0
+    POST: 0 # default off (critical), influences for all but ALLOW if more than GET & HEAD is allowed
+    ALLOW_LOGS: 0 # GET only, allow reading stdout and stderr logs of container
+    ALLOW_PAUSE: 0 # Bypass POST, pause container
+    ALLOW_UNPAUSE: 0 # Bypass POST, unpause container
+    ALLOW_RESTARTS: 0 # Bypass POST, restart container
+    ALLOW_STOP: 0 # Bypass POST, stop container
+    ALLOW_START: 0 # Bypass POST, start container
+    ALLOW_ARCHIVE: 0 # GET only, allow downloading files or checking file info inside container
+    ALLOW_CHANGES: 0 # GET only, allow showing filesystem inside container changes compared to image
+    ALLOW_EXPORT: 0 # GET only, allow exporting the filesystem as tar
+    ALLOW_TOP: 0 # GET only, allow viewing the process inside a container
+    CONTAINERS: 0 # allow list, inspect, create, start, stop, restart, remove, update, attach
+    INFO: 0 # allow docker daemon and host info: storage driver, resources, runtimes, security configuration
+    EVENTS: 1 # default on, allow to see daemon events: container creation, starts, stops, image pulls and network changes
+    PING: 1 # default on, allow docker api ping for healthcheck
+    VERSION: 1 # default on, allow retrieval of engine and api version
+    AUTH: 0 # default off (critical), allow testing of auth creds against docker registery
+    BUILD: 0 # allow building with build context and dockerfile
+    COMMIT: 0 # allow create new image from existing container filesystem
+    CONFIGS: 0 # swarm
+    DISTRIBUTION: 0 # allow to retrieve image metadata from a remote registry
+    EXEC: 0 # allow exec sessions
+    IMAGES: 0 # allow list, inspect, search, pull, push, tags, export, import, delete
+    NETWORKS: 0 # allow list, inspect, create, remove, modifie, connect & disconnect container
+    NODES: 0 # swarm
+    PLUGINS: 0 # allow list, install, enable, disable, configure, remove
+    SECRETS: 0 # default off (critical), swarm
+    SERVICES: 0 # swarm
+    SESSION: 0 # allow interactive session with docker daemon
+    SWARM: 0 # swarm
+    SYSTEM: 0 # allow system data usage e.g. disk usage
+    TASKS: 0 # swarm
+    VOLUMES: 0 # allow list, inspect, create, removes, prune
+
+  read_only: true
+  tmpfs:
+    - /run
+
+  volumes:
+    - /var/run/docker.sock:/var/run/docker.sock:ro
+
+  healthcheck:
+    test:
+      [
+        CMD,
+        wget,
+        --no-verbose,
+        --tries=1,
+        --spider,
+        http://localhost:2375/_ping,
+      ]
+    interval: 300s
+    timeout: 30s
+    retries: 3
+    start_period: 60s
+    start_interval: 2s
+
+  restart: unless-stopped
+
 services:
   docker-proxy:
-    image: lscr.io/linuxserver/socket-proxy:latest
-
-    labels:
-      dev.dozzle.group: Backend
+    <<: *docker-proxy-common
 
     environment:
-      TZ: ${TZ}
-      LOG_LEVEL: notice # notice, info, debug
-      ALLOW_ARCHIVE: 0
-      ALLOW_CHANGES: 0
-      ALLOW_EXPORT: 0
       ALLOW_LOGS: 1
-      ALLOW_PAUSE: 0
       ALLOW_RESTARTS: 1
       ALLOW_STOP: 1
       ALLOW_START: 1
-      ALLOW_TOP: 0
-      ALLOW_UNPAUSE: 0
-      AUTH: 0
-      BUILD: 0
-      COMMIT: 0
-      CONFIGS: 0
       CONTAINERS: 1
-      DISABLE_IPV6: 0
-      DISTRIBUTION: 0
-      EVENTS: 1
-      EXEC: 0
-      IMAGES: 1
       INFO: 1
-      NETWORKS: 0
-      NODES: 0
-      PING: 1
-      PLUGINS: 0
-      POST: 0
-      SECRETS: 0
-      SERVICES: 0
-      SESSION: 0
-      SWARM: 0
-      SYSTEM: 0
-      TASKS: 0
-      VERSION: 1
-      VOLUMES: 0
-
-    read_only: true
-    tmpfs:
-      - /run
-
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
-
-    # Was used by beszel-agent might not be needed anymore
-    # ports:
-    #   - 127.0.0.1:2375:2375
-
-    healthcheck:
-      test:
-        [
-          CMD,
-          wget,
-          --no-verbose,
-          --tries=1,
-          --spider,
-          http://localhost:2375/_ping,
-        ]
-      interval: 300s
-      timeout: 30s
-      retries: 3
-      start_period: 60s
-      start_interval: 2s
 
     container_name: docker-proxy
     hostname: docker-proxy
-    restart: unless-stopped
+
+    networks:
+      docker-proxy:
+        ipv4_address: ${DP_NETWORK_DP}
+
+  docker-proxy-sablier:
+    <<: *docker-proxy-common
+
+    environment:
+      POST: 1
+      CONTAINERS: 1
+
+    container_name: docker-proxy-sablier
+    hostname: docker-proxy-sablier
 
     networks:
       docker-proxy:
