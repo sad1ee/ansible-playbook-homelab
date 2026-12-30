@@ -7,8 +7,9 @@ services:
 
     environment:
       LOGGING_LEVEL: info # info, debug
+      DOCKER_HOST: tcp://docker-proxy-sablier:2375
       PROVIDER_NAME: docker
-      PROVIDER_NAME_STRATEGY: stop
+      PROVIDER_NAME_STRATEGY: pause
       SERVER_PORT: 10000
       SERVER_BASE_PATH: /
       STORAGE_FILE: ""
@@ -22,12 +23,11 @@ services:
 
     volumes:
       - /etc/localtime:/etc/localtime:ro
-      # NOTE: TMP until upstream fixes socket reliability
       - /var/run/docker.sock:/var/run/docker.sock:ro
 
-    # depends_on:
-    #   docker-proxy:
-    #     condition: service_healthy
+    depends_on:
+      docker-proxy:
+        condition: service_healthy
 
     healthcheck:
       test: [CMD, sablier, health]
@@ -43,8 +43,12 @@ services:
 
     networks:
       sablier:
+      docker-proxy:
 
 networks:
   sablier:
     external: true
     name: sablier
+  docker-proxy:
+    external: true
+    name: docker-proxy

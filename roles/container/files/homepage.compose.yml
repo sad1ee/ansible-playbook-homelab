@@ -16,6 +16,8 @@ services:
       TZ: ${TZ}
       LOG_LEVEL: info # info, debug
       HOMEPAGE_ALLOWED_HOSTS: homepage.${DOMAIN_BASE}
+    # Docker Socket needed: CONTAINERS
+
 
     volumes:
       - ${PATH_HOMEPAGE}:/app/config

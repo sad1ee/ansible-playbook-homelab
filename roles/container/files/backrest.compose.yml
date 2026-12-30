@@ -12,7 +12,7 @@ services:
 
     environment:
       TZ: ${TZ}
-      DOCKER_HOST: ${DOCKER_PROXY_HOST}
+      DOCKER_HOST: ${DOCKER_PROXY_HOST} # needed: CONTAINERS, EVENTS, ALLOW_STOP, ALLOW_START, ALLOW_PAUSE, ALLOW_UNPAUSE
       BACKREST_DATA: /data
       BACKREST_CONFIG: /config/config.json
       XDG_CACHE_HOME: /cache

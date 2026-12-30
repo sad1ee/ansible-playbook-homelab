@@ -12,6 +12,7 @@ services:
 
     environment:
       TZ: ${TZ}
+    # Docker Socket needed: CONTAINERS, PING
 
     volumes:
       - ${PATH_UPTIME_KUMA}:/app/data
