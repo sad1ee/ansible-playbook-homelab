@@ -3,10 +3,10 @@ services:
     image: henrygd/beszel-agent-intel:latest
 
     labels:
-      dev.dozzle.group: Monitoring
+      dev.dozzle.group: Backend
 
     environment:
-      LOG_LEVEL: debug # debug, info, warn, error
+      LOG_LEVEL: info # debug, info, warn, error
       LISTEN: /beszel_socket/beszel.sock
       HUB_URL: https://beszel.${DOMAIN_BASE}
       KEY: ${BESZEL_KEY}
@@ -30,13 +30,20 @@ services:
       - /mnt/parity1/.beszel:/extra-filesystems/sdc1__parity1:ro
 
     devices:
-      - /dev/dri/card0:/dev/dri/card0
+      - /dev/dri/card0:/dev/dri/card0 # intel gpu
+      - /dev/nvme0n1:/dev/nvme0 # smart data
+      - /dev/sda:/dev/sda # smart data
+      - /dev/sdb:/dev/sdb # smart data
+      - /dev/sdd:/dev/sdd # smart data
+      - /dev/sdc:/dev/sdc # smart data
 
     security_opt:
-      - apparmor:unconfined
+      - apparmor:unconfined # systemd
 
     cap_add:
-      - CAP_PERFMON
+      - CAP_PERFMON # intel gpu
+      - SYS_RAWIO # ssd & hdd smart data
+      - SYS_ADMIN # nvme smart data
 
     healthcheck:
       test: [CMD, /agent, health]
