@@ -8,7 +8,7 @@ services:
       traefik.http.services.databasus.loadbalancer.server.port: 4005
       traefik.http.routers.databasus.middlewares: authelia@docker
 
-      dev.dozzle.group: Administration
+      dev.dozzle.group: Backup
 
     environment:
       TZ: ${TZ}

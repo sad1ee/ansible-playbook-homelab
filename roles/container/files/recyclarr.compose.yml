@@ -3,7 +3,7 @@ services:
     image: ghcr.io/recyclarr/recyclarr:8
 
     labels:
-      dev.dozzle.group: Arr
+      dev.dozzle.group: Backend
 
     environment:
       TZ: ${TZ}

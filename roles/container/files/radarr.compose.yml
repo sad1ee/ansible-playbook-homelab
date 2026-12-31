@@ -8,7 +8,7 @@ services:
       traefik.http.services.radarr.loadbalancer.server.port: ${RADARR_WEBUI_PORT}
       traefik.http.routers.radarr.middlewares: authelia@docker
 
-      dev.dozzle.group: Arr
+      dev.dozzle.group: Acquisition
 
     environment:
       PUID: ${PUID}

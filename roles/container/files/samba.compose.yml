@@ -9,7 +9,7 @@ services:
       traefik.tcp.routers.samba-tcp.service: samba-tcp
       traefik.tcp.services.samba-tcp.loadbalancer.server.port: 445
 
-      dev.dozzle.group: Services
+      dev.dozzle.group: Maintainance
 
     environment:
       UID: ${PUID}

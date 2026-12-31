@@ -6,7 +6,7 @@ x-docker-proxy-common: &docker-proxy-common
 
   environment:
     TZ: ${TZ}
-    LOG_LEVEL: notice # notice, info, debug
+    LOG_LEVEL: info # info, notice, debug
     DISABLE_IPV6: 0
     POST: 0 # default off (critical), influences for all but ALLOW if more than GET & HEAD is allowed
     ALLOW_LOGS: 0 # GET only, allow reading stdout and stderr logs of container

@@ -8,7 +8,7 @@ services:
       traefik.http.services.freshrss.loadbalancer.server.port: 80
       traefik.http.routers.freshrss.middlewares: authelia@docker
 
-      dev.dozzle.group: Services
+      dev.dozzle.group: Media
 
     environment:
       TZ: ${TZ}

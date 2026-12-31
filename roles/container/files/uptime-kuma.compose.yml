@@ -8,7 +8,7 @@ services:
       traefik.http.services.uptime-kuma.loadbalancer.server.port: 3001
       traefik.http.routers.uptime-kuma.middlewares: authelia@docker
 
-      dev.dozzle.group: Administration
+      dev.dozzle.group: Monitoring
 
     environment:
       TZ: ${TZ}

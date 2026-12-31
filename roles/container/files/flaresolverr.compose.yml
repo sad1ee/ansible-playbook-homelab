@@ -3,7 +3,7 @@ services:
     image: ghcr.io/flaresolverr/flaresolverr:latest
 
     labels:
-      dev.dozzle.group: Arr
+      dev.dozzle.group: Backend
 
     environment:
       TZ: ${TZ}

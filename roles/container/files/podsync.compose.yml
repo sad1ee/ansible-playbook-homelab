@@ -3,7 +3,7 @@ services:
     image: ghcr.io/mxpv/podsync:latest
 
     labels:
-      dev.dozzle.group: Acquisition
+      dev.dozzle.group: Backend
 
     environment:
       PODSYNC_YOUTUBE_API_KEY: ${PODSYNC_YOUTUBE_API_KEY}

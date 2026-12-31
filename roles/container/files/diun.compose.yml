@@ -8,22 +8,24 @@ services:
     environment:
       TZ: ${TZ}
       LOG_LEVEL: info # info, debug
+
       DIUN_PROVIDERS_DOCKER_ENDPOINT: ${DOCKER_PROXY_HOST} # needed: CONTAINERS
       DIUN_PROVIDERS_DOCKER: true
       DIUN_PROVIDERS_DOCKER_WATCHBYDEFAULT: true
       DIUN_PROVIDERS_DOCKER_WATCHSTOPPED: true
 
-      DIUN_WATCH_WORKERS: 20
       DIUN_WATCH_SCHEDULE: 0 */24 * * *
-      DIUN_WATCH_JITTER: 30s
       DIUN_WATCH_RUNONSTARTUP: false
 
-      DIUN_NOTIF_NTFY_ENDPOINT: http://ntfy:2586
+      DIUN_NOTIF_NTFY_ENDPOINT: http://ntfy:80
       DIUN_NOTIF_NTFY_TOKEN: ${DIUN_NTFY_TOKEN}
       DIUN_NOTIF_NTFY_TOPIC: diun
       DIUN_NOTIF_NTFY_PRIORITY: 1
-      DIUN_NOTIF_NTFY_TAGS: whale
+      DIUN_NOTIF_NTFY_TAGS: whale,memo
       DIUN_NOTIF_NTFY_TIMEOUT: 10s
+
+      DIUN_NOTIF_NTFY_TEMPLATETITLE: '{{ .Entry.Image.Path }} {{ if (eq .Entry.Status "new") }} available{{ else }} updated{{ end }}'
+      DIUN_NOTIF_NTFY_TEMPLATEBODY: "{{ .Entry.Image }} --> {{ .Meta.Version }}"
 
     volumes:
       - ${PATH_DIUN}:/data

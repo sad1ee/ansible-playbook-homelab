@@ -13,7 +13,7 @@ services:
       traefik.http.middlewares.authelia.forwardAuth.authResponseHeaders: Remote-User,Remote-Groups,Remote-Email,Remote-Name
       traefik.http.middlewares.authelia.forwardauth.authRequestHeaders: Accept,Cookie,X-Forwarded-Proto,X-Forwarded-Host,X-Forwarded-Uri,X-Forwarded-For,X-Forwarded-Method
 
-      dev.dozzle.group: Administration
+      dev.dozzle.group: Identity
 
     environment:
       TZ: ${TZ}

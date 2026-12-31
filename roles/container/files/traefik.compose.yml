@@ -27,7 +27,7 @@ services:
       traefik.http.routers.traefik.tls.domains[0].sans: "*.${DOMAIN_BASE}"
 
       # App Labels
-      dev.dozzle.group: Administration
+      dev.dozzle.group: Monitoring
 
     volumes:
       - ${PATH_TRAEFIK_CONFIG}/acme.json:/certs/acme.json:rw

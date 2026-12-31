@@ -15,7 +15,7 @@ services:
       traefik.http.services.qbittorrent.loadbalancer.server.port: ${WEBUI_PORT_QBITTORRENT}
       traefik.http.routers.qbittorrent.middlewares: authelia@docker
 
-      dev.dozzle.group: Acquisition
+      dev.dozzle.group: Backend
 
     environment:
       PUID: ${PUID}
@@ -55,8 +55,12 @@ services:
 
     networks:
       proxy:
+      ntfy:
 
 networks:
   proxy:
     external: true
     name: proxy
+  ntfy:
+    external: true
+    name: ntfy
