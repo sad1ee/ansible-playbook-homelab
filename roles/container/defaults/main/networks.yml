@@ -9,6 +9,11 @@ container_dp_network:
   gateway: 172.255.0.1
   dp: 172.255.255.254
 
+container_ntfy_network:
+  subnet: 172.250.0.0/16
+  gateway: 172.250.0.1
+  ntfy: 172.250.255.254
+
 container_webui_port:
   qbittorrent: 8112
   shelfmark: 8084
@@ -19,7 +24,6 @@ container_external_networks:
   - diun-extern
   - flaresolverr-extern
   - immich-ml-extern
-  - ntfy-extern
   - podsync-extern
   - recyclarr-extern
 
@@ -29,7 +33,6 @@ container_internal_networks:
   - immich-ml
   - immich-db
   - lldap
-  - ntfy
   - podsync
   - postgres
   - recyclarr

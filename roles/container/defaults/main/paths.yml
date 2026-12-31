@@ -82,9 +82,7 @@ container_path:
     data: "{{ container_path_docker }}/navidrome"
     cache: "{{ container_path_docker_cache }}/navidrome"
 
-  ntfy:
-    config: "{{ container_path_docker }}/ntfy"
-    cache: "{{ container_path_docker_cache }}/ntfy"
+  ntfy: "{{ container_path_docker_cache }}/ntfy"
 
   paperless:
     data: "{{ container_path_docker }}/paperless"

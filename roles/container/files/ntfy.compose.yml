@@ -5,32 +5,34 @@ services:
     labels:
       traefik.enable: true
       traefik.http.routers.ntfy.rule: Host(`ntfy.${DOMAIN_BASE}`)
-      traefik.http.services.ntfy.loadbalancer.server.port: 2586
+      traefik.http.services.ntfy.loadbalancer.server.port: 80
       traefik.http.routers.ntfy.middlewares: authelia@docker
 
-      dev.dozzle.group: Administration
+      dev.dozzle.group: Monitoring
 
     environment:
       TZ: ${TZ}
-      NTFY_LOG-LEVEL: info # info, debug
+      NTFY_LOG_LEVEL: info # info, debug
+
       NTFY_BASE_URL: https://ntfy.${DOMAIN_BASE}
-      NTFY_LISTEN_HTTP: :2586
       NTFY_BEHIND_PROXY: true
-      NTFY_ENABLE_LOGIN: true
-      NTFY_CACHE_FILE: /var/lib/ntfy/cache/cache.db
-      NTFY_CACHE_DURATION: 24h
-      NTFY_ATTACHMENT_CACHE_DIR: /var/lib/ntfy/attachments
-      NTFY_ATTACHMENT_EXPIRY_DURATION: 24h
-      NTFY_ATTACHMENT_TOTAL_SIZE_LIMIT: 5G
-      NTFY_ATTACHMENT_FILE_SIZE_LIMIT: 15M
-      NTFY_AUTH_FILE: /var/lib/ntfy/auth.db
+      NTFY_DATABASE_URL: postgres://ntfy:${NTFY_DB_PASS}@postgres:5432/ntfy
       NTFY_AUTH_DEFAULT_ACCESS: deny-all
-      NTFY_AUTH_USERS: ${NTFY_AUTH_USER}
+      NTFY_ENABLE_LOGIN: true
+      NTFY_REQUIRE_LOGIN: true
+      NTFY_ATTACHMENT_CACHE_DIR: /var/cache/ntfy/attachments
+      NTFY_ATTACHMENT_FILE_SIZE_LIMIT: 30M
+      NTFY_ATTACHMENT_TOTAL_SIZE_LIMIT: 10G
+      NTFY_ATTACHMENT_EXPIRY_DURATION: 168h # 1W
+      NTFY_CACHE_DURATION: 168h # 1W
+      # NTFY_SMTP_SERVER_LISTEN: :25
+      # NTFY_SMTP_SERVER_DOMAIN: ntfy.local.lan
+      NTFY_AUTH_USERS: ${NTFY_AUTH_USERS}
+      NTFY_AUTH_ACCESS: services:*:write-only
+      NTFY_AUTH_TOKENS: ${NTFY_AUTH_TOKENS}
 
     volumes:
-      - ${PATH_NTFY_CONFIG}:/var/lib/ntfy
-      - ${PATH_NTFY_CACHE}/cache:/var/lib/ntfy/cache
-      - ${PATH_NTFY_CACHE}/attachments:/var/lib/ntfy/attachments
+      - ${PATH_NTFY}:/var/cache/ntfy/attachments
 
     security_opt: [no-new-privileges:true]
     user: ${PUID}:${PGID}
@@ -42,7 +44,8 @@ services:
 
     healthcheck:
       test:
-        [CMD, wget, -q, --tries=1, --spider, http://localhost:2586/v1/health]
+        [CMD, wget, -q, --tries=1, --spider, http://localhost:80/v1/health]
+      # ["CMD-SHELL", "wget -q --tries=1 http://localhost:80/v1/health -O - | grep -Eo '\"healthy\"\\s*:\\s*true' || exit 1"]
       interval: 300s
       timeout: 30s
       retries: 3
@@ -55,16 +58,17 @@ services:
 
     networks:
       proxy:
-      ntfy-extern:
       ntfy:
+        ipv4_address: ${NTFY_NETWORK_NTFY}
+      postgres:
 
 networks:
   proxy:
     external: true
     name: proxy
-  ntfy-extern:
-    external: true
-    name: ntfy-extern
   ntfy:
     external: true
     name: ntfy
+  postgres:
+    external: true
+    name: postgres
