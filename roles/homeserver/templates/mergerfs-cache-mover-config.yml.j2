@@ -16,8 +16,8 @@ Settings:
   NOTIFICATIONS_ENABLED: true
   NOTIFY_THRESHOLD: false
   NOTIFICATION_URLS: [
-      "ntfys://{{ homeserver_mergerfs_cache_mover.ntfy_token }}\
-      @ntfy.{{ homeserver_domain_base }}/cache-mover?\
-      tags=floppy_disk&priority=2",
+      "ntfy://{{ homeserver_mergerfs_cache_mover.ntfy_token }}\
+      @{{ container_ntfy_network.ntfy }}:80/cache-mover?\
+      tags=memo&priority=1",
     ]
   EXCLUDED_DIRS: {{ homeserver_mergerfs_cache_mover.excluded }}

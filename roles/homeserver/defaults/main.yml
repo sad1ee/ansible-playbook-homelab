@@ -66,6 +66,6 @@ homeserver_mergerfs_cache_mover:
     - media/torrents/audiobooks
     - media/torrents/books
     - media/torrents/incomplete
-  ntfy_token: "{{ secret_ntfy_cache_mover_token }}"
+  ntfy_token: "{{ secret_ntfy_token_cache_mover }}"
 
 homeserver_fwupd_get_update_time: 05:00
