@@ -6,7 +6,11 @@ services:
       traefik.enable: true
       traefik.http.routers.jellyseerr.rule: Host(`jellyseerr.${DOMAIN_BASE}`)
       traefik.http.services.jellyseerr.loadbalancer.server.port: 5055
-      traefik.http.routers.jellyseerr.middlewares: authelia@docker
+      traefik.http.routers.jellyseerr.middlewares: authelia@docker, sablier-jellyseerr@file
+
+      sablier.enable: true
+      sablier.group: jellyseerr
+      traefik.docker.allownonrunning: true
 
       dev.dozzle.group: Acquisition
 

@@ -6,9 +6,13 @@ services:
       traefik.enable: true
       traefik.http.routers.komga.rule: Host(`komga.${DOMAIN_BASE}`)
       traefik.http.services.komga.loadbalancer.server.port: 25600
-      traefik.http.routers.komga.middlewares: authelia@docker
+      traefik.http.routers.komga.middlewares: authelia@docker, sablier-komga@file
 
-      dev.dozzle.group: Services
+      sablier.enable: true
+      sablier.group: komga
+      traefik.docker.allownonrunning: true
+
+      dev.dozzle.group: Media
 
     environment:
       TZ: ${TZ}

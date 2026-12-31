@@ -2,6 +2,20 @@
 
 http:
   middlewares:
+    sablier-jellyseerr:
+      plugin:
+        sablier:
+          sablierUrl: http://sablier:10000
+          group: jellyseerr
+          dynamic:
+            displayName: Jellyseerr
+    sablier-komga:
+      plugin:
+        sablier:
+          sablierUrl: http://sablier:10000
+          group: komga
+          dynamic:
+            displayName: Komga
     sablier-stirlingpdf:
       plugin:
         sablier:
@@ -16,7 +30,7 @@ http:
           group: metube
           dynamic:
             displayName: MeTube
-          sessionDuration: 12h
+          sessionDuration: 3h
     sablier-pgadmin:
       plugin:
         sablier:
@@ -31,4 +45,4 @@ http:
           group: shelfmark
           dynamic:
             displayName: Shelfmark
-          sessionDuration: 12h
+          sessionDuration: 3h
