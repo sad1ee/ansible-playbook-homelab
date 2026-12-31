@@ -22,6 +22,18 @@
   when: "'docker-proxy' in container_list"
   tags: [container, container_networks]
 
+- name: container_networks | Ensure ntfy network exists
+  community.docker.docker_network:
+    name: ntfy
+    driver: bridge
+    internal: true
+    ipam_config:
+      - subnet: "{{ container_ntfy_network.subnet }}"
+        gateway: "{{ container_ntfy_network.gateway }}"
+    state: present
+  when: "'ntfy' in container_list"
+  tags: [container, container_networks]
+
 - name: container_networks | Ensure internal networks exists
   community.docker.docker_network:
     name: "{{ item }}"
