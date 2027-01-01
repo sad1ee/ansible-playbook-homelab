@@ -16,11 +16,16 @@ services:
 
     environment:
       PGADMIN_DISABLE_POSTFIX: true
+    # PGADMIN_DEFAULT_EMAIL: ""
+    # PGADMIN_DEFAULT_PASSWORD: ""
 
     volumes:
       - ${PATH_PGADMIN}:/var/lib/pgadmin
       - ${PATH_PGADMIN}/config_local.py:/pgadmin4/config_local.py
       - /etc/localtime:/etc/localtime:ro
+
+    # security_opt: [no-new-privileges:true]
+    # cap_drop: [ALL]
 
     healthcheck:
       test: [CMD, wget, -q, --tries=1, --spider, http://127.0.0.1:80]
