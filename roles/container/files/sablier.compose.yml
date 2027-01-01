@@ -16,8 +16,8 @@ services:
       SABLIER_SESSIONS_EXPIRATION_INTERVAL: 5m
       SABLIER_STRATEGY_DYNAMIC_DEFAULT_THEME: ghost
 
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock:ro
+    # volumes:
+    #   - /var/run/docker.sock:/var/run/docker.sock:ro
 
     depends_on:
       docker-proxy:
