@@ -1,4 +1,13 @@
 ---
+- name: backups | Set up daily stop for hd-idle before backups
+  ansible.builtin.cron:
+    name: Daily hd-idle stop for backups
+    user: root
+    minute: "15"
+    hour: "3"
+    job: systemctl stop hd-idle
+  tags: [homeserver, backup]
+
 - name: backups | Copy snapraid config
   ansible.builtin.template:
     src: "{{ role_path }}/templates/snapraid.conf.j2"
@@ -14,5 +23,5 @@
     user: root
     minute: "0"
     hour: "5"
-    job: 'snapraid sync && curl -H "Authorization: Bearer {{ secret_ntfy_token_snapraid }}" -H "Title: SnapRAID successful" -H "Priority: 1" -H "Tags: memo" -d "Daily snapraid sync was successful." {{ container_ntfy_network.ntfy }}:80/snapraid || curl -H "Authorization: Bearer {{ secret_ntfy_token_snapraid }}" -H "Title: SnapRAID failed" -H "Priority: 3" -H "Tags: rotating_light" -d "Daily snapraid sync failed." {{ container_ntfy_network.ntfy }}:80/snapraid'
+    job: 'snapraid sync && curl -H "Authorization: Bearer {{ secret_ntfy_token_snapraid }}" -H "Title: SnapRAID successful" -H "Priority: 1" -H "Tags: memo" -d "Daily snapraid sync was successful." {{ container_ntfy_network.ntfy }}:80/snapraid || curl -H "Authorization: Bearer {{ secret_ntfy_token_snapraid }}" -H "Title: SnapRAID failed" -H "Priority: 3" -H "Tags: rotating_light" -d "Daily snapraid sync failed." {{ container_ntfy_network.ntfy }}:80/snapraid; systemctl start hd-idle'
   tags: [homeserver, backup]
