@@ -1,6 +1,6 @@
 services:
   gotenberg:
-    image: docker.io/gotenberg/gotenberg:8.38
+    image: docker.io/gotenberg/gotenberg:9.16
 
     labels:
       dev.dozzle.group: Backend
