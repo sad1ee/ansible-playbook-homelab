@@ -9,7 +9,7 @@ services:
       TZ: ${TZ}
       LOG_LEVEL: info # info, debug
 
-      DIUN_PROVIDERS_DOCKER_ENDPOINT: ${DOCKER_PROXY_HOST} # needed: CONTAINERS
+      DIUN_PROVIDERS_DOCKER_ENDPOINT: ${DOCKER_PROXY_HOST} # needed: CONTAINERS, IMAGES
       DIUN_PROVIDERS_DOCKER: true
       DIUN_PROVIDERS_DOCKER_WATCHBYDEFAULT: true
       DIUN_PROVIDERS_DOCKER_WATCHSTOPPED: true
@@ -24,8 +24,9 @@ services:
       DIUN_NOTIF_NTFY_TAGS: whale,memo
       DIUN_NOTIF_NTFY_TIMEOUT: 10s
 
-      DIUN_NOTIF_NTFY_TEMPLATETITLE: '{{ .Entry.Image.Path }} {{ if (eq .Entry.Status "new") }} available{{ else }} updated{{ end }}'
-      DIUN_NOTIF_NTFY_TEMPLATEBODY: "{{ .Entry.Image }} --> {{ .Meta.Version }}"
+      DIUN_NOTIF_NTFY_TEMPLATETITLE: '{{ .Entry.Image.Path }} {{ if (eq .Entry.Status "new") }}available{{ else }}updated{{ end }}'
+      DIUN_NOTIF_NTFY_TEMPLATEBODY: |
+        {{ if .Entry.Image.HubLink }}[**{{ .Entry.Image.Path }}:{{ .Entry.Image.Tag }}**]({{ .Entry.Image.HubLink }}){{ else }}**{{ .Entry.Image.Path }}:{{ .Entry.Image.Tag }}**{{ end }} {{ if (eq .Entry.Status "new") }}available{{ else }}updated{{ end }} on {{ .Entry.Image.Domain }}. {{ if index .Entry.Manifest.Labels "org.opencontainers.image.version" }}New version: [**{{ index .Entry.Manifest.Labels "org.opencontainers.image.version" }}**]({{ index .Entry.Manifest.Labels "org.opencontainers.image.source" }}){{ else }}New digest: [**{{ .Entry.Manifest.Digest }}**]({{ index .Entry.Manifest.Labels "org.opencontainers.image.source" }}){{ end }}
 
     volumes:
       - ${PATH_DIUN}:/data

@@ -78,6 +78,7 @@ services:
       ALLOW_START: 1
       CONTAINERS: 1
       INFO: 1
+      IMAGES: 1
 
     container_name: docker-proxy
     hostname: docker-proxy
