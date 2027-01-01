@@ -59,7 +59,7 @@ services:
       - ${PATH_SHELFMARK_DOWNLOADS}:/downloads
       - ${PATH_CALIBRE_INGEST}:/downloads/cwa-ingest
       - ${PATH_MEDIA}:/media
-      - ${PATH_CALIBRE_LIBRARY}/metadata.db:/calibre-library/metadata.db:ro
+      - ${PATH_CALIBRE_LIBRARY}/library/metadata.db:/calibre-library/metadata.db:ro
 
     depends_on:
       gluetun:

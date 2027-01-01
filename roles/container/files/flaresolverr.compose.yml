@@ -13,6 +13,9 @@ services:
     hostname: flaresolverr
     restart: unless-stopped
 
+    tmpfs:
+      - /tmp:size=256M,mode=1777
+
     healthcheck:
       test: [CMD, curl, -sf, http://127.0.0.1:8191]
       interval: 300s

@@ -20,7 +20,9 @@ services:
       - ${PATH_CALIBRE_CONFIG}:/config
       - ${PATH_CALIBRE_THUMBNAILS}:/config/thumbnails
       - ${PATH_CALIBRE_INGEST}:/cwa-book-ingest
-      - ${PATH_CALIBRE_LIBRARY}:/calibre-library
+      - ${PATH_CALIBRE_LIBRARY}/library:/calibre-library
+      - ${PATH_CALIBRE_LIBRARY}/originals:/config/originals
+      - ${PATH_CALIBRE_LIBRARY}/processed:/config/processed_books
 
     healthcheck:
       test: [CMD, curl, -sf, http://127.0.0.1:8083/health]

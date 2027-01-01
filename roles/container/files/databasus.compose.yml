@@ -12,6 +12,7 @@ services:
 
     environment:
       TZ: ${TZ}
+      IS_DISABLE_ANONYMOUS_TELEMETRY: true
 
     volumes:
       - ${PATH_DATABASUS}:/databasus-data

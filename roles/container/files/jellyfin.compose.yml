@@ -21,6 +21,7 @@ services:
       - ${PATH_JELLYFIN_CACHE}:/config/cache
       - ${PATH_JELLYFIN_DOT_CACHE}:/config/.cache
       - ${PATH_JELLYFIN_TRANSCODES}:/config/data/transcodes
+      - ${PATH_JELLYFIN_METADATA}:/config/data/metadata
       - ${PATH_MEDIA}/library:/media/library
 
     devices:

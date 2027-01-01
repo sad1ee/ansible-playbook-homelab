@@ -60,6 +60,7 @@ container_path:
     cache: "{{ container_path_docker_cache }}/jellyfin/cache"
     dot_cache: "{{ container_path_docker_cache }}/jellyfin/.cache"
     transcodes: "{{ container_path_docker_cache }}/jellyfin/transcodes"
+    metadata: "{{ container_path_docker_cache }}/jellyfin/metadata"
 
   jellyseerr:
     config: "{{ container_path_docker }}/jellyseerr"
