@@ -31,7 +31,7 @@ common_security_ssh_password_authentication: "no"
 common_security_ssh_allowed_user: "{{ common_user }}"
 common_security_sudoer_passwordless: "{{ common_user }}"
 common_security_autoupdate_reboot: true
-common_security_autoupdate_reboot_time: 06:00
+common_security_autoupdate_reboot_time: 06:30
 # TODO: setup mail for errors
 # common_security_autoupdate_mail_to: ""
 

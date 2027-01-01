@@ -47,8 +47,8 @@ homeserver_mergerfs_pools:
 homeserver_mergerfs_cache_mover:
   cron:
     weekday: "*"
-    hour: 4
-    minute: 0
+    hour: 3
+    minute: 30
   trigger:
     threshold: 80
     target: 60
@@ -68,4 +68,4 @@ homeserver_mergerfs_cache_mover:
     - media/torrents/incomplete
   ntfy_token: "{{ secret_ntfy_token_cache_mover }}"
 
-homeserver_fwupd_get_update_time: 05:00
+homeserver_fwupd_get_update_time: 06:15

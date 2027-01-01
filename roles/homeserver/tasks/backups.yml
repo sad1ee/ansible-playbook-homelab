@@ -13,6 +13,6 @@
     name: Daily snapraid parity backup
     user: root
     minute: "0"
-    hour: "6"
+    hour: "5"
     job: 'snapraid sync && curl -H "Authorization: Bearer {{ secret_ntfy_token_snapraid }}" -H "Title: SnapRAID successful" -H "Priority: 1" -H "Tags: memo" -d "Daily snapraid sync was successful." {{ container_ntfy_network.ntfy }}:80/snapraid || curl -H "Authorization: Bearer {{ secret_ntfy_token_snapraid }}" -H "Title: SnapRAID failed" -H "Priority: 3" -H "Tags: rotating_light" -d "Daily snapraid sync failed." {{ container_ntfy_network.ntfy }}:80/snapraid'
   tags: [homeserver, backup]
