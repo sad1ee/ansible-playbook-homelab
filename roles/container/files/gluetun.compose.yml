@@ -21,7 +21,7 @@ services:
       PUID: ${PUID}
       PGID: ${PGID}
       TZ: ${TZ}
-      LOGLEVEL: debug # debug, info, warning, error
+      LOGLEVEL: info # debug, info, warning, error
       VPN_SERVICE_PROVIDER: protonvpn
       VPN_TYPE: wireguard
       WIREGUARD_PRIVATE_KEY: ${GLUETUN_WIREGUARD_KEY}
@@ -32,8 +32,8 @@ services:
       UPDATER_PERIOD: 24h
       UPDATER_PROTONVPN_EMAIL: ${GLUETUN_PROTONVPN_EMAIL}
       UPDATER_PROTONVPN_PASSWORD: ${GLUETUN_PROTONVPN_PASSWORD}
-      VPN_PORT_FORWARDING_UP_COMMAND: '/bin/sh -c ''wget -O- --retry-connrefused --post-data "json={"listen_port":{{PORT}},"current_network_interface":"{{VPN_INTERFACE}}","random_port":false,"upnp":false }" http://127.0.0.1:${WEBUI_PORT_QBITTORRENT}/api/v2/app/setPreferences 2>&1'''
-      VPN_PORT_FORWARDING_DOWN_COMMAND: '/bin/sh -c ''wget -O- --retry-connrefused --post-data "json={"listen_port":0,"current_network_interface":"lo" }" http://127.0.0.1:${WEBUI_PORT_QBITTORRENT}/api/v2/app/setPreferences 2>&1'''
+      VPN_PORT_FORWARDING_UP_COMMAND: '/bin/sh -c ''wget -O- -nv --retry-connrefused --post-data "json={"listen_port":{{PORT}},"current_network_interface":"{{VPN_INTERFACE}}","random_port":false,"upnp":false }" http://127.0.0.1:${WEBUI_PORT_QBITTORRENT}/api/v2/app/setPreferences 2>&1'''
+      VPN_PORT_FORWARDING_DOWN_COMMAND: '/bin/sh -c ''wget -O- -nv --retry-connrefused --post-data "json={"listen_port":0,"current_network_interface":"lo" }" http://127.0.0.1:${WEBUI_PORT_QBITTORRENT}/api/v2/app/setPreferences 2>&1'''
 
     devices:
       - /dev/net/tun:/dev/net/tun
