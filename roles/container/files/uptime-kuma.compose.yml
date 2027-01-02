@@ -18,7 +18,7 @@ services:
       - ${PATH_UPTIME_KUMA}:/app/data
 
     healthcheck:
-      test: [CMD, curl, -sf, http://127.0.0.1:3001]
+      test: [CMD, extra/healthcheck]
       interval: 300s
       timeout: 30s
       retries: 3
