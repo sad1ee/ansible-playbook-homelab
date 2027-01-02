@@ -33,6 +33,7 @@
     job: >
       /home/{{ homeserver_user }}/repos/github/mergerfs-cache-mover/venv/bin/python
       /home/{{ homeserver_user }}/repos/github/mergerfs-cache-mover/cache-mover.py
+      || curl -H "Authorization: Bearer {{ homeserver_mergerfs_cache_mover.ntfy_token }}" -H "Title: Cache-Mover failed" -H "Priority: 3" -H "Tags: rotating_light" -d "Daily cach-mover failed." {{ container_ntfy_network.ntfy }}:80/cache-mover
     weekday: "{{ homeserver_mergerfs_cache_mover.cron.weekday }}"
     hour: "{{ homeserver_mergerfs_cache_mover.cron.hour }}"
     minute: "{{ homeserver_mergerfs_cache_mover.cron.minute }}"
