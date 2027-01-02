@@ -1,3 +1,4 @@
+secret_recyclarr_api_key: ENC[AES256_GCM,data:v7Y/3nZB+yRjzBxXxhFfxgaXcBmAI/VwJDD3a9iTDy8=,iv:KlL4MURBtFRKhtloqTkNkmr9LAEWjo7thru46x07QW8=,tag:9pH91Aj3/QwNaDgVkBUcaw==,type:str]
 secret_ntfy_token_cache_mover: ENC[AES256_GCM,data:l8hgW/lH0NZctQMItlNcMaxyGO92WP50OeSSybbAv7Y=,iv:UgYBNA1ecjO+EOJJZgSr0uFvj2ddcSE1YMivJ5Yd3kw=,tag:wRPVfT1GTm7lm8Z3wWUCuQ==,type:str]
 secret_ntfy_token_snapraid: ENC[AES256_GCM,data:hpAd9MnSr0oQCi7q690erS3QrPALHwXzZffk2XAF2hs=,iv:Bhv/pX5o8mOO3vQs1VVBezRhaVNIpMWGarM+4xLgEpU=,tag:SZaRVa+I9YMVE5l2/c0psA==,type:str]
 secret_ntfy_token_diun: ENC[AES256_GCM,data:PxoNOlgCADrYaD87VFEwCbJZPZVb/4jo0w4NwaWbhg0=,iv:noMYZnCe5gnEl9wesBm1fWP2l2CxfHatVLNyOQqLeEs=,tag:+091ZMRKLvl/nfDUSzgATQ==,type:str]
@@ -66,7 +67,7 @@ sops:
             1UtSWK+2Tx3dY0WZicljAFve/lS9cgEyMLQV9gRY0xqhnNFlKY4Nqw==
             -----END AGE ENCRYPTED FILE-----
           recipient: age15resep7u9xl6nzmq89a7g43gsskdu2tacagpd5ehpfrthucu8y9qajsz38
-    lastmodified: "2026-12-31T17:37:43Z"
-    mac: ENC[AES256_GCM,data:SIanFcPQvbvtq0+C96gXCGCGhpwwJTMOWpZBxo3QLsUGmPVJ1Ybr24kIXxpjevBtqdO8V9NgG4gFkIL8RMRYWwBF3st++G3mqb6OB8jHTeRzgX4OryHlrRvM+0Bex14F3BFX6HnBYg85s9xEamuN7bGadaTSIIttkbcD9AvjvZQ=,iv:wh/oGwt6LyXBJFTCKskzst0OqofsgcCRwBzwdG2QQQM=,tag:Hy5iwVYutz27178VHdvd5Q==,type:str]
+    lastmodified: "2027-01-02T12:13:45Z"
+    mac: ENC[AES256_GCM,data:P6Or3bJVdNv7nF9WpkTUATCi06bNvSV0kJYf/tudff456c0UJ7Jh/y/U2dwkEQCivGZL0jYScy4hkbdlkaINqoQPzcoOu/PUYUq0+Vk/CDHIfappgjChjVGA79+YCLtdTGa1tbij5d09ptEJA3U3HKk3e2hlDJWqRiOV8+uuZSs=,iv:BErOtJeBFYeMIcgEGp68/meQGqqkvO6/FK3hn4M7sAo=,tag:AwUOKLRL5yeWAN2N6nEfaA==,type:str]
     unencrypted_suffix: _unencrypted
     version: 3.13.3

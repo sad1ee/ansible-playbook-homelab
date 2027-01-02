@@ -32,6 +32,10 @@
       config_path_key: "{{ config_path.recyclarr }}"
       file: recyclarr.yml
       path: recyclarr.yml
+    - service: recyclarr
+      config_path_key: "{{ config_path.recyclarr }}"
+      file: settings.yml
+      path: settings.yml
     - service: traefik
       config_path_key: "{{ config_path.traefik.config }}"
       file: traefik.yml

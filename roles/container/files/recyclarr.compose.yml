@@ -1,18 +1,22 @@
 services:
   recyclarr:
-    image: ghcr.io/recyclarr/recyclarr:8
+    image: ghcr.io/recyclarr/recyclarr:9
 
     labels:
       dev.dozzle.group: Backend
 
     environment:
       TZ: ${TZ}
+      RECYCLARR_API_KEY: ${RECYCLARR_API_KEY}
 
     volumes:
       - ${PATH_RECYCLARR}:/config
 
     security_opt: [no-new-privileges:true]
     user: ${PUID}:${PGID}
+
+    read_only: true
+    tmpfs: /tmp
 
     healthcheck:
       test: [CMD, recyclarr, -v]
