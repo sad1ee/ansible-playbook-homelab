@@ -1,6 +1,6 @@
 ---
 - FirstRow:
-    - Administration:
+    - Monitoring:
         - Beszel:
             icon: beszel
             href: https://beszel.{{ config_domain_base }}
@@ -25,6 +25,13 @@
             server: local-docker
             container: traefik
 
+        - Ntfy:
+            icon: ntfy
+            href: https://ntfy.{{ config_domain_base }}
+            server: local-docker
+            container: ntfy
+
+    - Backup:
         - Backrest:
             icon: backrest
             href: https://backrest.{{ config_domain_base }}
@@ -37,18 +44,14 @@
             server: local-docker
             container: databasus
 
+    - Maintainance:
         - PGAdmin:
             icon: pgadmin
             href: https://pgadmin.{{ config_domain_base }}
             server: local-docker
             container: pgadmin
 
-        - Ntfy:
-            icon: ntfy
-            href: https://ntfy.{{ config_domain_base }}
-            server: local-docker
-            container: ntfy
-
+    - Identity:
         - LLDAP:
             icon: lldap
             href: https://lldap.{{ config_domain_base }}
@@ -78,6 +81,7 @@
             icon: vodafone
             href: https://router.{{ config_domain_base }}
 
+- SecondRow:
     - Services:
         - Paperless:
             icon: paperless
@@ -91,18 +95,6 @@
             server: local-docker
             container: immich
 
-        - Syncthing:
-            icon: syncthing
-            href: https://syncthing.{{ config_domain_base }}
-            server: local-docker
-            container: syncthing
-
-        - Stirlingpdf:
-            icon: stirling-pdf
-            href: https://stirlingpdf.{{ config_domain_base }}
-            server: local-docker
-            container: stirlingpdf
-
         - Linkding:
             icon: linkding
             href: https://linkding.{{ config_domain_base }}
@@ -115,11 +107,17 @@
             server: local-docker
             container: vaultwarden
 
-        - FreshRSS:
-            icon: freshrss
-            href: https://freshrss.{{ config_domain_base }}
+        - Syncthing:
+            icon: syncthing
+            href: https://syncthing.{{ config_domain_base }}
             server: local-docker
-            container: freshrss
+            container: syncthing
+
+        - Stirlingpdf:
+            icon: stirling-pdf
+            href: https://stirlingpdf.{{ config_domain_base }}
+            server: local-docker
+            container: stirlingpdf
 
     - Media:
         - Jellyfin:
@@ -152,6 +150,12 @@
             server: local-docker
             container: komga
 
+        - FreshRSS:
+            icon: freshrss
+            href: https://freshrss.{{ config_domain_base }}
+            server: local-docker
+            container: freshrss
+
     - Acquisition:
         - Jellyseerr:
             icon: jellyseerr
@@ -171,7 +175,6 @@
             server: local-docker
             container: metube
 
-    - Arr:
         - Radarr:
             icon: radarr
             href: https://radarr.{{ config_domain_base }}
